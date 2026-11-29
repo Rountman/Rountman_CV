@@ -20,7 +20,9 @@ Web vznikl ze starteru (`.starter-version`). Přestavba osobního CV apecka.com 
 - **ROMP Solutions s.r.o.** (Tony: v PekneWeby končí koncem listopadu, začíná zakládání firmy): role „Co-founder /
   Spoluzakladatel“, pro 2026 – dosud, popis = služby z webu romp-solutions; PekneWeby bře–lis 2026. Na webu jako
   **4. etapa Work** (koule = „jádro“; 3 role v jedné etapě se na mobilu 360×740 nevešly a objekt kryl text).
-  Sekce Work 445vh, řízený scroll 4,7 obrazovky. Tony potvrdil 30. 11. 2026: Co-founder, od prosince 2026.
+  Sekce Work 445vh, řízený scroll 4,7 obrazovky. Tony potvrdil 30. 11. 2026: Co-founder, od prosince 2026. V českém PDF
+  role „Co-founder“ (ostatní pozice tam jsou anglicky), na české verzi webu „Spoluzakladatel“. Brána po změně PDF
+  PROŠLA (TBT 68 / 92 ms).
 - **PDF životopisů**: zdroje `cv/*.html` převzaté z `Rountman_CV`, doplněná role ROMP a konec PekneWeby, menší svislé
   mezery (EN se jinak nevešla na A4; původní EN už o 15 px přetékala a poslední položka byla uříznutá).
   `npm run cv:pdf` (`scripts/cv-pdf.mjs`, Chromium z Playwrightu): 1 strana, obsah celý, písmo Inter.

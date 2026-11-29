@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T23:36:38.749Z",
+  "date": "2026-11-29T23:54:06.442Z",
   "base": "http://localhost:4401",
   "pages": {
     "/ desktop": {
@@ -68,7 +68,7 @@
         {
           "y": 4050,
           "at": "4.5 obr.",
-          "pct": 53.6
+          "pct": 55.5
         },
         {
           "y": 4500,
@@ -366,7 +366,7 @@
         {
           "y": 4950,
           "at": "5.5 obr.",
-          "pct": 34.4
+          "pct": 36.4
         },
         {
           "y": 4995,
@@ -441,7 +441,7 @@
         "4.0 obr. (y 3600): 49.8 % (probe-invariants-_cs_-desktop-3600.jpg)",
         "4.5 obr. (y 4050): 49.8 % (probe-invariants-_cs_-desktop-4050.jpg)",
         "5.0 obr. (y 4500): 40.2 % (probe-invariants-_cs_-desktop-4500.jpg)",
-        "5.5 obr. (y 4950): 34.4 % (probe-invariants-_cs_-desktop-4950.jpg)",
+        "5.5 obr. (y 4950): 36.4 % (probe-invariants-_cs_-desktop-4950.jpg)",
         "stages-on #work poslední obrazovka (y 4995): 36.4 % (probe-invariants-_cs_-desktop-4995.jpg)",
         "6.0 obr. (y 5400): 32.5 % (probe-invariants-_cs_-desktop-5400.jpg)",
         "stages-on #work ½ obr. po konci (y 5445): 40.2 % (probe-invariants-_cs_-desktop-5445.jpg)",
