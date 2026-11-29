@@ -20,7 +20,7 @@ Web vznikl ze starteru (`.starter-version`). Přestavba osobního CV apecka.com 
 - **ROMP Solutions s.r.o.** (Tony: v PekneWeby končí koncem listopadu, začíná zakládání firmy): role „Co-founder /
   Spoluzakladatel“, pro 2026 – dosud, popis = služby z webu romp-solutions; PekneWeby bře–lis 2026. Na webu jako
   **4. etapa Work** (koule = „jádro“; 3 role v jedné etapě se na mobilu 360×740 nevešly a objekt kryl text).
-  Sekce Work 445vh, řízený scroll 4,7 obrazovky. **TODO Tony:** potvrdit název role a měsíc začátku (prosinec 2026).
+  Sekce Work 445vh, řízený scroll 4,7 obrazovky. Tony potvrdil 30. 11. 2026: Co-founder, od prosince 2026.
 - **PDF životopisů**: zdroje `cv/*.html` převzaté z `Rountman_CV`, doplněná role ROMP a konec PekneWeby, menší svislé
   mezery (EN se jinak nevešla na A4; původní EN už o 15 px přetékala a poslední položka byla uříznutá).
   `npm run cv:pdf` (`scripts/cv-pdf.mjs`, Chromium z Playwrightu): 1 strana, obsah celý, písmo Inter.
@@ -107,7 +107,6 @@ medián **133 ms** – rezerva pod 150 ms je u češtiny menší, než ukazují 
   web odebral. Návrh: písmo playgroundu jako devDependency starteru, ne závislost webu.
 
 ## Zbývá
-- **TODO Tony:** potvrdit název role v ROMP Solutions (Co-founder / Spoluzakladatel) a začátek (prosinec 2026).
 - **Nasazení** (každý krok jen po výslovném potvrzení Tonyho):
   1. ✓ 29. 11. 22:20: v `Rountman_CV` větev `starter-rebuild` (commit `4e4cf83` nad `c176d9a`), obsah = tento web
      (`31654a8`); `cv/` (zdroje PDF) ponecháno, `reference/`, `README.md`, `public/CNAME`, `robots.txt`, `sitemap.xml` pryč.
