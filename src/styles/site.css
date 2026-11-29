@@ -1,0 +1,328 @@
+/* Styly webu (patří webu, starter:update na ně nesahá). Knihovna je v library.css, tokeny v tokens.css.
+   Převzato z dosavadního CV (Rountman_CV/src/styles/global.css); změny jen kvůli starteru: třídy efektů
+   (stages-*, assemble-on), mobilní hranice 900 px (token --bp-mobile), hlavička se sloty a klidným režimem,
+   3D objekt z CoreStage (poster a canvas stylují library.css). */
+
+/* ───── Hlavička (components/SiteHeader.astro): pruh přes celou šířku jako CV, výška 12 + 44 + 8 = --header-h ───── */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 12px var(--gutter) 8px;
+  font-size: var(--t-sm);
+  background: linear-gradient(var(--bg), rgba(11, 13, 18, 0));
+  pointer-events: none; /* průhledný přechod neblokuje kliknutí pod sebou */
+}
+.site-header > * { pointer-events: auto; }
+.site-header a { text-decoration: none; }
+.site-header-right { display: flex; align-items: center; gap: 0.5rem; }
+.site-header-nav { display: flex; gap: 1.75rem; margin-right: 1.25rem; }
+.site-header-nav a { color: var(--muted); transition: color 0.2s; }
+.site-header-nav a:hover { color: var(--fg); }
+.site-header-cta { display: flex; align-items: center; gap: 0.5rem; }
+.mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+/* CTA Kontakt: jako odkaz navigace v CV, jen zvýrazněný (jediné CTA, trvale i na mobilu) */
+.site-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  color: var(--fg);
+  font-weight: 500;
+}
+.site-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ───── Progress bar: 2px nahoře, jediné místo mimo objekt s duhovými barvami ───── */
+.scroll-progress {
+  z-index: 21;
+  background: linear-gradient(90deg, var(--iris-1), var(--iris-2), var(--iris-3), var(--iris-4));
+}
+
+/* ───── Hero (100svh, bez pinu) ───── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--header-h) var(--gutter) 4.5rem;
+  overflow: clip;
+}
+/* 3 tenké soustředné kružnice kolem objektu (střed objektu: y 0.12 → 44 % výšky) */
+.rings { position: absolute; left: 50%; top: 44%; pointer-events: none; }
+.rings span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--d);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+}
+.rings span:nth-child(1) { --d: 62vmin; }
+.rings span:nth-child(2) { --d: 84vmin; }
+.rings span:nth-child(3) { --d: 108vmin; }
+.hero-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--t-hero);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.hero .intro {
+  /* vedle jména; zalomí se pod něj, až když zbude míň než 20ch (wrap se řídí flex-basis) */
+  flex: 1 1 20ch;
+  max-width: 26ch;
+  margin-bottom: 0.875rem;
+  color: var(--muted);
+  font-size: var(--t-md);
+  line-height: 1.5;
+}
+/* nápověda „Scroll“: linka s kapkou, zmizí po 40 px scrollu (html.is-scrolled, chrome.ts) */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.375rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  transition: opacity 0.5s;
+}
+.hint i { position: relative; display: block; width: 1px; height: 2.875rem; background: var(--line-strong); overflow: hidden; }
+.hint i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--fg);
+  animation: hint-drop 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes hint-drop { to { transform: translateY(350%); } }
+/* klidný režim = bez pohybu (stejně jako reduced motion níže) */
+[data-motion='calm'] .hint i::after { animation: none; top: 0; height: 100%; opacity: 0.5; }
+
+/* ───── Nadpisy sekcí ───── */
+section { position: relative; }
+.head {
+  display: grid;
+  grid-template-columns: minmax(12rem, auto) 1fr;
+  gap: 2rem;
+  align-items: baseline;
+  margin-bottom: 3rem;
+}
+.head h2, .projects h2, .tools-head h2, .work h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: var(--t-xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.head p { color: var(--muted); font-size: var(--t-sm); }
+.block { padding-block: clamp(6rem, 14vw, 11rem); }
+
+/* ───── About: velký text vlevo (max. 22ch), objekt vpravo ───── */
+.about {
+  min-height: 110vh;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+.about p {
+  max-width: 22ch;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: var(--t-about);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.about .rest { color: var(--muted); }
+
+/* ───── Work: data-stages (library.css: .stages-on, sticky, panely přes sebe, kroky) ─────
+   Bez JS: nadpis + všechny role pod sebou. S JS: sekce 330vh (3 markery po 115vh), sticky 100vh ve dvou
+   sloupcích: vlevo text, vpravo objekt */
+.work-sticky { padding: clamp(6rem, 14vw, 11rem) var(--gutter); }
+.work h2 { margin-bottom: 1.75rem; }
+.stages-panels { display: grid; gap: 3.5rem; }
+.stages-panel { display: flex; flex-direction: column; gap: 1.75rem; }
+.role .when { color: var(--muted); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+.role h3 {
+  max-width: 20ch;
+  margin: 0.375rem 0 0.125rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem);
+  line-height: 1.1;
+}
+.role .co { display: block; margin-bottom: 0.5rem; font-size: var(--t-sm); font-weight: 500; }
+.role p { max-width: 46ch; color: var(--muted); line-height: 1.55; }
+
+.work.stages-on { height: 330vh; }
+.stages-on .work-sticky {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* vpravo objekt */
+  align-items: center;
+  padding-bottom: 0;
+}
+.stages-on .stages-panels { gap: 0; }
+.stages-on .stages-steps { margin-top: 2.25rem; }
+
+/* ───── Projects: nadpis vlevo, seznam vpravo ───── */
+.projects {
+  /* CV: 22vh 18vh; dole 8vh, jinak mezi seznamem a sticky Tools prázdné okno (brána: pokrytí < 30 %) */
+  padding-block: 22vh 8vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2.5rem;
+}
+.project-list { list-style: none; margin: 0; padding: 0; }
+.project-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.375rem 1.5rem;
+  padding: 1.375rem 0;
+  border-top: 1px solid var(--line);
+}
+.project-list .name {
+  justify-self: start;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.125rem);
+  line-height: 1.15;
+  text-decoration: none;
+}
+.project-list a.name {
+  background: linear-gradient(var(--fg), var(--fg)) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s;
+}
+.project-list a.name:hover, .project-list a.name:focus-visible { background-size: 100% 1px; }
+.project-list .stack { color: var(--muted); font-size: var(--t-sm); align-self: center; text-align: right; }
+.project-list .desc { grid-column: 1 / -1; color: var(--muted); }
+
+/* ───── Tools: data-assemble (library.css: .assemble-on, sticky 100svh, perspektiva mřížky) ───── */
+/* odsazení jen bez sticky (bez JS, reduced, mobil); se sticky (.assemble-on) ho library nuluje, tady by ho přebilo */
+.tools:not(.assemble-on) { padding-block: clamp(6rem, 14vw, 11rem); }
+/* sticky obsah nahoru místo na střed (library: center): při vjezdu sticky části pod Projects nezůstane ~400 px
+   prázdna (brána: pokrytí okna 28,7 % < 30 %) */
+.assemble-on .tools-sticky { justify-content: flex-start; padding-top: calc(var(--header-h) + 3rem); }
+.tools-head p { margin-top: 0.75rem; color: var(--muted); font-size: var(--t-sm); }
+.tool-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2.5rem 2rem;
+  margin-top: 3rem;
+}
+/* desktop: 4 sloupce = 2 řady (CV: všech 7 skupin v 1 řadě). Sticky scéna 100svh s obsahem uprostřed měla nad
+   a pod nízkou mřížkou ~250 px prázdna → pokrytí okna při vjezdu a ½ obrazovky po konci 13–25 % (brána < 30 %) */
+@media (min-width: 900px) {
+  .tool-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem 2rem; }
+}
+.tool-group h3 { font-family: var(--text); font-size: var(--t-sm); font-weight: 400; color: var(--muted); }
+.tool-group .rule { display: block; margin: 0.6rem 0 0.9rem; }
+.tool-group ul { list-style: none; margin: 0; padding: 0; }
+.tool-group li { font-family: var(--text); font-weight: 500; font-size: var(--t-md); line-height: 1.45; color: var(--fg); }
+
+/* ───── Studies ───── */
+/* menší svislé odsazení než .block (CV 11rem): mezi Tools, Studies a kontaktem jinak prázdná okna (brána: pokrytí) */
+#studies { padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 6vw, 4rem); }
+.studies { list-style: none; margin: 0; padding: 0; }
+.studies li { display: grid; grid-template-columns: 12rem 14rem 1fr; gap: 2rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.studies .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.studies .school { font-weight: 500; }
+
+/* ───── Contact ───── */
+/* CV: min-height 100svh. Kontakt má 4 řádky obsahu (věta, e-mail, odkazy, patička) → celá obrazovka jen s ním
+   = pokrytí okna 17–25 % (brána < 30 %); bez min. výšky je na konci stránky vidět i spodek Studies */
+.contact { display: flex; flex-direction: column; padding-bottom: 2.5rem; }
+.contact-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.75rem;
+  padding-block: 5rem 6rem;
+  text-align: center;
+}
+.contact .lead { color: var(--muted); font-weight: 400; font-size: var(--t-md); }
+.contact .mail {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: min(4.5vw, 4.375rem); /* e-mail = 20 em v Syne 800, musí se vejít do 92vw i do --max */
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.contact .mail wbr { display: none; } /* desktop: Chrome by na <wbr> zalomil i přes nowrap */
+.contact .links { display: flex; justify-content: center; gap: 1.75rem; flex-wrap: wrap; }
+.contact .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contact .links a:hover { color: var(--fg); }
+.contact footer { display: flex; justify-content: space-between; align-items: center; font-size: var(--t-sm); color: var(--muted); }
+.contact footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ───── Mobil (< 900 px, token --bp-mobile) ───── */
+@media (max-width: 899.98px) {
+  .site-header-nav { display: none; } /* na mobilu zůstává AP, CTA Kontakt, jazyk a klidný režim */
+  .hero-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .hero .intro { flex: none; }
+  /* About: na mobilu bez 110vh (text uprostřed vysoké sekce nechal pod sebou prázdné okno, brána: pokrytí 26,7 %) */
+  .about { min-height: auto; padding-block: 7rem 5rem; }
+  /* jméno = 5.94 em v Syne 800; 64 px by na 390 px přeteklo */
+  .hero h1 { font-size: min(4rem, 14vw); }
+  /* objekt na mobilu: kotva hera y 0.55 → střed 22,5 % výšky */
+  .rings { top: 22.5%; }
+  .head { grid-template-columns: 1fr; gap: 0.5rem; }
+  .projects { grid-template-columns: 1fr; padding-block: 8rem 6rem; }
+  /* Work: text dole, objekt nahoře */
+  .stages-on .work-sticky { grid-template-columns: 1fr; align-content: end; align-items: end; padding-bottom: 7vh; }
+  .work h2 { margin-bottom: 1.25rem; }
+  .stages-panel { gap: 1.25rem; }
+  .role p { font-size: var(--t-sm); line-height: 1.5; }
+  .stages-on .stages-steps { margin-top: 1.5rem; }
+  .studies li { grid-template-columns: 1fr; gap: 0.25rem; }
+  .tool-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+  .tool-group li { font-size: var(--t-base); }
+  /* e-mail: zalomit jen před „@“ (<wbr> v HTML) */
+  .contact .mail { font-size: clamp(1.5rem, 7.4vw, 3rem); white-space: normal; overflow-wrap: normal; line-height: 1.05; }
+  .contact .mail wbr { display: inline; }
+  .project-list li { grid-template-columns: 1fr; }
+  .project-list .stack { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .hint i::after { animation: none; top: 0; height: 100%; opacity: 0.5; }
+}

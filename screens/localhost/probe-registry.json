@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-29T21:04:15.743Z",
+  "pages": {
+    "": {
+      "initOrder": [
+        "stages",
+        "assemble",
+        "intro"
+      ],
+      "domOrder": [
+        "intro",
+        "stages",
+        "assemble"
+      ],
+      "orderOk": true,
+      "failedInits": [],
+      "fonts": {
+        "triggersBeforeFonts": 1,
+        "triggersAfterFonts": 1,
+        "beforeVsAfterFontsMaxPx": 0,
+        "afterFontsVsRefreshMaxPx": 0
+      },
+      "breakpoint": [
+        {
+          "vw": 1440,
+          "triggers": 1,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 3
+        },
+        {
+          "vw": 390,
+          "triggers": 7,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 3
+        },
+        {
+          "vw": 1440,
+          "triggers": 1,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 3
+        }
+      ],
+      "errors": []
+    },
+    "cs/": {
+      "initOrder": [
+        "stages",
+        "assemble",
+        "intro"
+      ],
+      "domOrder": [
+        "intro",
+        "stages",
+        "assemble"
+      ],
+      "orderOk": true,
+      "failedInits": [],
+      "fonts": {
+        "triggersBeforeFonts": 1,
+        "triggersAfterFonts": 1,
+        "beforeVsAfterFontsMaxPx": 0,
+        "afterFontsVsRefreshMaxPx": 0
+      },
+      "breakpoint": [
+        {
+          "vw": 1440,
+          "triggers": 1,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 3
+        },
+        {
+          "vw": 390,
+          "triggers": 7,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 3
+        },
+        {
+          "vw": 1440,
+          "triggers": 1,
+          "pinSpacers": 0,
+          "pins": 0,
+          "inits": 3
+        }
+      ],
+      "errors": []
+    }
+  },
+  "webkit": {
+    "": {
+      "yield": false,
+      "inits": 3,
+      "ok": true,
+      "afterFonts": true,
+      "triggers": 1,
+      "chromiumInits": 3,
+      "errors": []
+    },
+    "cs/": {
+      "yield": false,
+      "inits": 3,
+      "ok": true,
+      "afterFonts": true,
+      "triggers": 1,
+      "chromiumInits": 3,
+      "errors": []
+    }
+  },
+  "ok": true,
+  "fails": []
+}

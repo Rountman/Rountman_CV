@@ -1,8 +1,12 @@
-// Veškerý obsah webu (EN + CS). Design a animace se mění v komponentách, texty jen tady.
+/**
+ * Veškerý obsah webu (EN + CS) a kotvy 3D objektu. Texty doslovně z dosavadního CV
+ * (Rountman_CV/src/data/cv.ts, stav commitu c176d9a); nepřepisovat (BRIEF.md §2).
+ * Komponenty texty nemají, berou je odsud.
+ */
 
 export type Lang = 'en' | 'cs';
 export const langs: Lang[] = ['en', 'cs'];
-/** Cesta stránky dané jazykové verze (bez BASE_PATH). */
+/** cesta stránky dané jazykové verze (bez BASE_PATH) – stejné adresy jako dosavadní web */
 export const pathFor = (lang: Lang) => (lang === 'en' ? '/' : '/cs/');
 
 // Společné údaje, které se nepřekládají
@@ -11,7 +15,10 @@ const shared = {
   email: 'entonypecka@gmail.com',
   github: 'https://github.com/Rountman',
   linkedin: 'https://www.linkedin.com/in/antonin-pecka',
-  avatar: 'RountmanAvatar.jpg', // v public/, zatím jen og:image
+  /** v public/, jako v CV jen og:image (400×400) */
+  avatar: 'RountmanAvatar.jpg',
+  /** v public/, favicon CV (300×300); favicon.svg je totéž logo vložené do SVG */
+  logo: 'RountmanLogo.jpg',
 };
 
 export type Job = {
@@ -28,16 +35,19 @@ export type Project = {
   name: string;
   text: string;
   stack: string[];
-  url?: string; // veřejný web nebo repo; bez URL je název jen text
+  /** veřejný web nebo repo; bez URL je název jen text */
+  url?: string;
 };
 
 const en = {
+  locale: 'en_US',
   person: {
     ...shared,
     role: 'Full-stack web developer',
     intro:
       'Full-stack web developer. I build web applications in React and TypeScript and connect them to backends and external services.',
-    cv: 'Antonin_Pecka_CV_EN.pdf', // v public/
+    /** v public/ */
+    cv: 'Antonin_Pecka_CV_EN.pdf',
   },
   // lead = první věta (--fg), rest = zbytek (--muted)
   about: {
@@ -87,16 +97,21 @@ const en = {
     contactLead: 'Open to collaborations. Write to me:',
     downloadCv: 'Download CV (PDF)',
     backToTop: 'Back to top',
+    // TODO Tony: odsouhlasit znění. Texty přepínače klidného režimu vyžaduje starter (nejsou v CV);
+    // EN překlad výchozích CS textů starteru
+    calm: 'Calm mode',
+    calmSystem: 'On by system: reduced motion is set on this device.',
   },
 };
 
 const cs: typeof en = {
+  locale: 'cs_CZ',
   person: {
     ...shared,
     role: 'Full-stack webový vývojář',
     intro:
       'Full-stack webový vývojář. Stavím webové aplikace v Reactu a TypeScriptu a napojuji je na backendy a externí služby.',
-    cv: 'Antonin_Pecka_CV.pdf', // v public/
+    cv: 'Antonin_Pecka_CV.pdf',
   },
   about: {
     lead: 'Pět let praxe.',
@@ -145,7 +160,56 @@ const cs: typeof en = {
     contactLead: 'Jsem otevřený spolupráci. Napište mi:',
     downloadCv: 'Stáhnout CV (PDF)',
     backToTop: 'Zpět nahoru',
+    // výchozí texty CalmToggle ze starteru
+    calm: 'Klidný režim',
+    calmSystem: 'Zapnuto systémem: omezení pohybu je nastavené v zařízení.',
   },
 };
 
 export const content: Record<Lang, typeof en> = { en, cs };
+
+// ───── 3D objekt (data-core, EFFECTS.md#core) ─────
+// Storyboard BRIEF.md §4 / plán §7: x, y = podíl poloviny okna (y + nahoru), s = scale, o = opacity.
+// Tvary CV (superelipsoidy s poloosami) → rounded-box ze starteru: w, h, d = rozměry (koule = 2), max. 2;
+// poměry z CV, větší rozměr srovnaný na ≤ 2 a velikost dorovnaná přes s (prohlížeč 2,9 × 1,84 → 2 × 1,27, s × 1,45).
+type Pose = { x: number; y: number; s: number; o: number };
+export type CoreAnchor = Partial<Pose> & {
+  shape?: 'sphere' | 'rounded-box';
+  w?: number; h?: number; d?: number; r?: number;
+  material?: 'metal';
+  m?: [number, number];
+  mobile?: Partial<Pose>;
+  at?: number;
+  ease?: 'linear';
+  /** podíl otáčení se scrollem (0 = stojí čelem); ploché tvary 0, jinak se natočí hranou (jako CV: ploché jen kývaly) */
+  spin?: number;
+};
+/** předvolba materiálu stránky: kov s barevnými světly CV, MeshStandardMaterial (BRIEF §6) */
+export const coreMaterial = 'metal' as const;
+
+const chip = { shape: 'rounded-box', w: 1.9, h: 1.9, d: 0.28, r: 0.08, spin: 0 } as const; // CV 0,95 × 0,95 × 0,14
+const phone = { shape: 'rounded-box', w: 1.01, h: 2, d: 0.21, r: 0.14, spin: 0 } as const; // CV 0,58 × 1,15 × 0,12 (× 0,87)
+const browser = { shape: 'rounded-box', w: 2, h: 1.27, d: 0.14, r: 0.1, spin: 0 } as const; // CV 1,45 × 0,92 × 0,1 (× 0,69)
+// mobil ve Work: text dole, objekt menší nahoře (nad nadpisem)
+const workMobile = { x: 0, y: 0.55, s: 0.55, o: 0.8 };
+
+export const core = {
+  /** hero: poster této kotvy je v 1. obrazovce; na mobilu menší než text hera (LCP = text) */
+  hero: { x: 0, y: 0.12, s: 1.25, o: 1, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.5, o: 0.6 } },
+  about: { x: 0.55, y: 0, s: 0.75, o: 0.9, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.45, o: 0.25 } },
+  /** Work: markery etap na 0 / 115 / 230vh sticky sekce (330vh); čip dojede až se sticky (m [0,75, 1]) */
+  work: [
+    { x: 0.5, y: 0, s: 0.95, o: 1, ...chip, m: [0.75, 1], mobile: workMobile },
+    { x: 0.5, y: 0, s: 1.15, o: 1, ...phone, mobile: { ...workMobile, s: 0.62 } },
+    { x: 0.5, y: 0, s: 1.38, o: 1, ...browser, mobile: { ...workMobile, s: 0.75 } },
+  ],
+  projects: { x: -0.68, y: -0.38, s: 0.45, o: 0.8, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.3, o: 0.2 } },
+  /** Tools (sticky 120svh v sekci 220svh): nad mřížkou celé držení, pak odjede nahoru a zmizí
+      (CV y 2,5 je mimo rozsah starteru −1,2…1,2 → zmizí přes opacity) */
+  tools: [
+    { x: 0.7, y: 0.5, s: 0.3, o: 0.25, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.25, o: 0.15 } },
+    { x: 0.7, y: 0.5, s: 0.3, o: 0.25, shape: 'sphere', at: 120, mobile: { x: 0, y: 0.55, s: 0.25, o: 0.15 } },
+    { x: 0.7, y: 1.2, s: 0.3, o: 0, shape: 'sphere', at: 220, ease: 'linear', mobile: { x: 0, y: 1.2, s: 0.25, o: 0 } },
+  ],
+  contact: { x: 0, y: 0.05, s: 1.5, o: 0.22, shape: 'sphere', mobile: { x: 0, y: 0.05, s: 0.9, o: 0.22 } },
+} satisfies Record<string, CoreAnchor | CoreAnchor[]>;

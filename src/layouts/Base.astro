@@ -1,33 +1,33 @@
 ---
-import '../styles/global.css';
-import { content, langs, pathFor, type Lang } from '../data/cv';
+// Knihovna (npm run starter:update ho přepíše): hlava stránky, písma z src/config/fonts.ts (patří webu),
+// hlavička z SiteHeader.astro (šablona webu), styly: tokens.css (web) → library.css (knihovna) → site.css (web).
+// Slot head: vlastní značky webu do <head> (hreflang alternativ jazyků, og:locale, rozměry og:image, apple-touch-icon…),
+// např. <link slot="head" rel="alternate" hreflang="en" href={…} />. Element s rel="alternate" mimo <head> vyhledávače
+// ignorují, proto slot a ne obsah stránky.
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/tokens.css';
+import '../styles/library.css';
+import '../styles/site.css';
 import { withBase } from '../lib/url';
-// Syne 600/800 + Geist 400/500 self-host (Fontsource, latin + latin-ext). ?url = cesta s hashem i s BASE_PATH
-import syne600 from '@fontsource/syne/files/syne-latin-600-normal.woff2?url';
-import syne600Ext from '@fontsource/syne/files/syne-latin-ext-600-normal.woff2?url';
-import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
-import syne800Ext from '@fontsource/syne/files/syne-latin-ext-800-normal.woff2?url';
-import geist400 from '@fontsource/geist/files/geist-latin-400-normal.woff2?url';
-import geist400Ext from '@fontsource/geist/files/geist-latin-ext-400-normal.woff2?url';
-import geist500 from '@fontsource/geist/files/geist-latin-500-normal.woff2?url';
-import geist500Ext from '@fontsource/geist/files/geist-latin-ext-500-normal.woff2?url';
-interface Props { lang: Lang; title: string; description: string }
-const { lang, title, description } = Astro.props;
-const { person } = content[lang];
-const abs = (path: string) => new URL(withBase(path), Astro.site).href;
-// og:image musí být absolutní URL (site + base)
-const ogImage = abs(person.avatar);
+import { face, fallbackFace } from '../lib/fonts';
+import { FONTS, FALLBACKS, PRELOAD } from '../config/fonts';
 
-const LATIN = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
-const LATIN_EXT = 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF';
-const face = (family: string, weight: number, src: string, range: string) =>
-  `@font-face{font-family:'${family}';font-style:normal;font-display:swap;font-weight:${weight};src:url(${src}) format('woff2');unicode-range:${range}}`;
-const fontFaces = [
-  face('Syne', 600, syne600Ext, LATIN_EXT), face('Syne', 600, syne600, LATIN),
-  face('Syne', 800, syne800Ext, LATIN_EXT), face('Syne', 800, syne800, LATIN),
-  face('Geist', 400, geist400Ext, LATIN_EXT), face('Geist', 400, geist400, LATIN),
-  face('Geist', 500, geist500Ext, LATIN_EXT), face('Geist', 500, geist500, LATIN),
-].join('\n');
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  /** absolutní nebo z public/ (např. 'og.jpg'); bez něj se og:image nevypisuje */
+  ogImage?: string;
+  /** testovací stránky (fixtures): noindex, mimo sitemapu */
+  noindex?: boolean;
+  /** text přepínače klidného režimu v hlavičce */
+  calmLabel?: string;
+}
+const { title, description, lang = 'cs', ogImage, noindex = false, calmLabel } = Astro.props;
+const abs = (path: string) => new URL(withBase(path), Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const fontFaces = [...FONTS.map(face), ...FALLBACKS.map((f) => fallbackFace(f, FONTS))].join('\n');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -36,38 +36,42 @@ const fontFaces = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={abs(pathFor(lang))} />
-    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(pathFor(l))} />)}
-    <link rel="alternate" hreflang="x-default" href={abs(pathFor('en'))} />
-    <meta property="og:url" content={abs(pathFor(lang))} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'cs_CZ'} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="400" />
-    <meta property="og:image:height" content="400" />
-    <meta property="og:image:alt" content={person.name} />
-    <link rel="icon" type="image/jpeg" href={withBase('RountmanLogo.jpg')} />
-    <link rel="apple-touch-icon" href={withBase('RountmanLogo.jpg')} />
-    <!-- jméno v heru (LCP) -->
-    <link rel="preload" href={syne800} as="font" type="font/woff2" crossorigin />
+    {ogImage && <meta property="og:image" content={/^https?:/.test(ogImage) ? ogImage : abs(ogImage)} />}
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <!-- písmo hera (LCP) -->
+    {PRELOAD.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <style is:global set:html={fontFaces}></style>
+    <slot name="head" />
     <!-- skrýt intro prvky ještě před prvním vykreslením (jen pokud se bude animovat) -->
     <script is:inline>
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      // klidný režim (scripts/calm.ts): uložený stav ještě před prvním vykreslením; calm = jako reduced motion
+      (function () {
+        var calm = false;
+        try { calm = localStorage.getItem('motion') === 'calm'; } catch (e) {}
+        if (calm) document.documentElement.dataset.motion = 'calm';
+        if (!calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      })();
     </script>
   </head>
   <body>
+    <SiteHeader calmLabel={calmLabel}><slot name="logo" slot="logo" /><slot name="nav" slot="nav" /><slot name="cta" slot="cta" /></SiteHeader>
     <slot />
     <script>
       import { initMotion } from '../scripts/motion';
       import { initCore } from '../scripts/core';
       import { initChrome, initLangSwitch, restoreHash } from '../scripts/chrome';
-      initChrome();
-      initLangSwitch();
-      initMotion();
-      initCore();
-      restoreHash();
+      import { initCalmToggle } from '../scripts/calm';
+      // každá vrstva zvlášť: chyba jedné nezastaví ostatní (efekty uvnitř initMotion izoluje runEffect)
+      const layers: [string, () => void][] = [
+        ['chrome', initChrome], ['lang-switch', initLangSwitch], ['calm', initCalmToggle], ['motion', initMotion], ['core', initCore], ['restore-hash', restoreHash],
+      ];
+      for (const [name, init] of layers) {
+        try { init(); } catch (e) { console.error(`[init] „${name}“ selhalo:`, e); }
+      }
     </script>
   </body>
 </html>

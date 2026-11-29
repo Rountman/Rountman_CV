@@ -1,0 +1,48 @@
+/* ───── Tokeny webu apecka-cv ─────
+   Hodnoty z BRIEF.md §3 = paleta a písma dosavadního CV (Rountman_CV, art direction D „Skleněné jádro“).
+   Kontrast na --bg #0b0d12: --fg 16,2 : 1, --muted 8,9 : 1 (oba WCAG AAA). */
+:root {
+  /* jediná mobilní hranice: = BP_MOBILE v src/scripts/bp.ts; v @media se píše číslem
+     (min-width: 900px) / (max-width: 899.98px), shodu hlídá tools/check-bp.mjs */
+  --bp-mobile: 900px;
+  /* horní bezpečná zóna: výška fixní hlavičky (12 px odsazení + tlačítko 44 px) + 8 px; v px, čte ji i JS (bp.ts headerH) */
+  --header-h: 64px;
+
+  --bg: #0b0d12;
+  --bg-deep: #07080c;
+  --fg: #e8eaf0;
+  --muted: #a9b0bf;
+  --line: rgba(232, 234, 240, 0.14);
+  --line-strong: rgba(232, 234, 240, 0.32);
+  --ring: rgba(232, 234, 240, 0.08);
+  /* bez barevného akcentu na textu (BRIEF §3 „Nechci“); akcent = popředí */
+  --accent: var(--fg);
+
+  /* duhové barvy: jen 3D objekt a 2px progress bar, nikdy text */
+  --iris-1: #7fd6e8;
+  --iris-2: #9c8cff;
+  --iris-3: #f2a7d8;
+  --iris-4: #ffe3a3;
+  /* barva 3D jádra (data-core): předvolba materiálu ji míchá s bílou podle tint (schema.ts → CORE.materials);
+     #dfe3ff = color materiálu objektu v CV */
+  --core-color: #dfe3ff;
+
+  /* Syne 600/800: jméno, nadpisy, role, projekty, e-mail. Geist 400/500: text, navigace, metadata.
+     Hned za písmem záložní písmo s metrikami (src/config/fonts.ts FALLBACKS) */
+  --display: 'Syne', 'Syne Fallback', system-ui, sans-serif;
+  --text: 'Geist', 'Geist Fallback', system-ui, sans-serif;
+  /* Syne ani Geist nemají osu wdth → data-hero-zoom by byl jen scale (na tomto webu se nepoužívá) */
+  --font-wdth: ;
+
+  /* typografická škála z CV */
+  --t-sm: 0.9375rem;
+  --t-base: 1rem;
+  --t-md: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  --t-lg: clamp(1.375rem, 1rem + 1.1vw, 1.875rem);
+  --t-xl: clamp(2.75rem, 1.6rem + 3.4vw, 4.5rem);
+  --t-about: clamp(1.75rem, 1rem + 2.4vw, 3.25rem);
+  --t-hero: clamp(4rem, 11vw, 10.5rem); /* 64–168 px */
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 88rem;
+}

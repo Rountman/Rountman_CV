@@ -1,0 +1,15 @@
+{
+  "$comment": "Brána (npm run gate). EN / a CS /cs/ = stejná stránka (CvPage.astro) se dvěma jazyky; obě s 3D jádrem → nogpuPerfMin 80 (CLAUDE.md). TBT rozpočet nechán 150 ms (pro 3D by starter dovolil 200): požadavek Tonyho = rezerva pod 150.",
+  "pages": [
+    { "path": "/", "label": "", "type": "web", "version": "efektivni", "modes": ["desktop", "mobile", "reduced", "webkit-mobile", "nojs", "nojs-mobile"], "seo": true, "lighthouse": { "gpuRuns": 3, "nogpuRuns": 1 }, "nogpuPerfMin": 80 },
+    { "path": "/cs/", "label": "cs", "type": "web", "version": "efektivni", "modes": ["desktop", "mobile", "reduced", "nojs-mobile"], "seo": true, "lighthouse": { "gpuRuns": 3, "nogpuRuns": 1 }, "nogpuPerfMin": 80 }
+  ],
+  "probes": [
+    { "name": "registry", "args": ["tools/probe-registry.mjs", "--base", "{base}", "--pages", "/,/cs/"] },
+    { "name": "cls", "args": ["tools/probe-cls.mjs", "--base", "{base}", "--pages", "/,/cs/"] },
+    { "name": "header", "args": ["tools/probe-header.mjs", "--base", "{base}", "--pages", "/,/cs/"] },
+    { "name": "calm", "args": ["tools/probe-calm.mjs", "--base", "{base}", "--pages", "/,/cs/"] },
+    { "name": "fonts", "args": ["tools/probe-fonts.mjs", "--base", "{base}", "--pages", "/,/cs/"] },
+    { "name": "invariants", "args": ["tools/probe-invariants.mjs", "--base", "{base}", "--pages", "/,/cs/"] }
+  ]
+}

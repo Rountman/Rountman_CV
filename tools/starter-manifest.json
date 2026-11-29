@@ -1,0 +1,102 @@
+{
+  "$comment": "Co starter dává webu. library = kopíruje npm run new a přepisuje npm run starter:update; template = jen při vytvoření webu (patří webu); shared = při vytvoření kopie, update jen ukáže diff (sloučení dělá agent webu). CLAUDE.md / AGENTS.md: jen blok mezi <!-- starter:begin --> a <!-- starter:end -->. packageJson: scripts a závislosti knihovny (update je sloučí, name / version / vlastní skripty a závislosti webu zůstanou, vyšší verze vyhrává).",
+  "library": [
+    "src/scripts/**",
+    "src/lib/**",
+    "src/components/CalmToggle.astro",
+    "src/components/LangSwitch.astro",
+    "src/components/CoreStage.astro",
+    "src/layouts/Base.astro",
+    "src/styles/library.css",
+    "tools/**",
+    "scripts/extract-frames.mjs",
+    ".github/workflows/**",
+    "EFFECTS.md"
+  ],
+  "libraryExclude": [
+    "tools/test-catalog.mjs",
+    "tools/new-site.mjs",
+    "tools/starter-update.mjs",
+    "tools/gen-placeholders.mjs",
+    "tools/starter-lib.mjs",
+    "tools/test-starter-update.mjs",
+    "tools/export-project.mjs"
+  ],
+  "rulesBlock": [
+    "CLAUDE.md",
+    "AGENTS.md"
+  ],
+  "template": [
+    {
+      "from": "src/components/SiteHeader.astro"
+    },
+    {
+      "from": "src/styles/tokens.css"
+    },
+    {
+      "from": "src/config/fonts.ts"
+    },
+    {
+      "from": "public/favicon.svg"
+    },
+    {
+      "from": "templates/site/site.css",
+      "to": "src/styles/site.css"
+    },
+    {
+      "from": "templates/site/BRIEF.md",
+      "to": "BRIEF.md"
+    },
+    {
+      "from": "templates/site/HANDOFF.md",
+      "to": "HANDOFF.md"
+    },
+    {
+      "from": "templates/site/site.ts",
+      "to": "src/data/site.ts"
+    },
+    {
+      "from": "templates/site/index.astro",
+      "to": "src/pages/index.astro"
+    },
+    {
+      "from": "templates/site/gate.config.json",
+      "to": "gate.config.json"
+    },
+    {
+      "from": "templates/site/gitignore",
+      "to": ".gitignore"
+    },
+    {
+      "from": "templates/site/CLAUDE.head.md",
+      "to": "CLAUDE.md"
+    },
+    {
+      "from": "templates/site/CLAUDE.head.md",
+      "to": "AGENTS.md"
+    },
+    {
+      "from": "src/pages/robots.txt.ts"
+    }
+  ],
+  "shared": [
+    "astro.config.mjs",
+    "tsconfig.json"
+  ],
+  "packageJson": {
+    "scripts": {
+      "dev": "astro dev",
+      "prebuild": "node tools/check-bp.mjs && node tools/gen-effects-doc.mjs",
+      "build": "astro build",
+      "postbuild": "node tools/render-core-poster.mjs",
+      "preview": "astro preview",
+      "check": "astro check",
+      "gate": "node tools/gate.mjs",
+      "gate:quick": "node tools/gate-quick.mjs",
+      "check:bp": "node tools/check-bp.mjs",
+      "check:invariants": "node tools/probe-invariants.mjs",
+      "fonts:metrics": "node tools/font-metrics.mjs",
+      "frames": "node scripts/extract-frames.mjs"
+    }
+  }
+}
