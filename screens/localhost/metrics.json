@@ -1,7 +1,7 @@
 {
-  "url": "http://localhost:4400/",
+  "url": "http://localhost:4401/",
   "host": "localhost",
-  "date": "2026-11-29T20:59:05.735Z",
+  "date": "2026-11-29T23:28:58.434Z",
   "quick": false,
   "points": [
     0,
@@ -27,9 +27,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 701,
+      "loadMs": 1162,
       "lcp": {
-        "ms": 1448,
+        "ms": 1548,
         "el": "H1"
       },
       "consent": null,
@@ -37,74 +37,81 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 291,
-        "afterScroll": 291,
+        "atLoad": 293,
+        "afterScroll": 293,
         "requests": [
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
@@ -115,88 +122,95 @@
           "Document": 5,
           "Stylesheet": 5,
           "Font": 62,
-          "Image": 13,
+          "Image": 14,
           "Script": 65,
           "Other": 8,
           "script": 133
         },
         "byCategoryKB": {
-          "JS": 198,
+          "JS": 199,
           "písma": 62,
-          "obrázky": 21,
+          "obrázky": 22,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
-            "c": "písma",
-            "kb": 14,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -208,7 +222,7 @@
         "covered": []
       },
       "cls": {
-        "load": 0,
+        "load": 0.0007,
         "scroll": {
           "sum": 0,
           "maxWindow": 0,
@@ -219,20 +233,20 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 8605,
-        "screens": 9.56,
+        "scrollHeight": 9550,
+        "screens": 10.61,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 24.5,
-            "screens": 2.3,
+            "startPct": 21.8,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           },
           {
-            "startPct": 74,
+            "startPct": 76.9,
             "screens": 1.2,
             "cls": "tools-sticky"
           }
@@ -264,20 +278,20 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 8605,
-        "screens": 9.56,
+        "scrollHeight": 9550,
+        "screens": 10.61,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 24.5,
-            "screens": 2.3,
+            "startPct": 21.8,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           },
           {
-            "startPct": 74,
+            "startPct": 76.9,
             "screens": 1.2,
             "cls": "tools-sticky"
           }
@@ -314,7 +328,7 @@
         "cssScrollTimeline": 1,
         "gsapVersionGuess": "3.15.1",
         "threeRevisionGuess": "187",
-        "scriptKB": 723
+        "scriptKB": 725
       },
       "shots": [
         "screens-raw/localhost/desktop/000.jpg",
@@ -339,9 +353,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 677,
+      "loadMs": 718,
       "lcp": {
-        "ms": 1492,
+        "ms": 1532,
         "el": "H1"
       },
       "consent": null,
@@ -349,74 +363,81 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 285,
-        "afterScroll": 285,
+        "atLoad": 286,
+        "afterScroll": 286,
         "requests": [
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
@@ -433,82 +454,89 @@
           "script": 133
         },
         "byCategoryKB": {
-          "JS": 198,
+          "JS": 199,
           "písma": 62,
-          "obrázky": 15,
+          "obrázky": 16,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -531,16 +559,16 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 7315,
-        "screens": 8.67,
+        "scrollHeight": 8286,
+        "screens": 9.82,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 20.9,
-            "screens": 2.3,
+            "startPct": 18.1,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -571,16 +599,16 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 7315,
-        "screens": 8.67,
+        "scrollHeight": 8286,
+        "screens": 9.82,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 20.9,
-            "screens": 2.3,
+            "startPct": 18.1,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -632,9 +660,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 675,
+      "loadMs": 633,
       "lcp": {
-        "ms": 188,
+        "ms": 152,
         "el": "H1"
       },
       "consent": null,
@@ -642,67 +670,74 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 158,
-        "afterScroll": 158,
+        "atLoad": 159,
+        "afterScroll": 159,
         "requests": [
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
-            "c": "obrázky",
-            "kb": 13,
-            "t": "Image",
-            "m": "image/webp"
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 14,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
@@ -712,81 +747,88 @@
         "byTypeKB": {
           "Document": 5,
           "Stylesheet": 5,
-          "Image": 13,
           "Font": 62,
+          "Image": 14,
           "Script": 65,
           "Other": 8
         },
         "byCategoryKB": {
           "JS": 65,
           "písma": 62,
-          "obrázky": 21,
+          "obrázky": 22,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
-            "c": "písma",
-            "kb": 14,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -809,16 +851,16 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 7611,
-        "screens": 8.46,
+        "scrollHeight": 8556,
+        "screens": 9.51,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 28.2,
-            "screens": 2.3,
+            "startPct": 24.7,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -849,16 +891,16 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 7611,
-        "screens": 8.46,
+        "scrollHeight": 8556,
+        "screens": 9.51,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 28.2,
-            "screens": 2.3,
+            "startPct": 24.7,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -905,9 +947,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 609,
+      "loadMs": 567,
       "lcp": {
-        "ms": 3634,
+        "ms": 3607,
         "el": "P"
       },
       "consent": null,
@@ -919,56 +961,63 @@
         "afterScroll": 144,
         "requests": [
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "document",
             "m": "text/html; charset=utf-8"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
-            "c": "písma",
-            "kb": 13,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
-            "c": "písma",
-            "kb": 13,
-            "t": "font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "font",
@@ -991,60 +1040,67 @@
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "document",
             "m": "text/html; charset=utf-8"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -1062,16 +1118,16 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 7315,
-        "screens": 8.67,
+        "scrollHeight": 8286,
+        "screens": 9.82,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 20.9,
-            "screens": 2.3,
+            "startPct": 18.1,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -1102,16 +1158,16 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 7315,
-        "screens": 8.67,
+        "scrollHeight": 8286,
+        "screens": 9.82,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 20.9,
-            "screens": 2.3,
+            "startPct": 18.1,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -1161,67 +1217,74 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 615,
+      "loadMs": 600,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 93,
-        "afterScroll": 93,
+        "atLoad": 94,
+        "afterScroll": 94,
         "requests": [
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
@@ -1232,71 +1295,78 @@
           "Document": 5,
           "Stylesheet": 5,
           "Font": 62,
-          "Image": 13,
+          "Image": 14,
           "Other": 8
         },
         "byCategoryKB": {
           "písma": 62,
-          "obrázky": 21,
+          "obrázky": 22,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
-            "c": "písma",
-            "kb": 14,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -1312,7 +1382,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 101,
+        "checked": 105,
         "hidden": [],
         "skipped": [
           {
@@ -1329,6 +1399,11 @@
             "el": "div.hint",
             "why": "aria-hidden",
             "text": "Scroll"
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
           },
           {
             "el": "div.stages-mark",
@@ -1390,8 +1465,8 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 6227,
-        "screens": 6.92,
+        "scrollHeight": 6340,
+        "screens": 7.04,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1424,8 +1499,8 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 6227,
-        "screens": 6.92,
+        "scrollHeight": 6340,
+        "screens": 7.04,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1474,67 +1549,74 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 587,
+      "loadMs": 614,
       "lcp": null,
       "consent": null,
       "gate": null,
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 87,
-        "afterScroll": 87,
+        "atLoad": 88,
+        "afterScroll": 88,
         "requests": [
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
@@ -1550,66 +1632,73 @@
         },
         "byCategoryKB": {
           "písma": 62,
-          "obrázky": 15,
+          "obrázky": 16,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/",
+            "u": "http://localhost:4401/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -1625,7 +1714,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 101,
+        "checked": 105,
         "hidden": [],
         "skipped": [
           {
@@ -1642,6 +1731,11 @@
             "el": "div.hint",
             "why": "aria-hidden",
             "text": "Scroll"
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
           },
           {
             "el": "div.stages-mark",
@@ -1703,8 +1797,8 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 5920,
-        "screens": 7.01,
+        "scrollHeight": 6132,
+        "screens": 7.27,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1737,8 +1831,8 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 5920,
-        "screens": 7.01,
+        "scrollHeight": 6132,
+        "screens": 7.27,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -1787,9 +1881,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 1272,
+      "loadMs": 1186,
       "lcp": {
-        "ms": 1608,
+        "ms": 1592,
         "el": "H1"
       },
       "consent": null,
@@ -1797,95 +1891,102 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 311,
-        "afterScroll": 311,
+        "atLoad": 313,
+        "afterScroll": 313,
         "requests": [
           {
-            "u": "http://localhost:4400/cs/",
+            "u": "http://localhost:4401/cs/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
-            "c": "obrázky",
-            "kb": 13,
-            "t": "Image",
-            "m": "image/webp"
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 14,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
-            "c": "písma",
-            "kb": 6,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
@@ -1895,99 +1996,99 @@
         "byTypeKB": {
           "Document": 5,
           "Stylesheet": 5,
-          "Image": 13,
           "Font": 82,
+          "Image": 14,
           "Script": 65,
           "Other": 8,
           "script": 133
         },
         "byCategoryKB": {
-          "JS": 198,
+          "JS": 199,
           "písma": 82,
-          "obrázky": 21,
+          "obrázky": 22,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
-            "c": "písma",
-            "kb": 14,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
@@ -2014,20 +2115,20 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 8605,
-        "screens": 9.56,
+        "scrollHeight": 9550,
+        "screens": 10.61,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 24.5,
-            "screens": 2.3,
+            "startPct": 21.8,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           },
           {
-            "startPct": 74,
+            "startPct": 76.9,
             "screens": 1.2,
             "cls": "tools-sticky"
           }
@@ -2059,20 +2160,20 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 8605,
-        "screens": 9.56,
+        "scrollHeight": 9550,
+        "screens": 10.61,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 24.5,
-            "screens": 2.3,
+            "startPct": 21.8,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           },
           {
-            "startPct": 74,
+            "startPct": 76.9,
             "screens": 1.2,
             "cls": "tools-sticky"
           }
@@ -2109,7 +2210,7 @@
         "cssScrollTimeline": 1,
         "gsapVersionGuess": "3.15.1",
         "threeRevisionGuess": "187",
-        "scriptKB": 723
+        "scriptKB": 725
       },
       "shots": [
         "screens-raw/localhost/desktop-cs/000.jpg",
@@ -2134,7 +2235,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 733,
+      "loadMs": 728,
       "lcp": {
         "ms": 1512,
         "el": "H1"
@@ -2144,95 +2245,102 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 306,
-        "afterScroll": 306,
+        "atLoad": 307,
+        "afterScroll": 307,
         "requests": [
           {
-            "u": "http://localhost:4400/cs/",
+            "u": "http://localhost:4401/cs/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
@@ -2249,92 +2357,92 @@
           "script": 133
         },
         "byCategoryKB": {
-          "JS": 198,
+          "JS": 199,
           "písma": 82,
-          "obrázky": 15,
+          "obrázky": 16,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "u": "http://localhost:4401/assets/scene-D8IjSZrS.js",
             "c": "JS",
             "kb": 133,
             "t": "script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
@@ -2361,16 +2469,16 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 7284,
-        "screens": 8.63,
+        "scrollHeight": 8254,
+        "screens": 9.78,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 20.5,
-            "screens": 2.3,
+            "startPct": 17.8,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -2401,16 +2509,16 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 7284,
-        "screens": 8.63,
+        "scrollHeight": 8254,
+        "screens": 9.78,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 20.5,
-            "screens": 2.3,
+            "startPct": 17.8,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -2462,9 +2570,9 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 648,
+      "loadMs": 642,
       "lcp": {
-        "ms": 168,
+        "ms": 152,
         "el": "H1"
       },
       "consent": null,
@@ -2472,88 +2580,95 @@
       "scroller": null,
       "errors": [],
       "transferKB": {
-        "atLoad": 178,
-        "afterScroll": 178,
+        "atLoad": 180,
+        "afterScroll": 180,
         "requests": [
           {
-            "u": "http://localhost:4400/cs/",
+            "u": "http://localhost:4401/cs/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
-            "c": "písma",
-            "kb": 6,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
@@ -2564,97 +2679,97 @@
           "Document": 5,
           "Stylesheet": 5,
           "Font": 82,
-          "Image": 13,
+          "Image": 14,
           "Script": 65,
           "Other": 8
         },
         "byCategoryKB": {
           "písma": 82,
           "JS": 65,
-          "obrázky": 21,
+          "obrázky": 22,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "u": "http://localhost:4401/assets/Base.astro_astro_type_script_index_0_lang.CC7lgwqK.js",
             "c": "JS",
             "kb": 65,
             "t": "Script",
             "m": "text/javascript"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
-            "c": "písma",
-            "kb": 14,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "u": "http://localhost:4401/core/cv-desktop.webp",
             "c": "obrázky",
-            "kb": 13,
+            "kb": 14,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/cs/",
+            "u": "http://localhost:4401/cs/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
@@ -2681,16 +2796,16 @@
       "atLoad": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 7611,
-        "screens": 8.46,
+        "scrollHeight": 8556,
+        "screens": 9.51,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 28.2,
-            "screens": 2.3,
+            "startPct": 24.7,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -2721,16 +2836,16 @@
       "afterScroll": {
         "vw": 1440,
         "vh": 900,
-        "scrollHeight": 7611,
-        "screens": 8.46,
+        "scrollHeight": 8556,
+        "screens": 9.51,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
         "pinScreens": 0,
         "sticky": [
           {
-            "startPct": 28.2,
-            "screens": 2.3,
+            "startPct": 24.7,
+            "screens": 3.45,
             "cls": "stages-sticky work-sticky"
           }
         ],
@@ -2777,7 +2892,7 @@
       "status": 200,
       "blocked": false,
       "loadError": null,
-      "loadMs": 620,
+      "loadMs": 613,
       "lcp": null,
       "consent": null,
       "gate": null,
@@ -2788,77 +2903,84 @@
         "afterScroll": 108,
         "requests": [
           {
-            "u": "http://localhost:4400/cs/",
+            "u": "http://localhost:4401/cs/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
+          },
+          {
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
-            "c": "písma",
-            "kb": 14,
-            "t": "Font",
-            "m": "font/woff2"
-          },
-          {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
@@ -2868,93 +2990,100 @@
         "byTypeKB": {
           "Document": 5,
           "Stylesheet": 5,
-          "Image": 7,
           "Font": 82,
+          "Image": 7,
           "Other": 8
         },
         "byCategoryKB": {
           "písma": 82,
-          "obrázky": 15,
+          "obrázky": 16,
           "HTML": 5,
           "CSS": 5
         },
         "largest": [
           {
-            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-800-normal.EehdNYzx.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-600-normal.BiwQbQXw.woff2",
             "c": "písma",
             "kb": 14,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-400-normal.B40WzpMT.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-500-normal.CTWBw9NS.woff2",
             "c": "písma",
             "kb": 13,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "u": "http://localhost:4401/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
             "c": "písma",
             "kb": 8,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/favicon.svg",
+            "u": "http://localhost:4401/favicon.svg",
             "c": "obrázky",
             "kb": 8,
             "t": "Other",
             "m": "image/svg+xml"
           },
           {
-            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "u": "http://localhost:4401/core/cv-mobile.webp",
             "c": "obrázky",
             "kb": 7,
             "t": "Image",
             "m": "image/webp"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "u": "http://localhost:4401/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
             "c": "písma",
             "kb": 6,
             "t": "Font",
             "m": "font/woff2"
           },
           {
-            "u": "http://localhost:4400/cs/",
+            "u": "http://localhost:4401/cs/",
             "c": "HTML",
             "kb": 5,
             "t": "Document",
             "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4401/assets/CvPage.DzXYLlUe.css",
+            "c": "CSS",
+            "kb": 5,
+            "t": "Stylesheet",
+            "m": "text/css"
           }
         ]
       },
@@ -2970,7 +3099,7 @@
         "scroll": null
       },
       "visibility": {
-        "checked": 101,
+        "checked": 105,
         "hidden": [],
         "skipped": [
           {
@@ -2987,6 +3116,11 @@
             "el": "div.hint",
             "why": "aria-hidden",
             "text": "Scroll"
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
           },
           {
             "el": "div.stages-mark",
@@ -3048,8 +3182,8 @@
       "atLoad": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 5866,
-        "screens": 6.95,
+        "scrollHeight": 6055,
+        "screens": 7.17,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -3082,8 +3216,8 @@
       "afterScroll": {
         "vw": 390,
         "vh": 844,
-        "scrollHeight": 5866,
-        "screens": 6.95,
+        "scrollHeight": 6055,
+        "screens": 7.17,
         "innerScroller": false,
         "pins": [],
         "pinCount": 0,
@@ -3127,60 +3261,60 @@
   "lighthouse-cs": {
     "version": "13.6.0",
     "form": "mobile",
-    "url": "http://localhost:4400/cs/",
+    "url": "http://localhost:4401/cs/",
     "seoInGate": true,
     "gate": "splněno",
     "gpu": {
       "flags": "--headless=new --enable-gpu --use-angle=d3d11",
       "median": {
         "runs": 3,
-        "perf": 99,
+        "perf": 98,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 2011,
-        "tbtMs": 1,
-        "cls": 0.005,
-        "weightKB": 306
+        "lcpMs": 2134,
+        "tbtMs": 84,
+        "cls": 0,
+        "weightKB": 307
       },
       "runs": [
         {
           "gpu": true,
-          "perf": 99,
+          "perf": 98,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 2007,
-          "tbtMs": 1,
-          "cls": 0.005,
-          "weightKB": 306,
-          "fetched": "2026-11-29T21:03:15.319Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 2011,
-          "tbtMs": 0,
-          "cls": 0.005,
-          "weightKB": 306,
-          "fetched": "2026-11-29T21:03:29.571Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 2128,
-          "tbtMs": 91,
+          "lcpMs": 2139,
+          "tbtMs": 88,
           "cls": 0,
-          "weightKB": 306,
-          "fetched": "2026-11-29T21:03:43.733Z",
+          "weightKB": 307,
+          "fetched": "2026-11-29T23:33:03.977Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 98,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2134,
+          "tbtMs": 84,
+          "cls": 0,
+          "weightKB": 307,
+          "fetched": "2026-11-29T23:33:18.311Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2113,
+          "tbtMs": 79,
+          "cls": 0,
+          "weightKB": 307,
+          "fetched": "2026-11-29T23:33:32.927Z",
           "version": "13.6.0"
         }
       ]
@@ -3189,27 +3323,27 @@
       "flags": "--headless=new --disable-gpu",
       "median": {
         "runs": 1,
-        "perf": 99,
+        "perf": 98,
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 2004,
-        "tbtMs": 0,
-        "cls": 0.005,
-        "weightKB": 173
+        "lcpMs": 2130,
+        "tbtMs": 84,
+        "cls": 0,
+        "weightKB": 174
       },
       "runs": [
         {
           "gpu": false,
-          "perf": 99,
+          "perf": 98,
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 2004,
-          "tbtMs": 0,
-          "cls": 0.005,
-          "weightKB": 173,
-          "fetched": "2026-11-29T21:03:58.245Z",
+          "lcpMs": 2130,
+          "tbtMs": 84,
+          "cls": 0,
+          "weightKB": 174,
+          "fetched": "2026-11-29T23:33:46.908Z",
           "version": "13.6.0"
         }
       ],
@@ -3219,7 +3353,7 @@
   "lighthouse": {
     "version": "13.6.0",
     "form": "mobile",
-    "url": "http://localhost:4400/",
+    "url": "http://localhost:4401/",
     "seoInGate": true,
     "gate": "splněno",
     "gpu": {
@@ -3230,10 +3364,10 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 1999,
-        "tbtMs": 0,
-        "cls": 0.005,
-        "weightKB": 285
+        "lcpMs": 2108,
+        "tbtMs": 77,
+        "cls": 0,
+        "weightKB": 286
       },
       "runs": [
         {
@@ -3242,37 +3376,37 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 1999,
-          "tbtMs": 0,
-          "cls": 0.005,
-          "weightKB": 285,
-          "fetched": "2026-11-29T21:01:03.171Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 1995,
-          "tbtMs": 0,
-          "cls": 0.005,
-          "weightKB": 285,
-          "fetched": "2026-11-29T21:01:17.098Z",
-          "version": "13.6.0"
-        },
-        {
-          "gpu": true,
-          "perf": 99,
-          "a11y": 100,
-          "bp": 100,
-          "seo": 100,
-          "lcpMs": 2100,
-          "tbtMs": 68,
+          "lcpMs": 2101,
+          "tbtMs": 71,
           "cls": 0,
-          "weightKB": 285,
-          "fetched": "2026-11-29T21:01:31.207Z",
+          "weightKB": 286,
+          "fetched": "2026-11-29T23:30:52.594Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2111,
+          "tbtMs": 77,
+          "cls": 0,
+          "weightKB": 286,
+          "fetched": "2026-11-29T23:31:06.495Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2108,
+          "tbtMs": 78,
+          "cls": 0,
+          "weightKB": 286,
+          "fetched": "2026-11-29T23:31:20.572Z",
           "version": "13.6.0"
         }
       ]
@@ -3285,10 +3419,10 @@
         "a11y": 100,
         "bp": 100,
         "seo": 100,
-        "lcpMs": 2109,
-        "tbtMs": 76,
+        "lcpMs": 2101,
+        "tbtMs": 67,
         "cls": 0,
-        "weightKB": 152
+        "weightKB": 153
       },
       "runs": [
         {
@@ -3297,11 +3431,11 @@
           "a11y": 100,
           "bp": 100,
           "seo": 100,
-          "lcpMs": 2109,
-          "tbtMs": 76,
+          "lcpMs": 2101,
+          "tbtMs": 67,
           "cls": 0,
-          "weightKB": 152,
-          "fetched": "2026-11-29T21:01:45.429Z",
+          "weightKB": 153,
+          "fetched": "2026-11-29T23:31:34.616Z",
           "version": "13.6.0"
         }
       ],
@@ -3310,7 +3444,7 @@
   },
   "history": [
     {
-      "date": "2026-11-29T20:59:05.735Z",
+      "date": "2026-11-29T23:28:58.434Z",
       "modes": [
         "desktop",
         "mobile",
@@ -3321,7 +3455,7 @@
       ]
     },
     {
-      "date": "2026-11-29T20:59:05.735Z",
+      "date": "2026-11-29T23:28:58.434Z",
       "modes": [
         "desktop",
         "mobile",

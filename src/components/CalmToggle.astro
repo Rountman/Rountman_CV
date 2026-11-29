@@ -1,6 +1,6 @@
 ---
 /**
- * Přepínač klidného režimu (knihovna; logika scripts/calm.ts, styl library.css). Bez JS skrytý (hidden, JS ho
+ * Přepínač „Bez animací“ = klidný režim (knihovna, VOLITELNÝ: zobrazí ho hlavička jen s <Base calm>; logika scripts/calm.ts, styl library.css). Bez JS skrytý (hidden, JS ho
  * odstraní). Systémový reduce: aria-pressed="true", disabled, vysvětlení v title a aria-describedby.
  */
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
   /** vysvětlení, když je omezení pohybu zapnuté v systému (tlačítko je pak zapnuté a neaktivní) */
   systemText?: string;
 }
-const { label = 'Klidný režim', systemText = 'Zapnuto systémem: omezení pohybu je nastavené v zařízení.' } = Astro.props;
+const { label = 'Bez animací', systemText = 'Zapnuto systémem: omezení pohybu je nastavené v zařízení.' } = Astro.props;
 ---
 <button type="button" class="calm-toggle" data-calm-toggle aria-pressed="false" hidden>{label}</button>
 <span id="calm-desc" class="visually-hidden" data-calm-desc>{systemText}</span>

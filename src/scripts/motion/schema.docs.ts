@@ -220,7 +220,7 @@ export const DOCS: Record<string, EffectDocs> = {
     status: 'funkční (playground)',
     does: 'Odkrytí ořezem (clip-path) podle scrollu, čistě v CSS: animation-timeline: view() v @supports, rozsah animation-range entry 10 % → cover 40 %, easing cubic-bezier(0.2, 0.7, 0.2, 1), fill both. JS jen zapíše parametry jako proměnné CSS; žádný ScrollTrigger, žádná práce na hlavním vlákně při scrollu.',
     mobile: 'stejné jako desktop',
-    fallback: 'reduced motion, klidný režim, bez JS a prohlížeč bez scroll-driven animací: clip-path none (obsah rovnou celý vidět)',
+    fallback: 'reduced motion, „Bez animací“ (klidný režim), bez JS a prohlížeč bez scroll-driven animací: clip-path none (obsah rovnou celý vidět)',
     variants: {
       '': 'jako inset',
       'inset': 'inset(12% 12% 12% 12% round 24px) → inset(0 0 0 0 round 0)',
@@ -238,7 +238,7 @@ export const DOCS: Record<string, EffectDocs> = {
     status: 'funkční (playground)',
     does: 'Nadpis se zaostří a vyjede podle scrollu, celý prvek (bez SplitText), čistě v CSS: animation-timeline: view() v @supports. Desktop: filter blur(12px) → 0, opacity 0 → 1, translate 0 16px → 0; rozsah animation-range entry 0 % → cover 30 %, easing cubic-bezier(0.2, 0.7, 0.2, 1), fill both. JS jen zapíše parametry jako proměnné CSS.',
     mobile: 'bez bluru (filter na mobilu nikdy), jen opacity 0 → 1 a translate 16px → 0',
-    fallback: 'reduced motion, klidný režim, bez JS a prohlížeč bez scroll-driven animací: bez animace, plně vidět',
+    fallback: 'reduced motion, „Bez animací“ (klidný režim), bez JS a prohlížeč bez scroll-driven animací: bez animace, plně vidět',
     variants: {},
     params: {
       'start': 'začátek rozsahu: entry X %',
@@ -251,7 +251,7 @@ export const DOCS: Record<string, EffectDocs> = {
     status: 'funkční (playground)',
     does: 'Nekonečný vodorovný pás: obsah se zduplikuje (klony aria-hidden="true" + inert) tak, aby pás pokryl 2× šířku okna, a jede translateX přes gsap.ticker; poloha modulo délka jedné sady = smyčka bez skoku. Scroll pás zrychlí: rychlost = základ × (1 + min(|velocity| / 1000, 3)), směr podle směru scrollu, návrat k základu za 0,6 s (power2.out). Pauza mimo okno (IntersectionObserver), ve skrytém tabu, při najetí myší a při fokusu uvnitř.',
     mobile: 'stejné, základ 28 px/s (data-marquee-speed-mobile)',
-    fallback: 'reduced motion, klidný režim a bez JS: pás stojí, položky se zalomí do více řádků (flex-wrap), všechny vidět. WCAG 2.2.2 (pohyb déle než 5 s): mechanismus pro zastavení = přepínač klidného režimu v hlavičce (pás se zastaví a zalomí), navíc pauza při najetí myší a fokusu.',
+    fallback: 'reduced motion, „Bez animací“ (klidný režim) a bez JS: pás stojí, položky se zalomí do více řádků (flex-wrap), všechny vidět. WCAG 2.2.2 (pohyb déle než 5 s): mechanismus pro zastavení = přepínač „Bez animací“ v hlavičce (pás se zastaví a zalomí): web s marquee ho MUSÍ zapnout (<Base calm>, výchozí je vypnutý); navíc pauza při najetí myší a fokusu.',
     variants: {
       '': 'jako left',
       'left': 'pás jede doleva',
@@ -268,7 +268,7 @@ export const DOCS: Record<string, EffectDocs> = {
     status: 'funkční (playground)',
     does: 'Sticky stoh karet bez pinu: karta i drží na top = max(--stack-top, --header-h + 8 px) + i × offset. Když přijíždí karta i + 1 (její top od \'top bottom\' po svůj sticky top), předchozí karta se zmenší 1 → scale a ztmaví (pseudo-prvek ::after, černá opacity 0 → dim; žádný filter). Scrub 0.5, ease none. Poslední karta zůstane plně čitelná a sekce pak normálně odjede (bez dojezdu, bez prázdné obrazovky, 0 pin-spacerů).',
     mobile: 'stejné, offset 10 px (data-stack-offset-mobile)',
-    fallback: 'reduced motion, klidný režim a bez JS: karty pod sebou bez sticky (třídu .stack-on dává JS)',
+    fallback: 'reduced motion, „Bez animací“ (klidný režim) a bez JS: karty pod sebou bez sticky (třídu .stack-on dává JS)',
     variants: {},
     params: {
       'top': 'horní hrana stohu (sticky top 1. karty); vždy aspoň --header-h + 8 px',
@@ -342,7 +342,7 @@ export const CORE_DOCS = {
     y: 'svislá poloha: podíl poloviny výšky okna (kladné = nahoru)',
     s: 'velikost (scale)',
     o: 'krytí (opacity)',
-    shape: 'tvar z registru (registerShape): sphere | superellipsoid | rounded-box | vlastní; parametry tvaru jsou klíče kotvy (viz Tvary)',
+    shape: 'tvar z registru (registerShape): sphere | superellipsoid | superbox | rounded-box | vlastní; parametry tvaru jsou klíče kotvy (viz Tvary)',
     material: 'předvolba materiálu kotvy (glass | chrome | matte | metal); prázdné = data-core-material stránky; mezi kotvami se čísla i barvy světel prolínají',
     m: 'okno morphu tvaru na cestě K této kotvě [od, do] (podíl úseku); [0.75, 1] = tvar dojede, až je kotva doma',
     mobile: 'objekt {x, y, s, o} s absolutními hodnotami pro mobil; chybí = x 0, y + 0.25 (aspoň 0.55: objekt v horní části nad textem), s × 0.6, o × 0.6; překryv textu hlídá tools/probe-core.mjs',
@@ -359,11 +359,16 @@ export const CORE_DOCS = {
   shapes: {
     sphere: 'koule (výchozí)',
     superellipsoid: 'superkvadrika: e = exponent kolem osy y, n = exponent od pólu k pólu (1 = koule, < 1 hranatější, > 1 špičatější)',
-    'rounded-box': 'zaoblený kvádr: w, h, d = rozměry (koule = 2), r = poloměr zaoblení',
+    superbox: 'superelipsoid s poloosami (deska, telefon, monitor): w, h, d = rozměry (koule = 2), n = exponent (2 = elipsoid, 8–14 = kvádr s plynule zaoblenými hranami); hrany hladké i na řídké síti, pro ploché tvary lepší než rounded-box',
+    'rounded-box': 'zaoblený kvádr: w, h, d = rozměry (koule = 2), r = poloměr zaoblení (zakřivení jen v úzkém pásu hran: na řídké síti hranaté rohy, pro ploché tvary raději superbox)',
   } as Record<string, string>,
   shapeParams: {
     'superellipsoid.e': 'exponent kolem osy y',
     'superellipsoid.n': 'exponent od pólu k pólu',
+    'superbox.w': 'šířka',
+    'superbox.h': 'výška',
+    'superbox.d': 'hloubka',
+    'superbox.n': 'exponent (ostrost hran)',
     'rounded-box.w': 'šířka',
     'rounded-box.h': 'výška',
     'rounded-box.d': 'hloubka',

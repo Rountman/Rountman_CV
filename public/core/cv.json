@@ -1,6 +1,6 @@
 {
-  "hash": "aa62d951f2e97d90",
-  "rendered": "2026-11-29T19:20:52.331Z",
+  "hash": "f3eac00f191d3c3b",
+  "rendered": "2026-11-29T22:26:34.163Z",
   "desktop": {
     "file": "cv-desktop.webp",
     "w": 456,
@@ -10,7 +10,7 @@
     "dx": -25.3333,
     "dy": -25.5,
     "sw": 50.6667,
-    "bytes": 12740,
+    "bytes": 13882,
     "quality": 82
   },
   "mobile": {
@@ -22,7 +22,7 @@
     "dx": -10.2488,
     "dy": -10.4739,
     "sw": 20.4976,
-    "bytes": 7082,
+    "bytes": 7326,
     "quality": 82
   }
 }

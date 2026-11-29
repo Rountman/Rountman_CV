@@ -20,10 +20,13 @@ interface Props {
   ogImage?: string;
   /** testovací stránky (fixtures): noindex, mimo sitemapu */
   noindex?: boolean;
-  /** text přepínače klidného režimu v hlavičce */
+  /** přepínač „Bez animací“ (klidný režim) v hlavičce; výchozí bez něj: animace vypne jen systémové omezení pohybu.
+      Zapnout, když web potřebuje vlastní zastavení pohybu (data-marquee: WCAG 2.2.2) */
+  calm?: boolean;
+  /** text přepínače „Bez animací“ v hlavičce */
   calmLabel?: string;
 }
-const { title, description, lang = 'cs', ogImage, noindex = false, calmLabel } = Astro.props;
+const { title, description, lang = 'cs', ogImage, noindex = false, calm = false, calmLabel } = Astro.props;
 const abs = (path: string) => new URL(withBase(path), Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -47,18 +50,25 @@ const fontFaces = [...FONTS.map(face), ...FALLBACKS.map((f) => fallbackFace(f, F
     <style is:global set:html={fontFaces}></style>
     <slot name="head" />
     <!-- skrýt intro prvky ještě před prvním vykreslením (jen pokud se bude animovat) -->
-    <script is:inline>
-      // klidný režim (scripts/calm.ts): uložený stav ještě před prvním vykreslením; calm = jako reduced motion
-      (function () {
-        var calm = false;
-        try { calm = localStorage.getItem('motion') === 'calm'; } catch (e) {}
-        if (calm) document.documentElement.dataset.motion = 'calm';
-        if (!calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
-      })();
-    </script>
+    {calm ? (
+      <script is:inline>
+        // klidný režim (scripts/calm.ts): uložený stav ještě před prvním vykreslením; calm = jako reduced motion
+        (function () {
+          var calm = false;
+          try { calm = localStorage.getItem('motion') === 'calm'; } catch (e) {}
+          if (calm) document.documentElement.dataset.motion = 'calm';
+          if (!calm && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        })();
+      </script>
+    ) : (
+      <script is:inline>
+        // bez přepínače „Bez animací“: animace vypne jen systémové omezení pohybu (uložený stav se nečte)
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      </script>
+    )}
   </head>
   <body>
-    <SiteHeader calmLabel={calmLabel}><slot name="logo" slot="logo" /><slot name="nav" slot="nav" /><slot name="cta" slot="cta" /></SiteHeader>
+    <SiteHeader calm={calm} calmLabel={calmLabel}><slot name="logo" slot="logo" /><slot name="nav" slot="nav" /><slot name="cta" slot="cta" /></SiteHeader>
     <slot />
     <script>
       import { initMotion } from '../scripts/motion';

@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29T21:07:15.799Z",
+  "date": "2026-11-29T23:36:13.494Z",
   "delayMs": 3000,
   "label": "",
   "runs": {
@@ -9,16 +9,15 @@
       "slowShifts": [
         {
           "v": 0.0007,
-          "t": 3137,
+          "t": 3106,
           "src": [
-            "P.intro",
-            "A.lang-switch"
+            "P.intro"
           ]
         }
       ],
       "fontsReadyMs": {
-        "reference": 206,
-        "slow": 3157
+        "reference": 158,
+        "slow": 3137
       },
       "fontRequestsDelayed": 5,
       "triggers": 1,
@@ -29,18 +28,10 @@
     " mobile": {
       "clsLoadReference": 0,
       "clsLoadSlowFont": 0,
-      "slowShifts": [
-        {
-          "v": 0,
-          "t": 3119,
-          "src": [
-            "A.lang-switch"
-          ]
-        }
-      ],
+      "slowShifts": [],
       "fontsReadyMs": {
-        "reference": 114,
-        "slow": 3128
+        "reference": 107,
+        "slow": 3119
       },
       "fontRequestsDelayed": 5,
       "triggers": 7,
@@ -49,20 +40,20 @@
       "errors": []
     },
     "cs/ desktop": {
-      "clsLoadReference": 0.0042,
+      "clsLoadReference": 0.0007,
       "clsLoadSlowFont": 0.0007,
       "slowShifts": [
         {
           "v": 0.0007,
-          "t": 3150,
+          "t": 3121,
           "src": [
             "P.intro"
           ]
         }
       ],
       "fontsReadyMs": {
-        "reference": 185,
-        "slow": 3168
+        "reference": 136,
+        "slow": 3153
       },
       "fontRequestsDelayed": 8,
       "triggers": 1,
@@ -76,7 +67,7 @@
       "slowShifts": [],
       "fontsReadyMs": {
         "reference": 119,
-        "slow": 3136
+        "slow": 3134
       },
       "fontRequestsDelayed": 8,
       "triggers": 7,

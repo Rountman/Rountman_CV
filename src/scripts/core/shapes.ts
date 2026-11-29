@@ -35,6 +35,21 @@ registerShape('superellipsoid', (p, base, out, from, to) => {
   }
 });
 
+/**
+ * superbox: superelipsoid s poloosami (jako tvary čip / telefon / prohlížeč v CV apecka.com): bod ve směru vrcholu na
+ * povrchu (|x/a|ⁿ + |y/b|ⁿ + |z/c|ⁿ)^(1/n) = 1; w, h, d = rozměry (koule = 2), n = exponent (2 = elipsoid, 8–14 =
+ * deska / kvádr s plynule zaoblenými hranami). Zakřivení je rozložené do širšího pásu než u rounded-box, takže hrany
+ * jsou hladké i na řídší mobilní síti.
+ */
+registerShape('superbox', (p, base, out, from, to) => {
+  const a = (p.w ?? 1.6) / 2, b = (p.h ?? 1.6) / 2, c = (p.d ?? 1.6) / 2, n = p.n ?? 8;
+  for (let i = from; i < to; i += 3) {
+    const x = base[i], y = base[i + 1], z = base[i + 2];
+    const f = Math.pow(Math.abs(x / a) ** n + Math.abs(y / b) ** n + Math.abs(z / c) ** n, 1 / n) || 1;
+    out[i] = x / f; out[i + 1] = y / f; out[i + 2] = z / f;
+  }
+});
+
 /** zaoblený kvádr: bod na povrchu ve směru vrcholu (bisekce na SDF zaobleného kvádru), rozměry w, h, d (koule = 2) */
 registerShape('rounded-box', (p, base, out, from, to) => {
   const bx = (p.w ?? 1.6) / 2, by = (p.h ?? 1.6) / 2, bz = (p.d ?? 1.6) / 2;
