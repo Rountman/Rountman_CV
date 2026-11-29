@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-29T21:09:19.669Z",
+  "totalMs": 617899,
+  "times": {
+    "build": 3619,
+    "analyze /": 170525,
+    "analyze /cs/": 132074,
+    "preloader /": 3687,
+    "preloader /cs/": 3666,
+    "probe registry": 14691,
+    "probe cls": 32800,
+    "probe header": 64129,
+    "probe calm": 68425,
+    "probe fonts": 25426,
+    "probe invariants": 98836
+  },
+  "rows": [
+    {
+      "page": "/",
+      "type": "web",
+      "lh": "99 · 100 · 100 · 100",
+      "tbt": "0 / 150 ms",
+      "lcp": "1999 ms div.hero-row > h1",
+      "errs": 0,
+      "cls": 0,
+      "nojs": "0 skrytých",
+      "weight": "285 / 2048 KB (efektivni)",
+      "budget": "piny 0/2, řízený 3.5/10 obr., délka 9.56 obr.",
+      "preloader": "OK",
+      "ok": true,
+      "fails": []
+    },
+    {
+      "page": "/cs/",
+      "type": "web",
+      "lh": "99 · 100 · 100 · 100",
+      "tbt": "1 / 150 ms",
+      "lcp": "2011 ms div.hero-row > h1",
+      "errs": 0,
+      "cls": 0,
+      "nojs": "0 skrytých",
+      "weight": "306 / 2048 KB (efektivni)",
+      "budget": "piny 0/2, řízený 3.5/10 obr., délka 9.56 obr.",
+      "preloader": "OK",
+      "ok": true,
+      "fails": []
+    }
+  ],
+  "probes": [
+    {
+      "name": "registry",
+      "ok": true,
+      "ms": 14691,
+      "detail": ""
+    },
+    {
+      "name": "cls",
+      "ok": true,
+      "ms": 32800,
+      "detail": ""
+    },
+    {
+      "name": "header",
+      "ok": true,
+      "ms": 64129,
+      "detail": ""
+    },
+    {
+      "name": "calm",
+      "ok": true,
+      "ms": 68425,
+      "detail": ""
+    },
+    {
+      "name": "fonts",
+      "ok": true,
+      "ms": 25426,
+      "detail": ""
+    },
+    {
+      "name": "invariants",
+      "ok": true,
+      "ms": 98836,
+      "detail": "(varování pokrytí 30)"
+    }
+  ],
+  "sitemap": {
+    "urls": 2,
+    "noindex": [],
+    "fails": [],
+    "ok": true
+  },
+  "fails": [],
+  "ok": true
+}

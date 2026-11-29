@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-29T21:07:15.799Z",
+  "delayMs": 3000,
+  "label": "",
+  "runs": {
+    " desktop": {
+      "clsLoadReference": 0,
+      "clsLoadSlowFont": 0.0007,
+      "slowShifts": [
+        {
+          "v": 0.0007,
+          "t": 3137,
+          "src": [
+            "P.intro",
+            "A.lang-switch"
+          ]
+        }
+      ],
+      "fontsReadyMs": {
+        "reference": 206,
+        "slow": 3157
+      },
+      "fontRequestsDelayed": 5,
+      "triggers": 1,
+      "startsBeforeVsAfterFontsMaxPx": 0,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    },
+    " mobile": {
+      "clsLoadReference": 0,
+      "clsLoadSlowFont": 0,
+      "slowShifts": [
+        {
+          "v": 0,
+          "t": 3119,
+          "src": [
+            "A.lang-switch"
+          ]
+        }
+      ],
+      "fontsReadyMs": {
+        "reference": 114,
+        "slow": 3128
+      },
+      "fontRequestsDelayed": 5,
+      "triggers": 7,
+      "startsBeforeVsAfterFontsMaxPx": 216,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    },
+    "cs/ desktop": {
+      "clsLoadReference": 0.0042,
+      "clsLoadSlowFont": 0.0007,
+      "slowShifts": [
+        {
+          "v": 0.0007,
+          "t": 3150,
+          "src": [
+            "P.intro"
+          ]
+        }
+      ],
+      "fontsReadyMs": {
+        "reference": 185,
+        "slow": 3168
+      },
+      "fontRequestsDelayed": 8,
+      "triggers": 1,
+      "startsBeforeVsAfterFontsMaxPx": 0,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    },
+    "cs/ mobile": {
+      "clsLoadReference": 0,
+      "clsLoadSlowFont": 0,
+      "slowShifts": [],
+      "fontsReadyMs": {
+        "reference": 119,
+        "slow": 3136
+      },
+      "fontRequestsDelayed": 8,
+      "triggers": 7,
+      "startsBeforeVsAfterFontsMaxPx": 248,
+      "afterFontsSlowVsReferenceMaxPx": 0,
+      "errors": []
+    }
+  },
+  "ok": true,
+  "fails": []
+}

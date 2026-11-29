@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29T21:04:30.500Z",
+  "step": 40,
+  "limit": 0.01,
+  "pages": {
+    " desktop": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [
+        {
+          "section": "#tools [data-assemble]",
+          "cls": 0,
+          "pinSpacer": false,
+          "ok": true
+        }
+      ],
+      "errors": []
+    },
+    " mobile": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [
+        {
+          "section": "#tools [data-assemble]",
+          "cls": 0,
+          "pinSpacer": false,
+          "ok": true
+        }
+      ],
+      "errors": []
+    },
+    "cs/ desktop": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [
+        {
+          "section": "#tools [data-assemble]",
+          "cls": 0,
+          "pinSpacer": false,
+          "ok": true
+        }
+      ],
+      "errors": []
+    },
+    "cs/ mobile": {
+      "total": 0,
+      "bySection": {},
+      "pinSpacers": 0,
+      "checked": [
+        {
+          "section": "#tools [data-assemble]",
+          "cls": 0,
+          "pinSpacer": false,
+          "ok": true
+        }
+      ],
+      "errors": []
+    }
+  },
+  "ok": true,
+  "fails": []
+}

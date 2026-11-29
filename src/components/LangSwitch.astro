@@ -1,0 +1,21 @@
+---
+/**
+ * Přepínač jazyka (data-lang-switch, scripts/chrome.ts: při kliknutí dostane #id sekce, ve které je čtenář).
+ * WCAG 2.5.3 (Label in Name): přístupný název musí OBSAHOVAT viditelný text, nejlépe na začátku, aby hlasové
+ * ovládání („klikni EN“) fungovalo. Proto aria-label = „<viditelný text> – <popis>“, např. „EN – přepnout do angličtiny“.
+ * Text z props (obsah webu z src/data/*.ts). Cíl ≥ 44×44 px (stejný vzhled jako přepínač klidného režimu).
+ *
+ *   <LangSwitch href="/en/" label="EN" description="přepnout do angličtiny" lang="en" />
+ */
+interface Props {
+  href: string;
+  /** viditelný text (zkratka jazyka) */
+  label: string;
+  /** popis akce; přístupný název = `${label} – ${description}` */
+  description: string;
+  /** jazyk cílové verze (hreflang, lang odkazu) */
+  lang: string;
+}
+const { href, label, description, lang } = Astro.props;
+---
+<a class="lang-switch" href={href} hreflang={lang} lang={lang} data-lang-switch aria-label={`${label} – ${description}`}>{label}</a>

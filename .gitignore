@@ -2,5 +2,7 @@ node_modules
 dist
 .astro
 .DS_Store
+screens-raw/
 .playwright-mcp/
-.claude/
+.claude/settings.local.json
+.tmp/

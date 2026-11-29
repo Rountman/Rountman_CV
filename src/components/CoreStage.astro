@@ -1,0 +1,54 @@
+---
+/**
+ * Scéna 3D jádra (data-core): canvas za obsahem + poster 1. kotvy (nebo CSS koule, když poster chybí).
+ * Kotvy jsou na sekcích (data-core, JSON.stringify z src/data/*.ts), tady jen plátno a statický začátek.
+ *
+ *   <CoreStage page="playground-core" material="glass" first={hero.anchor} />
+ *
+ * Poster: public/core/<page>-desktop.webp a -mobile.webp + <page>.json (hash 1. kotvy, materiálu, tvaru a barvy,
+ * umístění). Vyrenderuje je tools/render-core-poster.mjs po buildu (postbuild); commitují se. Umístění: střed
+ * objektu na (1 + x) / 2 šířky a (1 − y) / 2 výšky první obrazovky, velikost ve svh (kamera má pevné svislé FOV).
+ * lcp: poster je v 1. obrazovce → loading="eager" + fetchpriority="high"; bez lcp loading="lazy".
+ * Výchozí LCP stránky má být TEXT hera (CLAUDE.md): poster plochou menší než text hera. Poster jako LCP dal
+ * v Lighthouse (simulace pomalého 4G) 2,2–2,4 s i jako data URI (C1 – 0), text 0,76 s.
+ */
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { MQ } from '../scripts/bp';
+
+type Variant = { file: string; w: number; h: number; x: number; y: number; dx: number; dy: number; sw: number };
+type Meta = { hash: string; desktop: Variant; mobile: Variant };
+interface Props {
+  /** název posteru (soubory public/core/<page>-*.webp) */
+  page: string;
+  /** výchozí předvolba materiálu stránky (data-core-material) */
+  material?: 'glass' | 'chrome' | 'matte' | 'metal';
+  /** 1. kotva (pro CSS kouli, když poster chybí) */
+  first: { x?: number; y?: number; s?: number; o?: number };
+  lcp?: boolean;
+}
+const { page, material = 'glass', first, lcp = true } = Astro.props;
+const dir = join(process.cwd(), 'public', 'core');
+const metaFile = join(dir, `${page}.json`);
+let meta: Meta | null = null;
+if (existsSync(metaFile)) {
+  const m = JSON.parse(readFileSync(metaFile, 'utf8')) as Meta;
+  if (existsSync(join(dir, m.desktop.file)) && existsSync(join(dir, m.mobile.file))) meta = m;
+}
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const vars = (p: string, v: Variant) => `--${p}-x:${v.x};--${p}-y:${v.y};--${p}-dx:${v.dx};--${p}-dy:${v.dy};--${p}-w:${v.sw}`;
+const x = first.x ?? 0, y = first.y ?? 0, s = first.s ?? 1, o = first.o ?? 1;
+---
+<canvas class="core-canvas" data-core-canvas data-core-page={page} data-core-material={material} aria-hidden="true"></canvas>
+{meta ? (
+  <div class="core-poster" data-core-poster data-core-poster-hash={meta.hash} aria-hidden="true" style={`${vars('d', meta.desktop)};${vars('m', meta.mobile)}`}>
+    <picture>
+      <source media={MQ.mobile} srcset={`${base}core/${meta.mobile.file}`} width={meta.mobile.w} height={meta.mobile.h} />
+      <img src={`${base}core/${meta.desktop.file}`} alt="" width={meta.desktop.w} height={meta.desktop.h}
+        loading={lcp ? 'eager' : 'lazy'} fetchpriority={lcp ? 'high' : 'auto'} decoding="async" />
+    </picture>
+  </div>
+) : (
+  <div class="core-fallback" data-core-fallback aria-hidden="true"
+    style={`left:${((1 + x) / 2) * 100}%;top:${((1 - y) / 2) * 100}svh;width:${40 * s}svh;opacity:${0.5 * o}`}></div>
+)}

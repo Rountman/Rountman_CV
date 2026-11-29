@@ -1,0 +1,538 @@
+{
+  "date": "2026-11-29T21:07:41.281Z",
+  "base": "http://localhost:4400",
+  "pages": {
+    "/ desktop": {
+      "checks": [
+        {
+          "what": "pokrytí okna v 23 krocích",
+          "ok": true,
+          "detail": "min 32.5 % (6.5 obr.), varování 12"
+        },
+        {
+          "what": "assemble-on #tools: v držení všechny položky celé, opacity 1, blur 0",
+          "ok": true,
+          "detail": "29 / 29 položek"
+        }
+      ],
+      "sections": [
+        "stages-on #work",
+        "assemble-on #tools"
+      ],
+      "coverage": [
+        {
+          "y": 0,
+          "at": "0.0 obr.",
+          "pct": 40.2
+        },
+        {
+          "y": 450,
+          "at": "0.5 obr.",
+          "pct": 56
+        },
+        {
+          "y": 900,
+          "at": "1.0 obr.",
+          "pct": 55.5
+        },
+        {
+          "y": 1350,
+          "at": "1.5 obr.",
+          "pct": 40.7
+        },
+        {
+          "y": 1800,
+          "at": "2.0 obr.",
+          "pct": 45.9
+        },
+        {
+          "y": 2250,
+          "at": "2.5 obr.",
+          "pct": 45.9
+        },
+        {
+          "y": 2700,
+          "at": "3.0 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 3150,
+          "at": "3.5 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 3600,
+          "at": "4.0 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 3960,
+          "at": "stages-on #work poslední obrazovka",
+          "pct": 51.7
+        },
+        {
+          "y": 4050,
+          "at": "4.5 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 4410,
+          "at": "stages-on #work ½ obr. po konci",
+          "pct": 44
+        },
+        {
+          "y": 4500,
+          "at": "5.0 obr.",
+          "pct": 45.9
+        },
+        {
+          "y": 4950,
+          "at": "5.5 obr.",
+          "pct": 59.8
+        },
+        {
+          "y": 5400,
+          "at": "6.0 obr.",
+          "pct": 34.4
+        },
+        {
+          "y": 5850,
+          "at": "6.5 obr.",
+          "pct": 32.5
+        },
+        {
+          "y": 6300,
+          "at": "7.0 obr.",
+          "pct": 59.3
+        },
+        {
+          "y": 6750,
+          "at": "7.5 obr.",
+          "pct": 59.3
+        },
+        {
+          "y": 6784,
+          "at": "assemble-on #tools poslední obrazovka",
+          "pct": 59.3
+        },
+        {
+          "y": 7200,
+          "at": "8.0 obr.",
+          "pct": 45.9
+        },
+        {
+          "y": 7234,
+          "at": "assemble-on #tools ½ obr. po konci",
+          "pct": 44
+        },
+        {
+          "y": 7650,
+          "at": "8.5 obr.",
+          "pct": 40.7
+        },
+        {
+          "y": 7705,
+          "at": "8.6 obr.",
+          "pct": 49.8
+        }
+      ],
+      "warnings": [
+        "0.0 obr. (y 0): 40.2 % (probe-invariants-_-desktop-0.jpg)",
+        "1.5 obr. (y 1350): 40.7 % (probe-invariants-_-desktop-1350.jpg)",
+        "2.0 obr. (y 1800): 45.9 % (probe-invariants-_-desktop-1800.jpg)",
+        "2.5 obr. (y 2250): 45.9 % (probe-invariants-_-desktop-2250.jpg)",
+        "stages-on #work ½ obr. po konci (y 4410): 44 % (probe-invariants-_-desktop-4410.jpg)",
+        "5.0 obr. (y 4500): 45.9 % (probe-invariants-_-desktop-4500.jpg)",
+        "6.0 obr. (y 5400): 34.4 % (probe-invariants-_-desktop-5400.jpg)",
+        "6.5 obr. (y 5850): 32.5 % (probe-invariants-_-desktop-5850.jpg)",
+        "8.0 obr. (y 7200): 45.9 % (probe-invariants-_-desktop-7200.jpg)",
+        "assemble-on #tools ½ obr. po konci (y 7234): 44 % (probe-invariants-_-desktop-7234.jpg)",
+        "8.5 obr. (y 7650): 40.7 % (probe-invariants-_-desktop-7650.jpg)",
+        "8.6 obr. (y 7705): 49.8 % (probe-invariants-_-desktop-7705.jpg)"
+      ],
+      "errors": []
+    },
+    "/ mobil": {
+      "checks": [
+        {
+          "what": "pokrytí okna v 19 krocích",
+          "ok": true,
+          "detail": "min 46.7 % (1.0 obr.), varování 1"
+        }
+      ],
+      "sections": [
+        "stages-on #work"
+      ],
+      "coverage": [
+        {
+          "y": 0,
+          "at": "0.0 obr.",
+          "pct": 59.5
+        },
+        {
+          "y": 422,
+          "at": "0.5 obr.",
+          "pct": 71.3
+        },
+        {
+          "y": 844,
+          "at": "1.0 obr.",
+          "pct": 46.7
+        },
+        {
+          "y": 1266,
+          "at": "1.5 obr.",
+          "pct": 65.6
+        },
+        {
+          "y": 1688,
+          "at": "2.0 obr.",
+          "pct": 69.7
+        },
+        {
+          "y": 2110,
+          "at": "2.5 obr.",
+          "pct": 71.8
+        },
+        {
+          "y": 2532,
+          "at": "3.0 obr.",
+          "pct": 71.8
+        },
+        {
+          "y": 2954,
+          "at": "3.5 obr.",
+          "pct": 82.1
+        },
+        {
+          "y": 3291,
+          "at": "stages-on #work poslední obrazovka",
+          "pct": 82.1
+        },
+        {
+          "y": 3376,
+          "at": "4.0 obr.",
+          "pct": 71.8
+        },
+        {
+          "y": 3713,
+          "at": "stages-on #work ½ obr. po konci",
+          "pct": 65.1
+        },
+        {
+          "y": 3798,
+          "at": "4.5 obr.",
+          "pct": 65.1
+        },
+        {
+          "y": 4220,
+          "at": "5.0 obr.",
+          "pct": 83.6
+        },
+        {
+          "y": 4642,
+          "at": "5.5 obr.",
+          "pct": 53.3
+        },
+        {
+          "y": 5064,
+          "at": "6.0 obr.",
+          "pct": 65.6
+        },
+        {
+          "y": 5486,
+          "at": "6.5 obr.",
+          "pct": 71.3
+        },
+        {
+          "y": 5908,
+          "at": "7.0 obr.",
+          "pct": 65.1
+        },
+        {
+          "y": 6330,
+          "at": "7.5 obr.",
+          "pct": 57.4
+        },
+        {
+          "y": 6471,
+          "at": "7.7 obr.",
+          "pct": 71.8
+        }
+      ],
+      "warnings": [
+        "1.0 obr. (y 844): 46.7 % (probe-invariants-_-mobil-844.jpg)"
+      ],
+      "errors": []
+    },
+    "/cs/ desktop": {
+      "checks": [
+        {
+          "what": "pokrytí okna v 23 krocích",
+          "ok": true,
+          "detail": "min 32.5 % (6.0 obr.), varování 16"
+        },
+        {
+          "what": "assemble-on #tools: v držení všechny položky celé, opacity 1, blur 0",
+          "ok": true,
+          "detail": "29 / 29 položek"
+        }
+      ],
+      "sections": [
+        "stages-on #work",
+        "assemble-on #tools"
+      ],
+      "coverage": [
+        {
+          "y": 0,
+          "at": "0.0 obr.",
+          "pct": 40.2
+        },
+        {
+          "y": 450,
+          "at": "0.5 obr.",
+          "pct": 52.2
+        },
+        {
+          "y": 900,
+          "at": "1.0 obr.",
+          "pct": 45.9
+        },
+        {
+          "y": 1350,
+          "at": "1.5 obr.",
+          "pct": 34.9
+        },
+        {
+          "y": 1800,
+          "at": "2.0 obr.",
+          "pct": 49.8
+        },
+        {
+          "y": 2250,
+          "at": "2.5 obr.",
+          "pct": 45.9
+        },
+        {
+          "y": 2700,
+          "at": "3.0 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 3150,
+          "at": "3.5 obr.",
+          "pct": 51.7
+        },
+        {
+          "y": 3600,
+          "at": "4.0 obr.",
+          "pct": 47.8
+        },
+        {
+          "y": 3960,
+          "at": "stages-on #work poslední obrazovka",
+          "pct": 47.8
+        },
+        {
+          "y": 4050,
+          "at": "4.5 obr.",
+          "pct": 49.8
+        },
+        {
+          "y": 4410,
+          "at": "stages-on #work ½ obr. po konci",
+          "pct": 42.1
+        },
+        {
+          "y": 4500,
+          "at": "5.0 obr.",
+          "pct": 42.1
+        },
+        {
+          "y": 4950,
+          "at": "5.5 obr.",
+          "pct": 57.9
+        },
+        {
+          "y": 5400,
+          "at": "6.0 obr.",
+          "pct": 32.5
+        },
+        {
+          "y": 5850,
+          "at": "6.5 obr.",
+          "pct": 34.4
+        },
+        {
+          "y": 6300,
+          "at": "7.0 obr.",
+          "pct": 61.2
+        },
+        {
+          "y": 6750,
+          "at": "7.5 obr.",
+          "pct": 61.2
+        },
+        {
+          "y": 6784,
+          "at": "assemble-on #tools poslední obrazovka",
+          "pct": 61.2
+        },
+        {
+          "y": 7200,
+          "at": "8.0 obr.",
+          "pct": 47.8
+        },
+        {
+          "y": 7234,
+          "at": "assemble-on #tools ½ obr. po konci",
+          "pct": 44
+        },
+        {
+          "y": 7650,
+          "at": "8.5 obr.",
+          "pct": 40.7
+        },
+        {
+          "y": 7705,
+          "at": "8.6 obr.",
+          "pct": 49.8
+        }
+      ],
+      "warnings": [
+        "0.0 obr. (y 0): 40.2 % (probe-invariants-_cs_-desktop-0.jpg)",
+        "1.0 obr. (y 900): 45.9 % (probe-invariants-_cs_-desktop-900.jpg)",
+        "1.5 obr. (y 1350): 34.9 % (probe-invariants-_cs_-desktop-1350.jpg)",
+        "2.0 obr. (y 1800): 49.8 % (probe-invariants-_cs_-desktop-1800.jpg)",
+        "2.5 obr. (y 2250): 45.9 % (probe-invariants-_cs_-desktop-2250.jpg)",
+        "4.0 obr. (y 3600): 47.8 % (probe-invariants-_cs_-desktop-3600.jpg)",
+        "stages-on #work poslední obrazovka (y 3960): 47.8 % (probe-invariants-_cs_-desktop-3960.jpg)",
+        "4.5 obr. (y 4050): 49.8 % (probe-invariants-_cs_-desktop-4050.jpg)",
+        "stages-on #work ½ obr. po konci (y 4410): 42.1 % (probe-invariants-_cs_-desktop-4410.jpg)",
+        "5.0 obr. (y 4500): 42.1 % (probe-invariants-_cs_-desktop-4500.jpg)",
+        "6.0 obr. (y 5400): 32.5 % (probe-invariants-_cs_-desktop-5400.jpg)",
+        "6.5 obr. (y 5850): 34.4 % (probe-invariants-_cs_-desktop-5850.jpg)",
+        "8.0 obr. (y 7200): 47.8 % (probe-invariants-_cs_-desktop-7200.jpg)",
+        "assemble-on #tools ½ obr. po konci (y 7234): 44 % (probe-invariants-_cs_-desktop-7234.jpg)",
+        "8.5 obr. (y 7650): 40.7 % (probe-invariants-_cs_-desktop-7650.jpg)",
+        "8.6 obr. (y 7705): 49.8 % (probe-invariants-_cs_-desktop-7705.jpg)"
+      ],
+      "errors": []
+    },
+    "/cs/ mobil": {
+      "checks": [
+        {
+          "what": "pokrytí okna v 19 krocích",
+          "ok": true,
+          "detail": "min 40.5 % (1.0 obr.), varování 1"
+        }
+      ],
+      "sections": [
+        "stages-on #work"
+      ],
+      "coverage": [
+        {
+          "y": 0,
+          "at": "0.0 obr.",
+          "pct": 59.5
+        },
+        {
+          "y": 422,
+          "at": "0.5 obr.",
+          "pct": 67.7
+        },
+        {
+          "y": 844,
+          "at": "1.0 obr.",
+          "pct": 40.5
+        },
+        {
+          "y": 1266,
+          "at": "1.5 obr.",
+          "pct": 63.1
+        },
+        {
+          "y": 1688,
+          "at": "2.0 obr.",
+          "pct": 71.8
+        },
+        {
+          "y": 2110,
+          "at": "2.5 obr.",
+          "pct": 84.1
+        },
+        {
+          "y": 2532,
+          "at": "3.0 obr.",
+          "pct": 84.1
+        },
+        {
+          "y": 2954,
+          "at": "3.5 obr.",
+          "pct": 75.9
+        },
+        {
+          "y": 3259,
+          "at": "stages-on #work poslední obrazovka",
+          "pct": 75.9
+        },
+        {
+          "y": 3376,
+          "at": "4.0 obr.",
+          "pct": 65.6
+        },
+        {
+          "y": 3681,
+          "at": "stages-on #work ½ obr. po konci",
+          "pct": 69.2
+        },
+        {
+          "y": 3798,
+          "at": "4.5 obr.",
+          "pct": 61
+        },
+        {
+          "y": 4220,
+          "at": "5.0 obr.",
+          "pct": 71.8
+        },
+        {
+          "y": 4642,
+          "at": "5.5 obr.",
+          "pct": 57.4
+        },
+        {
+          "y": 5064,
+          "at": "6.0 obr.",
+          "pct": 67.7
+        },
+        {
+          "y": 5486,
+          "at": "6.5 obr.",
+          "pct": 69.2
+        },
+        {
+          "y": 5908,
+          "at": "7.0 obr.",
+          "pct": 67.2
+        },
+        {
+          "y": 6330,
+          "at": "7.5 obr.",
+          "pct": 59.5
+        },
+        {
+          "y": 6440,
+          "at": "7.6 obr.",
+          "pct": 71.8
+        }
+      ],
+      "warnings": [
+        "1.0 obr. (y 844): 40.5 % (probe-invariants-_cs_-mobil-844.jpg)"
+      ],
+      "errors": []
+    }
+  },
+  "fails": [],
+  "contrast": 16
+}

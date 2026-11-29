@@ -1,0 +1,396 @@
+/* KNIHOVNA – ve webu needitovat, styly webu patří do site.css (npm run starter:update tento soubor přepíše).
+   Reset, pomocné třídy, stavy motion, strukturní CSS efektů knihovny, komponenty knihovny (CalmToggle,
+   LangSwitch, CoreStage). Tokeny jsou v tokens.css (web), hlavička a layout sekcí v site.css (web). */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--text);
+  font-weight: 400;
+  font-size: var(--t-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; border-radius: 2px; }
+h1, h2, h3, p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+/* jako .wrap, ale sekce je na plnou šířku: zvětšený obsah se ořízne až na okraji obrazovky */
+.wrap-pad { padding-inline: max(var(--gutter), (100% - var(--max)) / 2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* stav před animací (jen když běží motion; třídu .motion přidá inline skript v Base.astro) */
+/* nadpis intra je skrytý, dokud ho neukáže skript (data-intro); POJISTKA 18e: když se skript zdrží (pomalá síť,
+   brána: skripty zdržené o 5 s), ukáže se nadpis po 2,5 s sám, čistě v CSS. visibility je diskrétní vlastnost:
+   animace s fill forwards přebije i inline styl; intro, které začne dřív, nastaví autoAlpha 1 (= stejný výsledek) */
+.motion [data-intro] { visibility: hidden; animation: intro-safety 0s 2.5s forwards; }
+@keyframes intro-safety { to { visibility: visible; } }
+/* --intro-rise: parametr data-intro-rise (px), nastaví ho JS na :root jen když je vyplněný */
+.motion [data-intro-fade] { opacity: 0; transform: translateY(var(--intro-rise, 14px)); }
+.motion [data-intro-rise] { transform: translateY(var(--intro-rise, 14px)); }
+/* efekt selhal (runEffect v motion/isolate.ts): prvek zpět do statického čitelného stavu i pod .motion */
+.motion [data-motion-failed] { visibility: visible; opacity: 1; transform: none; }
+
+/* ───── 3D jádro (scripts/core, data-core; markup components/CoreStage.astro) ───── */
+/* canvas: fixed za obsahem, zobrazí se až po prvním snímku workeru (core-live) – do té doby poster */
+.core-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.core-live .core-canvas { opacity: 1; }
+/* poster 1. kotvy: v první obrazovce stránky (odjede s heroem), umístění z public/core/<page>.json */
+.core-poster {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.core-poster img {
+  position: absolute;
+  left: calc(var(--d-x) * 100% + var(--d-dx) * 1svh);
+  top: calc(var(--d-y) * 100% + var(--d-dy) * 1svh);
+  width: calc(var(--d-w) * 1svh);
+  height: auto;
+  max-width: none;
+}
+@media (max-width: 899.98px) {
+  .core-poster img {
+    left: calc(var(--m-x) * 100% + var(--m-dx) * 1svh);
+    top: calc(var(--m-y) * 100% + var(--m-dy) * 1svh);
+    width: calc(var(--m-w) * 1svh);
+  }
+}
+/* poster chybí (render selhal): statická CSS koule na místě 1. kotvy (inline styl z CoreStage) */
+.core-fallback {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s;
+  background: radial-gradient(circle at 34% 30%, #fff 0, var(--bg-deep) 35%, var(--muted) 100%);
+}
+.core-live .core-poster,
+.core-live .core-fallback { opacity: 0 !important; }
+.no-gl .core-canvas { display: none; }
+/* ?poster (tools/render-core-poster.mjs): jen canvas na průhledném pozadí */
+.core-poster-mode, .core-poster-mode body { background: transparent !important; }
+.core-poster-mode body > :not(.core-canvas) { visibility: hidden !important; }
+.core-poster-mode .core-canvas { transition: none; }
+main { position: relative; z-index: 1; }
+
+/* ───── Přepínač klidného režimu (components/CalmToggle.astro, scripts/calm.ts) ─────
+   html { scroll-padding-top } = horní bezpečná zóna pod fixní hlavičkou (--header-h) */
+html { scroll-padding-top: var(--header-h); }
+.calm-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--t-sm);
+  line-height: 1;
+  cursor: pointer;
+}
+.calm-toggle[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.calm-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.calm-toggle:disabled { cursor: not-allowed; }
+.calm-toggle[hidden] { display: none; }
+/* přepínač jazyka (components/LangSwitch.astro): stejný cíl 44×44 px jako přepínač klidného režimu */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+.lang-switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ───── Chrome (scripts/chrome.ts) ───── */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 11;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent);
+  pointer-events: none;
+}
+.is-scrolled [data-scroll-hint] { opacity: 0; }
+
+/* ───── Knihovna: strukturní CSS efektů ───── */
+.rule { height: 1px; background: var(--line); transform-origin: left; }
+
+/* data-depth-scenes: scény z hloubky jako STICKY scéna (obnoveno z CV 6f1dbd7, odpojeno od stylu CV).
+   Výchozí stav = bez JS, reduced motion, mobil: scény pod sebou (seznam), počítadlo skryté.
+   JS (desktop + motion) přidá .depth-on a výšku rodiče (0,7 × n × 80svh + 100svh); uvnitř .scenes-sticky
+   (sticky, 100svh), scény absolutně přes sebe na středu. Markup:
+   [data-depth-scenes] > .scenes-sticky > (hlavička s [data-depth-scenes-counter]) + .scenes > .scene (nadpis + 1–2 věty). */
+[data-depth-scenes] .scenes { list-style: none; margin-block: 0; padding: 0; } /* margin-inline nechat (.wrap) */
+[data-depth-scenes] [data-depth-scenes-counter] { display: none; }
+.depth-on .scenes-sticky {
+  position: sticky; top: 0; height: 100svh;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  overflow: clip;
+}
+.depth-on [data-depth-scenes-counter] { display: block; }
+.depth-on .scenes { position: relative; }
+.depth-on [data-depth-scenes-item] {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; will-change: transform, opacity, filter;
+}
+
+/* data-tunnel: sticky scéna s dojezdem. JS přidá .tunnel-on a výšku rodiče ((length + 100) svh);
+   [data-tunnel-sticky] = sticky 100svh s perspektivou (úběžník ve středu okna, ne ve středu vysoké sekce) */
+.tunnel-group { display: none; }
+.tunnel-on [data-tunnel-sticky] { position: sticky; top: 0; height: 100svh; overflow: clip; perspective: 900px; }
+.tunnel-on .tunnel-center { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.tunnel-on .tunnel-group { display: block; }
+.tunnel-on .tunnel { position: absolute; inset: 0; margin: 0; display: block; transform-style: preserve-3d; }
+.tunnel-on [data-tunnel-z] { position: absolute; left: 50%; top: 50%; white-space: nowrap; visibility: hidden; will-change: transform; }
+
+/* data-assemble: sticky scéna bez dojezdu. JS přidá .assemble-on a výšku rodiče ((length + 100) svh);
+   [data-assemble-sticky] = sticky 100svh, [data-assemble-grid] = 3D prostor příletu položek */
+.assemble-on [data-assemble-sticky] { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.assemble-on [data-assemble-grid] { perspective: 1000px; transform-style: preserve-3d; }
+.assemble-on [data-assemble-group], .assemble-on [data-assemble-group] ul { transform-style: preserve-3d; }
+.assemble-on [data-assemble-item] { will-change: transform, opacity, filter; }
+/* rodič sticky scény bez svislého paddingu: výšku dává JS, padding by zkrátil rozsah sticky */
+.tunnel-on, .assemble-on { padding-block: 0; }
+
+/* data-hero-zoom: průlet skrz nadpis (obnoveno z CV 6f1dbd7, odpojeno od stylu CV).
+   Výchozí stav = bez JS, reduced motion: statický hero 100svh, nadpis viditelný (LCP).
+   JS přidá .zoom-on a výšku rodiče (výchozí 180svh), uvnitř sticky 100svh. Markup:
+   [data-hero-zoom] > .zoom-sticky > .zoom-name > [data-hero-zoom-name] > span (1 span = 1 řádek; + [data-hero-zoom-fade] uvnitř).
+   [data-hero-zoom-name] má pevnou šířku kontejneru; každý řádek je ukotvený left 50 % + translate −50 % (mimo GSAP):
+   levá hrana řádku v layoutu se při změně šířky písma nehýbe → bez CLS (centrovaný text by se posouval).
+   GSAP animuje jen [data-hero-zoom-name] (scale kolem středu okna, wdth, opacity, blur). */
+[data-hero-zoom] { position: relative; }
+.zoom-sticky { position: relative; min-height: 100svh; overflow: clip; }
+.zoom-name { position: absolute; inset: 0; display: grid; align-content: center; pointer-events: none; }
+[data-hero-zoom-name] { margin: 0; width: 100%; white-space: nowrap; transform-origin: 50% 50%; pointer-events: auto; }
+[data-hero-zoom-name] > span { display: block; width: max-content; position: relative; left: 50%; translate: -50% 0; }
+/* výšku .zoom-on (výchozí 180svh) nastavuje JS z parametru délky */
+.zoom-on .zoom-sticky { position: sticky; top: 0; height: 100svh; }
+.zoom-on [data-hero-zoom-name] { will-change: transform, opacity, filter; }
+
+/* data-frames: sekvence snímků jako sticky scéna. Výchozí stav = bez JS, reduced motion: poster v toku (pevné
+   width/height), overlay pod ním. JS přidá .frames-on a výšku rodiče (data-length svh), vloží canvas, který
+   poster překryje až po vykreslení 1. snímku (.is-ready). Markup viz src/scripts/motion/frameScrubber.ts. */
+[data-frames] { position: relative; }
+.frames-sticky { position: relative; }
+[data-frames-poster] img { display: block; width: 100%; height: auto; }
+.frames-on [data-frames-sticky] { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.frames-on [data-frames-poster], .frames-on [data-frames-poster] img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frames-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.frames-canvas.is-ready { opacity: 1; }
+
+/* data-stages: sticky příběh bez pinu (obnoveno z CV, odpojeno od stylu CV). Bez JS: panely pod sebou.
+   JS přidá .stages-on (běží i při reduced motion, je to stav obsahu): sekce dostane výšku z CSS webu
+   (např. 300vh pro 3 markery po 100vh), markery [data-stages-mark] absolutně (top: var(--at), 100vh),
+   uvnitř .stages-sticky (sticky, 100vh), panely [data-stages-panel] přes sebe, aktivní .is-active, neaktivní inert. */
+.stages-mark, .stages-steps { display: none; }
+.stages-on { position: relative; }
+.stages-on .stages-mark { display: block; position: absolute; left: 0; top: var(--at); width: 1px; height: 100vh; pointer-events: none; }
+.stages-on .stages-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.stages-on .stages-panels { display: grid; }
+.stages-on .stages-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(16px); transition: opacity 0.2s, transform 0.2s; }
+.stages-on .stages-panel.is-active { opacity: 1; transform: none; transition: opacity 0.45s 0.2s, transform 0.45s 0.2s; }
+.stages-on .stages-steps { display: flex; gap: 0.625rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.stages-steps li { width: 2.75rem; height: 3px; border-radius: 2px; background: var(--line); transition: background 0.4s; }
+.stages-steps li.is-active { background: var(--fg); }
+
+/* data-horizontal: vodorovný pás (obnoveno z CV 6f1dbd7, odpojeno od stylu CV).
+   Výchozí stav = bez JS, mobil, reduced motion: sloupec nahoře, karty pod sebou, žádný sticky ani posun.
+   JS (desktop + motion) přidá .h-on a výšku sekce (dráha × 1.25 + 100svh) → sticky scéna bez pinu;
+   s data-hold navíc .h-pinned (varianta s GSAP pinem). Předek sekce nesmí mít overflow: hidden (rozbije sticky). */
+[data-horizontal] {
+  --side-w: max(22rem, 30vw);  /* levý sloupec: nadpis, popis, počítadlo, progress */
+  --focus: 4vw;                /* fokus = levá hrana okna + --focus; maska na levé hraně končí ve fokusu */
+  --card-w: clamp(18rem, 26vw, 25rem);
+  --card-gap: clamp(2rem, 4vw, 4rem);
+}
+.h-meter { display: none; }
+[data-horizontal-track] { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; }
+.h-on { position: relative; }
+.h-on .h-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  padding-block: 6rem 2.5rem;
+}
+.h-pinned .h-sticky { position: relative; }
+.h-on .h-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  padding-left: var(--gutter);
+}
+.h-on .h-meter { display: block; }
+.h-progress { height: 2px; background: var(--line); position: relative; margin-top: 1.5rem; }
+.h-progress i { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.h-on .h-window {
+  min-width: 0;
+  overflow: hidden;
+  /* karty mizí do pozadí, ne ostře uříznuté; konec přechodu = fokus, aktivní karta je plně vidět */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--focus));
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--focus));
+}
+.h-on [data-horizontal-track] {
+  display: flex;
+  align-items: start;
+  gap: var(--card-gap);
+  width: max-content;
+  /* na 0 % je první karta ve fokusu; % = šířka okna: poslední karta má za sebou místo do konce okna */
+  padding-left: var(--focus);
+  padding-right: max(0px, calc(100% - var(--focus) - var(--card-w)));
+}
+.h-on [data-horizontal-year] { width: var(--card-w); transition: opacity 0.4s; }
+.h-on [data-horizontal-year]:not(.is-active) { opacity: 0.4; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ───── data-reveal: odkrytí ořezem, čisté CSS scroll-driven animace ─────
+   Běží jen s JS bez reduced motion (html.motion; klidný režim třídu motion nedá) a s podporou
+   animation-timeline. Jinak clip-path none = obsah rovnou celý vidět. Parametry: --reveal-start / --reveal-end
+   (čísla v %, zapisuje registr jen z vyplněných data-reveal-start / -end). Nikdy na LCP obrázek v heru. */
+@supports (animation-timeline: view()) {
+  /* jen longhandy: minifikátor (Lightning CSS) by jinak sloučil vše do zkratky animation: … view(), kterou
+     prohlížeč zahodí (animation-timeline ve zkratce nejde nastavit); timeline přes var(), aby se neslučovala */
+  html.motion [data-reveal] {
+    animation-name: reveal-inset;
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-timeline: var(--reveal-timeline, view());
+    animation-range: entry calc(var(--reveal-start, 10) * 1%) cover calc(var(--reveal-end, 40) * 1%);
+  }
+  html.motion [data-reveal='circle'] { animation-name: reveal-circle; }
+  html.motion [data-reveal='wipe'] { animation-name: reveal-wipe; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { animation: none !important; clip-path: none !important; }
+}
+@keyframes reveal-inset {
+  from { clip-path: inset(12% 12% 12% 12% round 24px); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+@keyframes reveal-circle {
+  from { clip-path: circle(10% at 50% 50%); }
+  to { clip-path: circle(75% at 50% 50%); }
+}
+@keyframes reveal-wipe {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* ───── data-blur-in: zaostření nadpisu, čisté CSS scroll-driven animace ─────
+   Stejný vzor jako data-reveal (jen longhandy, timeline přes var(), jen při html.motion, v @supports). Desktop:
+   blur + opacity + translate, mobil bez bluru. Bez JS, reduced motion, klidný režim, bez podpory: plně vidět.
+   Individuální vlastnost translate (ne transform), aby se nepletla s transformy jiných efektů. Nikdy na hero / LCP. */
+@supports (animation-timeline: view()) {
+  html.motion [data-blur-in] {
+    animation-name: blur-in;
+    animation-duration: auto;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation-timeline: var(--blur-in-timeline, view());
+    animation-range: entry calc(var(--blur-in-start, 0) * 1%) cover calc(var(--blur-in-end, 30) * 1%);
+  }
+}
+@media (max-width: 899.98px) {
+  @supports (animation-timeline: view()) {
+    html.motion [data-blur-in] { animation-name: blur-in-mobile; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-blur-in] { animation: none !important; }
+}
+@keyframes blur-in {
+  from { filter: blur(12px); opacity: 0; translate: 0 16px; }
+  to { filter: blur(0); opacity: 1; translate: 0 0; }
+}
+@keyframes blur-in-mobile {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ───── data-marquee: nekonečný pás ─────
+   Bez JS, reduced motion, klidný režim: položky se zalomí do více řádků (flex-wrap), všechny vidět.
+   JS (.marquee-on): jeden řádek, okno ořízne (overflow: clip), pás jede translateX (gsap.ticker). */
+[data-marquee-track] { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--marquee-gap, 2.5rem); }
+.marquee-on { overflow: clip; }
+.marquee-on [data-marquee-track] { flex-wrap: nowrap; width: max-content; padding-right: var(--marquee-gap, 2.5rem); will-change: transform; }
+.marquee-on [data-marquee-track] > * { flex: none; }
+
+/* ───── data-stack: sticky stoh karet (bez pinu) ─────
+   Bez JS, reduced motion a v klidném režimu: karty pod sebou (třídu .stack-on dává JS). JS dá kartám --i,
+   sekci --stack-n a --stack-offset (desktop / mobil). Horní hrana stohu je vždy aspoň --header-h + 8 px.
+   Max. výška karty: min(80svh, 100svh − top − (n − 1) × offset − 2svh), aby se i poslední karta vešla celá. */
+.stack-on [data-stack-card] {
+  --stack-safe: max(var(--stack-top, 12vh), calc(var(--header-h) + 8px));
+  position: sticky;
+  top: calc(var(--stack-safe) + var(--i, 0) * var(--stack-offset, 16px));
+  max-height: min(80svh, calc(100svh - var(--stack-safe) - (var(--stack-n, 1) - 1) * var(--stack-offset, 16px) - 2svh));
+  overflow: clip;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+/* měření přirozených pozic karet (JS na okamžik, výpočet mezer) */
+.stack-on.stack-measure [data-stack-card] { position: static; }
+/* překryv předchozí karty: černá, opacity = --stack-shade (0 → dim, tweenuje GSAP); žádný filter */
+.stack-on [data-stack-card]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: var(--stack-shade, 0);
+  pointer-events: none;
+}
+
+/* ───── Horní bezpečná zóna (--header-h, fixní hlavička) ─────
+   Obsah sticky scén a hera začíná pod hlavičkou. Plátna, postery a nadpis hera jsou absolutně přes celý obal
+   (inset: 0), posune se jen obsah v toku (hlavičky scén, centrovaný text). Na konci souboru, aby přebilo padding
+   pásu. data-stack: --stack-top ≥ --header-h + 8 px (viz data-stack). */
+.zoom-on .zoom-sticky,
+.depth-on .scenes-sticky,
+.tunnel-on [data-tunnel-sticky],
+.assemble-on [data-assemble-sticky],
+.frames-on [data-frames-sticky],
+.stages-on .stages-sticky { box-sizing: border-box; padding-top: var(--header-h); }
+.h-on .h-sticky { padding-top: max(6rem, var(--header-h)); }

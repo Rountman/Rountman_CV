@@ -1,0 +1,3333 @@
+{
+  "url": "http://localhost:4400/",
+  "host": "localhost",
+  "date": "2026-11-29T20:59:05.735Z",
+  "quick": false,
+  "points": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ],
+  "pauseMs": 1500,
+  "runs": {
+    "desktop": {
+      "mode": "desktop",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 701,
+      "lcp": {
+        "ms": 1448,
+        "el": "H1"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 291,
+        "afterScroll": 291,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Font": 62,
+          "Image": 13,
+          "Script": 65,
+          "Other": 8,
+          "script": 133
+        },
+        "byCategoryKB": {
+          "JS": 198,
+          "písma": 62,
+          "obrázky": 21,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 8605,
+        "screens": 9.56,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 24.5,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          },
+          {
+            "startPct": 74,
+            "screens": 1.2,
+            "cls": "tools-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 8605,
+        "screens": 9.56,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 24.5,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          },
+          {
+            "startPct": 74,
+            "screens": 1.2,
+            "cls": "tools-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "sigs": {
+        "gsap": 1,
+        "ScrollTrigger": 1,
+        "lenis": 1,
+        "three": 1,
+        "cssScrollTimeline": 1,
+        "gsapVersionGuess": "3.15.1",
+        "threeRevisionGuess": "187",
+        "scriptKB": 723
+      },
+      "shots": [
+        "screens-raw/localhost/desktop/000.jpg",
+        "screens-raw/localhost/desktop/010.jpg",
+        "screens-raw/localhost/desktop/020.jpg",
+        "screens-raw/localhost/desktop/030.jpg",
+        "screens-raw/localhost/desktop/040.jpg",
+        "screens-raw/localhost/desktop/050.jpg",
+        "screens-raw/localhost/desktop/060.jpg",
+        "screens-raw/localhost/desktop/070.jpg",
+        "screens-raw/localhost/desktop/080.jpg",
+        "screens-raw/localhost/desktop/090.jpg",
+        "screens-raw/localhost/desktop/100.jpg"
+      ]
+    },
+    "mobile": {
+      "mode": "mobile",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 677,
+      "lcp": {
+        "ms": 1492,
+        "el": "H1"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 285,
+        "afterScroll": 285,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Image": 7,
+          "Font": 62,
+          "Script": 65,
+          "Other": 8,
+          "script": 133
+        },
+        "byCategoryKB": {
+          "JS": 198,
+          "písma": 62,
+          "obrázky": 15,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 7315,
+        "screens": 8.67,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 20.9,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 7315,
+        "screens": 8.67,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 20.9,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/mobile/000.jpg",
+        "screens-raw/localhost/mobile/010.jpg",
+        "screens-raw/localhost/mobile/020.jpg",
+        "screens-raw/localhost/mobile/030.jpg",
+        "screens-raw/localhost/mobile/040.jpg",
+        "screens-raw/localhost/mobile/050.jpg",
+        "screens-raw/localhost/mobile/060.jpg",
+        "screens-raw/localhost/mobile/070.jpg",
+        "screens-raw/localhost/mobile/080.jpg",
+        "screens-raw/localhost/mobile/090.jpg",
+        "screens-raw/localhost/mobile/100.jpg"
+      ]
+    },
+    "reduced": {
+      "mode": "reduced",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 675,
+      "lcp": {
+        "ms": 188,
+        "el": "H1"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 158,
+        "afterScroll": 158,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Image": 13,
+          "Font": 62,
+          "Script": 65,
+          "Other": 8
+        },
+        "byCategoryKB": {
+          "JS": 65,
+          "písma": 62,
+          "obrázky": 21,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0.0007,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 7611,
+        "screens": 8.46,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 28.2,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 7611,
+        "screens": 8.46,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 28.2,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/reduced/000.jpg",
+        "screens-raw/localhost/reduced/020.jpg",
+        "screens-raw/localhost/reduced/040.jpg",
+        "screens-raw/localhost/reduced/060.jpg",
+        "screens-raw/localhost/reduced/080.jpg",
+        "screens-raw/localhost/reduced/100.jpg"
+      ]
+    },
+    "webkit-mobile": {
+      "mode": "webkit-mobile",
+      "engine": "WebKit (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 609,
+      "lcp": {
+        "ms": 3634,
+        "el": "P"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 144,
+        "afterScroll": 144,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "document",
+            "m": "text/html; charset=utf-8"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "font",
+            "m": "font/woff2"
+          }
+        ],
+        "byTypeKB": {
+          "document": 5,
+          "font": 62,
+          "stylesheet": 5,
+          "image": 7,
+          "script": 65
+        },
+        "byCategoryKB": {
+          "JS": 65,
+          "písma": 62,
+          "obrázky": 7,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "document",
+            "m": "text/html; charset=utf-8"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 7315,
+        "screens": 8.67,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 20.9,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 7315,
+        "screens": 8.67,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 20.9,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 5,
+        "fontFamilies": [
+          "Syne",
+          "Geist"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/webkit-mobile/000.jpg",
+        "screens-raw/localhost/webkit-mobile/010.jpg",
+        "screens-raw/localhost/webkit-mobile/020.jpg",
+        "screens-raw/localhost/webkit-mobile/030.jpg",
+        "screens-raw/localhost/webkit-mobile/040.jpg",
+        "screens-raw/localhost/webkit-mobile/050.jpg",
+        "screens-raw/localhost/webkit-mobile/060.jpg",
+        "screens-raw/localhost/webkit-mobile/070.jpg",
+        "screens-raw/localhost/webkit-mobile/080.jpg",
+        "screens-raw/localhost/webkit-mobile/090.jpg",
+        "screens-raw/localhost/webkit-mobile/100.jpg"
+      ]
+    },
+    "nojs": {
+      "mode": "nojs",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 615,
+      "lcp": null,
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 93,
+        "afterScroll": 93,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Font": 62,
+          "Image": 13,
+          "Other": 8
+        },
+        "byCategoryKB": {
+          "písma": 62,
+          "obrázky": 21,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "visibility": {
+        "checked": 101,
+        "hidden": [],
+        "skipped": [
+          {
+            "el": "h2#about-h.visually-hidden",
+            "why": "visually-hidden",
+            "text": "About"
+          },
+          {
+            "el": "div.rings",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.hint",
+            "why": "aria-hidden",
+            "text": "Scroll"
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "ol.stages-steps",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          }
+        ]
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 6227,
+        "screens": 6.92,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 6227,
+        "screens": 6.92,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/nojs/000.jpg",
+        "screens-raw/localhost/nojs/020.jpg",
+        "screens-raw/localhost/nojs/040.jpg",
+        "screens-raw/localhost/nojs/060.jpg",
+        "screens-raw/localhost/nojs/080.jpg",
+        "screens-raw/localhost/nojs/100.jpg"
+      ]
+    },
+    "nojs-mobile": {
+      "mode": "nojs-mobile",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 587,
+      "lcp": null,
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 87,
+        "afterScroll": 87,
+        "requests": [
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Font": 62,
+          "Image": 7,
+          "Other": 8
+        },
+        "byCategoryKB": {
+          "písma": 62,
+          "obrázky": 15,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "visibility": {
+        "checked": 101,
+        "hidden": [],
+        "skipped": [
+          {
+            "el": "h2#about-h.visually-hidden",
+            "why": "visually-hidden",
+            "text": "About"
+          },
+          {
+            "el": "div.rings",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.hint",
+            "why": "aria-hidden",
+            "text": "Scroll"
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "ol.stages-steps",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          }
+        ]
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 5920,
+        "screens": 7.01,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 5920,
+        "screens": 7.01,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 7,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "en",
+        "title": "Antonín Pecka – Full-stack web developer",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/nojs-mobile/000.jpg",
+        "screens-raw/localhost/nojs-mobile/020.jpg",
+        "screens-raw/localhost/nojs-mobile/040.jpg",
+        "screens-raw/localhost/nojs-mobile/060.jpg",
+        "screens-raw/localhost/nojs-mobile/080.jpg",
+        "screens-raw/localhost/nojs-mobile/100.jpg"
+      ]
+    },
+    "desktop-cs": {
+      "mode": "desktop",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 1272,
+      "lcp": {
+        "ms": 1608,
+        "el": "H1"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 311,
+        "afterScroll": 311,
+        "requests": [
+          {
+            "u": "http://localhost:4400/cs/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Image": 13,
+          "Font": 82,
+          "Script": 65,
+          "Other": 8,
+          "script": 133
+        },
+        "byCategoryKB": {
+          "JS": 198,
+          "písma": 82,
+          "obrázky": 21,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0.0007,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 8605,
+        "screens": 9.56,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 24.5,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          },
+          {
+            "startPct": 74,
+            "screens": 1.2,
+            "cls": "tools-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 8605,
+        "screens": 9.56,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 24.5,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          },
+          {
+            "startPct": 74,
+            "screens": 1.2,
+            "cls": "tools-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": true,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "sigs": {
+        "gsap": 1,
+        "ScrollTrigger": 1,
+        "lenis": 1,
+        "three": 1,
+        "cssScrollTimeline": 1,
+        "gsapVersionGuess": "3.15.1",
+        "threeRevisionGuess": "187",
+        "scriptKB": 723
+      },
+      "shots": [
+        "screens-raw/localhost/desktop-cs/000.jpg",
+        "screens-raw/localhost/desktop-cs/010.jpg",
+        "screens-raw/localhost/desktop-cs/020.jpg",
+        "screens-raw/localhost/desktop-cs/030.jpg",
+        "screens-raw/localhost/desktop-cs/040.jpg",
+        "screens-raw/localhost/desktop-cs/050.jpg",
+        "screens-raw/localhost/desktop-cs/060.jpg",
+        "screens-raw/localhost/desktop-cs/070.jpg",
+        "screens-raw/localhost/desktop-cs/080.jpg",
+        "screens-raw/localhost/desktop-cs/090.jpg",
+        "screens-raw/localhost/desktop-cs/100.jpg"
+      ]
+    },
+    "mobile-cs": {
+      "mode": "mobile",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 11,
+      "shotsExpected": 11,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 733,
+      "lcp": {
+        "ms": 1512,
+        "el": "H1"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 306,
+        "afterScroll": 306,
+        "requests": [
+          {
+            "u": "http://localhost:4400/cs/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Font": 82,
+          "Image": 7,
+          "Script": 65,
+          "Other": 8,
+          "script": 133
+        },
+        "byCategoryKB": {
+          "JS": 198,
+          "písma": 82,
+          "obrázky": 15,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/scene-CEvv54_L.js",
+            "c": "JS",
+            "kb": 133,
+            "t": "script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 7284,
+        "screens": 8.63,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 20.5,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 7284,
+        "screens": 8.63,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 20.5,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/mobile-cs/000.jpg",
+        "screens-raw/localhost/mobile-cs/010.jpg",
+        "screens-raw/localhost/mobile-cs/020.jpg",
+        "screens-raw/localhost/mobile-cs/030.jpg",
+        "screens-raw/localhost/mobile-cs/040.jpg",
+        "screens-raw/localhost/mobile-cs/050.jpg",
+        "screens-raw/localhost/mobile-cs/060.jpg",
+        "screens-raw/localhost/mobile-cs/070.jpg",
+        "screens-raw/localhost/mobile-cs/080.jpg",
+        "screens-raw/localhost/mobile-cs/090.jpg",
+        "screens-raw/localhost/mobile-cs/100.jpg"
+      ]
+    },
+    "reduced-cs": {
+      "mode": "reduced",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 648,
+      "lcp": {
+        "ms": 168,
+        "el": "H1"
+      },
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 178,
+        "afterScroll": 178,
+        "requests": [
+          {
+            "u": "http://localhost:4400/cs/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Font": 82,
+          "Image": 13,
+          "Script": 65,
+          "Other": 8
+        },
+        "byCategoryKB": {
+          "písma": 82,
+          "JS": 65,
+          "obrázky": 21,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/Base.astro_astro_type_script_index_0_lang.CjH9rxmp.js",
+            "c": "JS",
+            "kb": 65,
+            "t": "Script",
+            "m": "text/javascript"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-desktop.webp",
+            "c": "obrázky",
+            "kb": 13,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/cs/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": 0.0007,
+        "scroll": {
+          "sum": 0,
+          "maxWindow": 0,
+          "shifts": 0,
+          "top": []
+        }
+      },
+      "atLoad": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 7611,
+        "screens": 8.46,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 28.2,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 1440,
+        "vh": 900,
+        "scrollHeight": 7611,
+        "screens": 8.46,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [
+          {
+            "startPct": 28.2,
+            "screens": 2.3,
+            "cls": "stages-sticky work-sticky"
+          }
+        ],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/reduced-cs/000.jpg",
+        "screens-raw/localhost/reduced-cs/020.jpg",
+        "screens-raw/localhost/reduced-cs/040.jpg",
+        "screens-raw/localhost/reduced-cs/060.jpg",
+        "screens-raw/localhost/reduced-cs/080.jpg",
+        "screens-raw/localhost/reduced-cs/100.jpg"
+      ]
+    },
+    "nojs-mobile-cs": {
+      "mode": "nojs-mobile",
+      "engine": "Chromium (Playwright)",
+      "scrollMode": "window",
+      "distinctShots": 6,
+      "shotsExpected": 6,
+      "status": 200,
+      "blocked": false,
+      "loadError": null,
+      "loadMs": 620,
+      "lcp": null,
+      "consent": null,
+      "gate": null,
+      "scroller": null,
+      "errors": [],
+      "transferKB": {
+        "atLoad": 108,
+        "afterScroll": 108,
+        "requests": [
+          {
+            "u": "http://localhost:4400/cs/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          }
+        ],
+        "byTypeKB": {
+          "Document": 5,
+          "Stylesheet": 5,
+          "Image": 7,
+          "Font": 82,
+          "Other": 8
+        },
+        "byCategoryKB": {
+          "písma": 82,
+          "obrázky": 15,
+          "HTML": 5,
+          "CSS": 5
+        },
+        "largest": [
+          {
+            "u": "http://localhost:4400/assets/syne-latin-800-normal.EehdNYzx.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-600-normal.BiwQbQXw.woff2",
+            "c": "písma",
+            "kb": 14,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-400-normal.B40WzpMT.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-500-normal.CTWBw9NS.woff2",
+            "c": "písma",
+            "kb": 13,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-400-normal.CND6cjiG.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/geist-latin-ext-500-normal.BovoTgeE.woff2",
+            "c": "písma",
+            "kb": 8,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/favicon.svg",
+            "c": "obrázky",
+            "kb": 8,
+            "t": "Other",
+            "m": "image/svg+xml"
+          },
+          {
+            "u": "http://localhost:4400/core/cv-mobile.webp",
+            "c": "obrázky",
+            "kb": 7,
+            "t": "Image",
+            "m": "image/webp"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-600-normal.ZnizrDKU.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/assets/syne-latin-ext-800-normal.CAQAsWuS.woff2",
+            "c": "písma",
+            "kb": 6,
+            "t": "Font",
+            "m": "font/woff2"
+          },
+          {
+            "u": "http://localhost:4400/cs/",
+            "c": "HTML",
+            "kb": 5,
+            "t": "Document",
+            "m": "text/html"
+          }
+        ]
+      },
+      "overlays": {
+        "consent": null,
+        "gate": null,
+        "closed": [],
+        "ageGate": false,
+        "covered": []
+      },
+      "cls": {
+        "load": null,
+        "scroll": null
+      },
+      "visibility": {
+        "checked": 101,
+        "hidden": [],
+        "skipped": [
+          {
+            "el": "h2#about-h.visually-hidden",
+            "why": "visually-hidden",
+            "text": "O mně"
+          },
+          {
+            "el": "div.rings",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.hint",
+            "why": "aria-hidden",
+            "text": "Scroll"
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "div.stages-mark",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "ol.stages-steps",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          },
+          {
+            "el": "span.rule",
+            "why": "aria-hidden",
+            "text": ""
+          }
+        ]
+      },
+      "atLoad": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 5866,
+        "screens": 6.95,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "afterScroll": {
+        "vw": 390,
+        "vh": 844,
+        "scrollHeight": 5866,
+        "screens": 6.95,
+        "innerScroller": false,
+        "pins": [],
+        "pinCount": 0,
+        "pinScreens": 0,
+        "sticky": [],
+        "gsapVersion": null,
+        "smoothWrapper": false,
+        "lenis": false,
+        "locomotive": false,
+        "three": null,
+        "canvas": 1,
+        "ctx": {},
+        "video": 0,
+        "lottieDom": 0,
+        "framework": [
+          "Astro"
+        ],
+        "generator": "",
+        "fontFaces": 10,
+        "fontFamilies": [
+          "Syne",
+          "Geist",
+          "Syne Fallback",
+          "Geist Fallback"
+        ],
+        "lang": "cs",
+        "title": "Antonín Pecka – Full-stack webový vývojář",
+        "imgCount": 1
+      },
+      "sigs": null,
+      "shots": [
+        "screens-raw/localhost/nojs-mobile-cs/000.jpg",
+        "screens-raw/localhost/nojs-mobile-cs/020.jpg",
+        "screens-raw/localhost/nojs-mobile-cs/040.jpg",
+        "screens-raw/localhost/nojs-mobile-cs/060.jpg",
+        "screens-raw/localhost/nojs-mobile-cs/080.jpg",
+        "screens-raw/localhost/nojs-mobile-cs/100.jpg"
+      ]
+    }
+  },
+  "lighthouse-cs": {
+    "version": "13.6.0",
+    "form": "mobile",
+    "url": "http://localhost:4400/cs/",
+    "seoInGate": true,
+    "gate": "splněno",
+    "gpu": {
+      "flags": "--headless=new --enable-gpu --use-angle=d3d11",
+      "median": {
+        "runs": 3,
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcpMs": 2011,
+        "tbtMs": 1,
+        "cls": 0.005,
+        "weightKB": 306
+      },
+      "runs": [
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2007,
+          "tbtMs": 1,
+          "cls": 0.005,
+          "weightKB": 306,
+          "fetched": "2026-11-29T21:03:15.319Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2011,
+          "tbtMs": 0,
+          "cls": 0.005,
+          "weightKB": 306,
+          "fetched": "2026-11-29T21:03:29.571Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2128,
+          "tbtMs": 91,
+          "cls": 0,
+          "weightKB": 306,
+          "fetched": "2026-11-29T21:03:43.733Z",
+          "version": "13.6.0"
+        }
+      ]
+    },
+    "nogpu": {
+      "flags": "--headless=new --disable-gpu",
+      "median": {
+        "runs": 1,
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcpMs": 2004,
+        "tbtMs": 0,
+        "cls": 0.005,
+        "weightKB": 173
+      },
+      "runs": [
+        {
+          "gpu": false,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2004,
+          "tbtMs": 0,
+          "cls": 0.005,
+          "weightKB": 173,
+          "fetched": "2026-11-29T21:03:58.245Z",
+          "version": "13.6.0"
+        }
+      ],
+      "riskPoints": 0
+    }
+  },
+  "lighthouse": {
+    "version": "13.6.0",
+    "form": "mobile",
+    "url": "http://localhost:4400/",
+    "seoInGate": true,
+    "gate": "splněno",
+    "gpu": {
+      "flags": "--headless=new --enable-gpu --use-angle=d3d11",
+      "median": {
+        "runs": 3,
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcpMs": 1999,
+        "tbtMs": 0,
+        "cls": 0.005,
+        "weightKB": 285
+      },
+      "runs": [
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 1999,
+          "tbtMs": 0,
+          "cls": 0.005,
+          "weightKB": 285,
+          "fetched": "2026-11-29T21:01:03.171Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 1995,
+          "tbtMs": 0,
+          "cls": 0.005,
+          "weightKB": 285,
+          "fetched": "2026-11-29T21:01:17.098Z",
+          "version": "13.6.0"
+        },
+        {
+          "gpu": true,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2100,
+          "tbtMs": 68,
+          "cls": 0,
+          "weightKB": 285,
+          "fetched": "2026-11-29T21:01:31.207Z",
+          "version": "13.6.0"
+        }
+      ]
+    },
+    "nogpu": {
+      "flags": "--headless=new --disable-gpu",
+      "median": {
+        "runs": 1,
+        "perf": 99,
+        "a11y": 100,
+        "bp": 100,
+        "seo": 100,
+        "lcpMs": 2109,
+        "tbtMs": 76,
+        "cls": 0,
+        "weightKB": 152
+      },
+      "runs": [
+        {
+          "gpu": false,
+          "perf": 99,
+          "a11y": 100,
+          "bp": 100,
+          "seo": 100,
+          "lcpMs": 2109,
+          "tbtMs": 76,
+          "cls": 0,
+          "weightKB": 152,
+          "fetched": "2026-11-29T21:01:45.429Z",
+          "version": "13.6.0"
+        }
+      ],
+      "riskPoints": 0
+    }
+  },
+  "history": [
+    {
+      "date": "2026-11-29T20:59:05.735Z",
+      "modes": [
+        "desktop",
+        "mobile",
+        "reduced",
+        "webkit-mobile",
+        "nojs",
+        "nojs-mobile"
+      ]
+    },
+    {
+      "date": "2026-11-29T20:59:05.735Z",
+      "modes": [
+        "desktop",
+        "mobile",
+        "reduced",
+        "nojs-mobile"
+      ]
+    }
+  ]
+}

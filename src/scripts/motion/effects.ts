@@ -1,219 +1,239 @@
 import { gsap, SplitText, ScrollTrigger, ease, dur } from './core';
+import type { Conditions } from './registry';
 
 /**
- * Knihovna efektů. Každý efekt se zapíná data-atributem v HTML,
- * takže AI (i člověk) skládá stránku bez psaní nového JS.
+ * Knihovna efektů. Každý efekt inicializuje JEDEN prvek: init(el, p, mm) → cleanup.
+ * Kdy a v jakém pořadí se volá, řeší registr (registry.ts + index.ts: pořadí podle pozice v DOM, izolace chyb).
+ * Parametry p = výchozí hodnoty z registru (b2: data-<efekt>-<param> podle schématu). Popis efektů: EFFECTS.md.
  *
- *  data-intro             nadpis, který při načtení vyjede po znacích (jen jeden na stránku)
- *  data-intro-fade        prvky, které se objeví po intru (opacity 0 → 1)
- *  data-intro-rise        prvky, které jsou vidět hned (kvůli LCP) a intro je jen posune o 14 px nahoru
- *  data-hero-zoom         hero sekce: pin, jméno [data-zoom-name] se zvětšuje a rozšiřuje (wdth 62 → 125),
- *                         až jím divák „proletí“; [data-zoom-fade] zmizí v prvních 20 %
- *  data-depth-scenes     sekce s .scene uvnitř → JS přidá .depth-on, scény jsou na středu přes sebe;
- *                         pin, každá přiletí z hloubky, chvíli drží a odletí k divákovi;
- *                         [data-scene-counter] ukazuje „03 / 05“
- *  data-tunnel           sekce s [data-z] položkami → JS přidá .tunnel-on, pin, 3D tunel: položky na zlatém
- *                         úhlu, kamera (proxy camZ) jimi proletí; [data-tunnel-group] = skupina nejbližší položky;
- *                         [data-tunnel-intro] zmizí mezi 12 a 20 % pinu
- *  data-assemble          sekce se skupinami [data-assemble-group] → položky [data-assemble-item] přiletí
- *                         z hloubky (deterministický náhodný start) a složí se do mřížky; pin +120 %,
- *                         posledních 25 % pinu drží složenou mřížku; [data-assemble-rule] se narýsuje,
- *                         když dosedne první položka skupiny. Mobil: bez pinu, skupiny vyjedou při vjezdu
- *  data-scrub-words       odstavec, jehož slova se rozsvěcují podle scrollu
- *  data-horizontal        sekce s .h-track v okně (rodič tracku) → pin + horizontální posun, dokud levá
- *                         hrana poslední karty nedojede do fokusu (levá hrana okna + padding-left tracku);
- *                         pak držení 25 % délky. Aktivní karta (.is-active) = levá hrana nejblíž fokusu
- *  data-year-counter      (uvnitř data-horizontal) velký letopočet podle aktivní karty
- *  data-rule              linka, která se při scrollu "narýsuje" zleva doprava
- *  data-speed="0.8"       parallax (1 = normálně, <1 pomaleji, >1 rychleji)
- *  data-stages            sticky příběh bez pinu (CSS position: sticky): JS přidá .stages-on (sekce dostane
- *                         výšku z CSS, např. 330vh). Etapy = [data-stage-mark] (absolutně v sekci, 100vh vysoké);
- *                         aktivní = marker, jehož horní hrana je nejblíž horní hraně okna (přepnutí v půlce
- *                         mezi markery). Aktivní [data-stage-panel] a [data-stage-step] dostanou .is-active.
- *                         Běží i při reduced motion (je to stav obsahu, ne animace); bez JS = seznam
- *
- *  (data-core = skleněné jádro je samostatný modul src/scripts/core/, viz jeho index.ts)
+ *  (data-core = 3D jádro je samostatný modul src/scripts/core/, viz jeho index.ts)
  */
 
-export function intro() {
-  const title = document.querySelector<HTMLElement>('[data-intro]');
+type Cleanup = () => void;
+
+/* ───── intro ───── */
+export type IntroP = { duration: number; stagger: number; yPercent: number; riseStagger: number; fadeDuration: number; fadeStagger: number; fadeOverlap: number };
+/** Nadpis [data-intro] vyjede po znacích (max. 1 na stránku); [data-intro-rise] vidět od začátku (LCP), jen posun;
+ *  [data-intro-fade] se objeví po intru. Po intru split.revert() (čistý text). */
+export function intro(title: HTMLElement, p: IntroP): Cleanup {
   const fades = gsap.utils.toArray<HTMLElement>('[data-intro-fade]');
   const rises = gsap.utils.toArray<HTMLElement>('[data-intro-rise]');
-  if (!title) return;
   // aria 'auto': nadpis dostane aria-label s celým textem a znaky aria-hidden → čtečka čte jméno jednou a celé
   // (aria-label je na nadpisu povolený; po intru split.revert() vrátí čistý text bez atributů)
   const split = SplitText.create(title, { type: 'lines,chars', mask: 'lines', aria: 'auto' });
   const tl = gsap.timeline({ defaults: { ease: ease.reveal } });
   tl.set(title, { autoAlpha: 1 })
-    .from(split.chars, { yPercent: 115, duration: dur.reveal, stagger: 0.022 }, 0)
+    .from(split.chars, { yPercent: p.yPercent, duration: p.duration, stagger: p.stagger }, 0)
     .addLabel('chars')
     // rise: žádná opacity, jen posun; startuje spolu se jménem (text je vidět od prvního vykreslení)
-    .to(rises, { y: 0, duration: dur.reveal, stagger: 0.06, ease: ease.soft }, 0);
-  if (fades.length) tl.to(fades, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.08, ease: ease.soft }, 'chars-=0.6');
-  tl
-    // po intru zpět na čistý text: maska řádků (overflow: clip) by ořízla jméno při hero zoomu
-    .add(() => split.revert());
+    .to(rises, { y: 0, duration: p.duration, stagger: p.riseStagger, ease: ease.soft }, 0);
+  if (fades.length) tl.to(fades, { autoAlpha: 1, y: 0, duration: p.fadeDuration, stagger: p.fadeStagger, ease: ease.soft }, `chars-=${p.fadeOverlap}`);
+  // po intru zpět na čistý text: maska řádků (overflow: clip) by ořízla jméno při hero zoomu
+  tl.add(() => split.revert());
   return () => split.revert();
 }
 
+/* ───── hero-zoom ───── */
+export type HeroZoomP = { length: number; scale: number; scaleMobile: number; scaleEnd: number; wdthEnd: number; blur: number; fadeEnd: number; scrub: number };
 /**
- * Pin s dojezdem. Sekce (přesně 100svh, třída .depth-on) je pinnutá `pinPct` %
- * a animace dohrává dalších 100 % během odjezdu sekce nahoru. Po odpinování tak
- * nikdy nezůstane prázdná obrazovka: obsah ještě dobíhá a zespodu už jede další sekce.
- * Délku scrollu dává jen pin (pinSpacing), žádné okraje ani min-height navíc.
- * Vrací vars pro scrollTrigger animace; pin vytvoří sám (musí vzniknout před animací).
+ * Průlet skrz nadpis. STICKY (ne pin): .zoom-on + výška rodiče p.length svh, uvnitř .zoom-sticky 100svh.
+ * ScrollTrigger: rodič, 'top top' → 'bottom top' (přesně výška rodiče i na iOS), scrub. Sticky drží
+ * (length − 100) svh, posledních 100svh animace dojíždí, zatímco sekce odjíždí.
+ * Timeline 0–1: 0–scaleEnd scale 1 → scale (power2.in; mobil scaleMobile); 0–wdthEnd wdth min → max (jen desktop
+ * a s tokenem --font-wdth); scaleEnd–1 opacity 1 → 0 a blur 0 → blur (blur jen desktop); [data-hero-zoom-fade] 0–fadeEnd.
+ * font-variation-settings (wdth) je ne-kompozitní vlastnost (layout každý snímek): povolená jen tady.
  */
-function pinWithTail(section: HTMLElement, pinPct: number, scrub: boolean | number): ScrollTrigger.Vars {
-  section.classList.add('depth-on');
-  const pin = ScrollTrigger.create({ trigger: section, start: 'top top', end: `+=${pinPct}%`, pin: true });
-  // start/end navázané přímo na pin: trigger = pinnutý prvek by jinak ScrollTrigger posunul o délku pinu
-  return {
-    start: () => pin.start,
-    end: () => pin.start + (window.innerHeight * (pinPct + 100)) / 100,
-    scrub,
+export function heroZoom(section: HTMLElement, p: HeroZoomP, mm: Conditions): Cleanup | void {
+  const name = section.querySelector<HTMLElement>('[data-hero-zoom-name]');
+  const fades = section.querySelectorAll<HTMLElement>('[data-hero-zoom-fade]');
+  if (!name) return;
+  const wdth = fontWdth();
+  const desktop = mm.desktop;
+  section.classList.add('zoom-on');
+  section.style.height = `${p.length}svh`;
+  const tl = gsap.timeline({
+    defaults: { ease: ease.scrub },
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: p.scrub, invalidateOnRefresh: true },
+  });
+  tl.fromTo(name, { scale: 1 }, { scale: desktop ? p.scale : p.scaleMobile, ease: 'power2.in', duration: p.scaleEnd }, 0);
+  if (desktop && wdth) {
+    tl.fromTo(name, { fontVariationSettings: `'wdth' ${wdth[0]}` }, { fontVariationSettings: `'wdth' ${wdth[1]}`, duration: p.wdthEnd }, 0);
+  }
+  tl.fromTo(
+    name,
+    { opacity: 1, ...(desktop ? { filter: 'blur(0px)' } : {}) },
+    { opacity: 0, ...(desktop ? { filter: `blur(${p.blur}px)` } : {}), duration: 1 - p.scaleEnd },
+    p.scaleEnd,
+  );
+  if (fades.length) tl.fromTo(fades, { opacity: 1 }, { opacity: 0, duration: p.fadeEnd }, 0);
+  return () => {
+    tl.scrollTrigger?.kill();
+    tl.revert();
+    section.classList.remove('zoom-on');
+    section.style.removeProperty('height');
   };
 }
 
-/**
- * Zoom k divákovi. Mobil: menší zvětšení a bez blur (výkon).
- * fontStretch je jediná povolená animace mimo transform/opacity/filter (jen hero nadpis).
- * Pin +80 %, animace +180 % (zbytek zoomu a fade dobíhá, zatímco hero odjíždí).
- */
-export function heroZoom(desktop: boolean) {
-  const cleanups: (() => void)[] = [];
-  gsap.utils.toArray<HTMLElement>('[data-hero-zoom]').forEach((section) => {
-    const name = section.querySelector<HTMLElement>('[data-zoom-name]');
-    const fades = section.querySelectorAll<HTMLElement>('[data-zoom-fade]');
-    if (!name) return;
-    const tl = gsap.timeline({
-      defaults: { ease: ease.scrub },
-      scrollTrigger: pinWithTail(section, 80, true),
-    });
-    tl.to(name, { scale: desktop ? 3.2 : 1.8, fontStretch: '125%', transformOrigin: '50% 50%', duration: 1 }, 0)
-      .to(name, desktop ? { opacity: 0, filter: 'blur(12px)', duration: 0.4 } : { opacity: 0, duration: 0.4 }, 0.6)
-      .to(fades, { opacity: 0, scale: 0.9, duration: 0.2 }, 0);
-    cleanups.push(() => section.classList.remove('depth-on'));
-  });
-  return () => cleanups.forEach((c) => c());
+/** Osa wdth písma z tokenu --font-wdth („62 125“, i s uvozovkami); chybí / prázdný / neplatný → null (jen scale). */
+function fontWdth(): [number, number] | null {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--font-wdth').replace(/["']/g, '').trim();
+  const [a, b] = raw.split(/[\s,]+/).map(Number);
+  return raw && Number.isFinite(a) && Number.isFinite(b) && b > a ? [a, b] : null;
 }
 
+/* ───── depth-scenes ───── */
+export type DepthScenesP = { step: number; overlap: number; scaleFrom: number; scaleOut: number; blurIn: number; blurOut: number; scrub: number; mobileY: number; mobileDuration: number };
 /**
- * Scény z hloubky. Jedna timeline: příchod (1) → držení (0.4) → odchod (1),
- * další scéna přichází během posledních 30 % odchodu předchozí.
- * Mobil: bez blur, odlet jen na scale 1.8.
+ * Scény z hloubky jako STICKY scéna (bez pinu). Dráha scény L = p.step svh, scéna i začíná v (1 − overlap) × L × i:
+ *   příchod 0–overlap L: scale scaleFrom → 1, opacity 0 → 1, blur blurIn → 0; držení overlap–(1 − overlap) L;
+ *   odlet (1 − overlap)–1 L: scale 1 → scaleOut, opacity 1 → 0, blur 0 → blurOut.
+ *   První scéna NEPŘILÉTÁ (vidět při vjezdu sekce), poslední NEODLÉTÁ (čitelná, když sekce odjíždí).
+ * Timeline = (1 − overlap) × L × n svh; výška rodiče = timeline + 100svh (n = 3, výchozí → 268svh);
+ * ScrollTrigger: rodič, 'top top' → 'bottom bottom', scrub, bez dojezdu. [data-depth-scenes-counter] v onUpdate timeline.
+ * Mobil: bez sticky, scény pod sebou, reveal opacity 0 → 1 a y mobileY → 0 (power2.out, 'top 85%'), bez bluru.
  */
-export function depthScenes(desktop: boolean) {
-  const cleanups: (() => void)[] = [];
-  gsap.utils.toArray<HTMLElement>('[data-depth-scenes]').forEach((section) => {
-    const scenes = gsap.utils.toArray<HTMLElement>('.scene', section);
-    if (!scenes.length) return;
-    const counter = section.querySelector<HTMLElement>('[data-scene-counter]');
-    const blur = (px: number) => (desktop ? { filter: `blur(${px}px)` } : {});
-    const pad = (n: number) => String(n).padStart(2, '0');
-    const IN = 1, HOLD = 0.4, OUT = 1, OVERLAP = 0.3;
-    const step = IN + HOLD + OUT * (1 - OVERLAP);
+export function depthScenes(section: HTMLElement, p: DepthScenesP, mm: Conditions): Cleanup | void {
+  const scenes = gsap.utils.toArray<HTMLElement>('[data-depth-scenes-item]', section);
+  if (!scenes.length) return;
 
-    gsap.set(scenes, { autoAlpha: 0, scale: 0.3, ...blur(16) });
+  if (!mm.desktop) {
+    // posun y jen na dětech scény, trigger (scéna) zůstane bez transformu: refresh() uprostřed tweenu by jinak
+    // změřil start posunutý o rozehraný y (probe-calm: začátky triggerů ±3 px podle okamžiku refreshe)
+    const tweens = scenes.flatMap((s) => {
+      const fade = gsap.fromTo(s, { opacity: 0 }, {
+        opacity: 1, duration: p.mobileDuration, ease: ease.soft,
+        // toggleActions místo once: trigger zůstane (once ho po spuštění zabije → počet triggerů závisí na okamžiku měření)
+        scrollTrigger: { trigger: s, start: 'top 85%', toggleActions: 'play none none none' },
+      });
+      const rise = gsap.fromTo(s.children, { y: p.mobileY }, { y: 0, duration: p.mobileDuration, ease: ease.soft, paused: true });
+      fade.eventCallback('onStart', () => { rise.play(); });
+      return [fade, rise];
+    });
+    return () => tweens.forEach((t) => { t.scrollTrigger?.kill(); t.revert(); });
+  }
 
-    let current = -1;
-    const tl = gsap.timeline({
-      defaults: { ease: ease.scrub },
-      // aktivní scéna = nejvíc viditelná; onUpdate timeline sedí i při scrub dojezdu
-      onUpdate() {
-        let best = 0, bestO = -1;
-        scenes.forEach((s, i) => {
-          const o = Number(gsap.getProperty(s, 'opacity'));
-          if (o > bestO) { bestO = o; best = i; }
-        });
-        if (counter) counter.style.opacity = bestO > 0.01 ? '1' : '0';
-        // nic vidět (před první / po poslední scéně) → počítadlo nech, jak je
-        if (bestO > 0.01 && best !== current && counter) {
-          current = best;
-          counter.textContent = `${pad(best + 1)} / ${pad(scenes.length)}`;
-        }
-      },
-      // animace = počet scén × 80 %, z toho posledních 100 % dobíhá při odjezdu sekce
-      scrollTrigger: pinWithTail(section, scenes.length * 80 - 100, 0.6),
-    });
-    scenes.forEach((s, i) => {
-      const t = i * step;
-      tl.to(s, { autoAlpha: 1, scale: 1, ...blur(0), duration: IN }, t)
-        .to(s, { autoAlpha: 0, scale: desktop ? 2.4 : 1.8, ...blur(8), duration: OUT }, t + IN + HOLD);
-    });
-    cleanups.push(() => section.classList.remove('depth-on'));
+  const n = scenes.length;
+  const L = p.step;
+  const inOut = p.overlap * L; // délka příchodu i odletu
+  const step = L - inOut; // začátek další scény
+  const total = step * n; // svh scrollu = délka timeline
+  const counter = section.querySelector<HTMLElement>('[data-depth-scenes-counter]');
+  const pad = (x: number) => String(x).padStart(2, '0');
+  section.classList.add('depth-on');
+  section.style.height = `${total + 100}svh`;
+
+  let current = -1;
+  const tl = gsap.timeline({
+    defaults: { ease: ease.scrub },
+    // počítadlo podle času timeline: scéna i „vládne“ od půlky svého příchodu do půlky příchodu další
+    onUpdate(this: gsap.core.Timeline) {
+      const t = this.progress() * total;
+      const i = gsap.utils.clamp(0, n - 1, Math.floor((t - inOut / 2) / step));
+      if (i !== current && counter) {
+        current = i;
+        counter.textContent = `${pad(i + 1)} / ${pad(n)}`;
+      }
+    },
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: p.scrub, invalidateOnRefresh: true },
   });
-  return () => cleanups.forEach((c) => c());
+  scenes.forEach((s, i) => {
+    const t0 = i * step;
+    if (i > 0) tl.fromTo(s, { autoAlpha: 0, scale: p.scaleFrom, filter: `blur(${p.blurIn}px)` }, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: inOut }, t0);
+    if (i < n - 1) tl.to(s, { autoAlpha: 0, scale: p.scaleOut, filter: `blur(${p.blurOut}px)`, duration: inOut }, t0 + step);
+  });
+  tl.to({}, { duration: step - inOut }, (n - 1) * step + inOut); // držení poslední scény do konce timeline
+  if (counter) counter.textContent = `${pad(1)} / ${pad(n)}`;
+
+  return () => {
+    tl.scrollTrigger?.kill();
+    tl.revert();
+    section.classList.remove('depth-on');
+    section.style.removeProperty('height');
+    if (counter) counter.textContent = `${pad(1)} / ${pad(n)}`;
+  };
 }
 
+/* ───── tunnel ───── */
+export type TunnelP = { length: number; step: number; stepMobile: number; scrub: number; radiusMin: number; radiusMax: number; radiusYMobileMin: number; radiusYMobileMax: number; far: number; fadeIn: number; near: number; gone: number; nearMobile: number; goneMobile: number };
+/** popis prvku do chybových hlášek (#id, jinak tag.třída) */
+const describe = (el: HTMLElement) => (el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}${el.classList[0] ? '.' + el.classList[0] : ''}`);
 /**
- * 3D tunel. Položka i leží na úhlu i × 137.5° (zlatý úhel), poloměr 18–42 vw/vh
- * (mobil svisle 12–34 vh; vodorovně zůstává 18–42 vw, na úzkém displeji je to i tak málo), z = −i × krok. Kamera = proxy camZ; v onUpdate se píše
- * translate3d jen viditelným položkám. Opacity podle relativního z.
+ * 3D tunel jako STICKY SCÉNA S DOJEZDEM: .tunnel-on + výška rodiče (length + 100) svh, uvnitř [data-tunnel-sticky]
+ * (sticky, 100svh, perspective 900px). ScrollTrigger: rodič, 'top top' → 'bottom top', scrub; sticky drží `length`,
+ * posledních 100svh animace dojíždí s odjezdem sekce (stejné mapování jako dřív pin + 100 % dojezd, ale bez pinu).
+ * Položka i leží na úhlu i × 137.5° (zlatý úhel), poloměr radiusMin–radiusMax vw/vh (mobil svisle radiusYMobile*),
+ * z = −i × krok. Kamera = proxy camZ; v onUpdate se píše translate3d jen viditelným položkám (z mezi −far a gone),
+ * opacity náběh v −far … −(far − fadeIn) a doběh v near … gone. Mobil: step-mobile a gone-mobile (z ≤ 400 px
+ * → scale ≤ 900 / 500 = 1,8 podle pravidel mobilu), bez bluru (tunel blur nepoužívá).
+ * Chybí-li [data-tunnel-sticky]: výjimka → runEffect vypíše 1 console.error a sekce zůstane statická.
  */
-export function tunnel(desktop: boolean) {
-  const cleanups: (() => void)[] = [];
-  gsap.utils.toArray<HTMLElement>('[data-tunnel]').forEach((section) => {
-    const items = gsap.utils.toArray<HTMLElement>('[data-z]', section);
-    if (!items.length) return;
-    const label = section.querySelector<HTMLElement>('[data-tunnel-group]');
-    const STEP = desktop ? 350 : 300;
-    const RX = [18, 42], RY = desktop ? [18, 42] : [12, 34]; // vw, vh
-    const FAR = -3500, FAR_IN = -2500, NEAR = 200, GONE = 700;
+export function tunnel(section: HTMLElement, p: TunnelP, mm: Conditions): Cleanup | void {
+  const items = gsap.utils.toArray<HTMLElement>('[data-tunnel-z]', section);
+  if (!items.length) return;
+  const sticky = section.querySelector<HTMLElement>('[data-tunnel-sticky]');
+  if (!sticky) throw new Error(`chybí [data-tunnel-sticky] v sekci ${describe(section)}`);
+  const label = section.querySelector<HTMLElement>('[data-tunnel-label]');
+  const STEP = mm.desktop ? p.step : p.stepMobile;
+  const RX = [p.radiusMin, p.radiusMax], RY = mm.desktop ? [p.radiusMin, p.radiusMax] : [p.radiusYMobileMin, p.radiusYMobileMax]; // vw, vh
+  const FAR = -p.far, FAR_IN = -(p.far - p.fadeIn);
+  const NEAR = mm.desktop ? p.near : p.nearMobile, GONE = mm.desktop ? p.gone : p.goneMobile;
 
-    const pts = items.map((el, i) => {
-      const a = (i * 137.5 * Math.PI) / 180;
-      const t = (i * 0.618034) % 1; // rovnoměrně rozprostřený poloměr, nic přesně uprostřed
-      const rx = RX[0] + (RX[1] - RX[0]) * t, ry = RY[0] + (RY[1] - RY[0]) * t;
-      return { el, x: Math.cos(a) * rx, y: Math.sin(a) * ry, z: -i * STEP, group: el.dataset.group ?? '', shown: false };
-    });
-
-    section.classList.add('tunnel-on');
-    const PIN = 220; // animace +320 %, z toho 100 % dojezd
-    const st = pinWithTail(section, PIN, 0.6);
-    const intro = section.querySelector<HTMLElement>('[data-tunnel-intro]');
-    const cam = { z: 0 };
-    let group = '';
-    const render = () => {
-      let nearest = pts[0], nearestD = Infinity;
-      for (const p of pts) {
-        const rel = p.z + cam.z;
-        const d = Math.abs(rel);
-        if (d < nearestD) { nearestD = d; nearest = p; }
-        const visible = rel > FAR && rel < GONE;
-        if (!visible) {
-          if (p.shown) { p.el.style.visibility = 'hidden'; p.shown = false; }
-          continue;
-        }
-        const o = rel < FAR_IN ? (rel - FAR) / (FAR_IN - FAR) : rel > NEAR ? 1 - (rel - NEAR) / (GONE - NEAR) : 1;
-        if (!p.shown) { p.el.style.visibility = 'visible'; p.shown = true; }
-        p.el.style.opacity = o.toFixed(3);
-        p.el.style.transform = `translate(-50%, -50%) translate3d(${p.x.toFixed(2)}vw, ${p.y.toFixed(2)}vh, ${rel.toFixed(1)}px)`;
-      }
-      if (label && nearest.group !== group) {
-        group = nearest.group;
-        label.textContent = group;
-      }
-    };
-
-    const tl = gsap.timeline({ defaults: { ease: ease.scrub }, onUpdate: render, scrollTrigger: st });
-    tl.to(cam, {
-      // kamera musí dojet tak daleko, aby i poslední položka (z = −(n−1) × krok) prošla za GONE;
-      // nezávisí na délce scrollu (end), ta mění jen rychlost
-      z: (items.length - 1) * STEP + GONE + 200,
-      duration: 1,
-    }, 0);
-    // úvodní věta: viditelná prvních 12 % pinu, do 20 % pinu zmizí (časy v podílu celé animace)
-    const pinShare = PIN / (PIN + 100);
-    if (intro) tl.to(intro, { opacity: 0, duration: 0.08 * pinShare }, 0.12 * pinShare);
-    render();
-
-    cleanups.push(() => {
-      section.classList.remove('tunnel-on', 'depth-on');
-      intro?.style.removeProperty('opacity');
-      items.forEach((el) => { el.style.removeProperty('visibility'); el.style.removeProperty('opacity'); el.style.removeProperty('transform'); });
-    });
+  const pts = items.map((el, i) => {
+    const a = (i * 137.5 * Math.PI) / 180;
+    const t = (i * 0.618034) % 1; // rovnoměrně rozprostřený poloměr, nic přesně uprostřed
+    const rx = RX[0] + (RX[1] - RX[0]) * t, ry = RY[0] + (RY[1] - RY[0]) * t;
+    return { el, x: Math.cos(a) * rx, y: Math.sin(a) * ry, z: -i * STEP, group: el.dataset.tunnelZ ?? '', shown: false };
   });
-  return () => cleanups.forEach((c) => c());
+
+  section.classList.add('tunnel-on');
+  section.style.height = `${p.length + 100}svh`;
+  const introEl = section.querySelector<HTMLElement>('[data-tunnel-intro]');
+  const cam = { z: 0 };
+  let group = '';
+  const render = () => {
+    let nearest = pts[0], nearestD = Infinity;
+    for (const q of pts) {
+      const rel = q.z + cam.z;
+      const d = Math.abs(rel);
+      if (d < nearestD) { nearestD = d; nearest = q; }
+      const visible = rel > FAR && rel < GONE;
+      if (!visible) {
+        if (q.shown) { q.el.style.visibility = 'hidden'; q.shown = false; }
+        continue;
+      }
+      const o = rel < FAR_IN ? (rel - FAR) / (FAR_IN - FAR) : rel > NEAR ? 1 - (rel - NEAR) / (GONE - NEAR) : 1;
+      if (!q.shown) { q.el.style.visibility = 'visible'; q.shown = true; }
+      q.el.style.opacity = o.toFixed(3);
+      q.el.style.transform = `translate(-50%, -50%) translate3d(${q.x.toFixed(2)}vw, ${q.y.toFixed(2)}vh, ${rel.toFixed(1)}px)`;
+    }
+    if (label && nearest.group !== group) {
+      group = nearest.group;
+      label.textContent = group;
+    }
+  };
+
+  const tl = gsap.timeline({
+    defaults: { ease: ease.scrub },
+    onUpdate: render,
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom top', scrub: p.scrub, invalidateOnRefresh: true },
+  });
+  // kamera musí dojet tak daleko, aby i poslední položka (z = −(n−1) × krok) prošla za GONE;
+  // nezávisí na délce scrollu (length), ta mění jen rychlost
+  tl.to(cam, { z: (items.length - 1) * STEP + GONE + 200, duration: 1 }, 0);
+  // úvodní věta: viditelná prvních 12 % sticky části, do 20 % zmizí (časy v podílu celé animace)
+  const stickyShare = p.length / (p.length + 100);
+  if (introEl) tl.to(introEl, { opacity: 0, duration: 0.08 * stickyShare }, 0.12 * stickyShare);
+  render();
+
+  return () => {
+    tl.scrollTrigger?.kill();
+    tl.revert();
+    section.classList.remove('tunnel-on');
+    section.style.removeProperty('height');
+    introEl?.style.removeProperty('opacity');
+    if (label) label.textContent = '';
+    items.forEach((el) => { el.style.removeProperty('visibility'); el.style.removeProperty('opacity'); el.style.removeProperty('transform'); });
+  };
 }
 
 /** Deterministické pseudonáhodné číslo 0–1 (mulberry32), seed = index položky. */
@@ -224,209 +244,505 @@ function seeded(seed: number) {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
+/* ───── assemble ───── */
+export type AssembleP = { length: number; hold: number; scrub: number; spreadX: number; spreadY: number; depth: number; depthJitter: number; blur: number; item: number; groupGap: number; stagger: number; rule: number; mobileY: number; mobileStagger: number };
 /**
- * Sestavení z hloubky. Desktop: pin +120 % (pinWithTail), položky startují na
- * translate3d(±40vw, ±30vh, −2000…−4000px), opacity 0, blur 6px a dosednou na své místo
- * v mřížce. Pořadí po skupinách (posun 0.08), uvnitř skupiny stagger 0.02.
- * Sestavení končí v 75 % pinu, zbytek je držení; během dojezdu sekce odjíždí se složenou mřížkou.
- * Mobil: bez pinu a bez z, každá skupina vyjede při vjezdu do okna (ne scrub).
+ * Sestavení z hloubky jako STICKY SCÉNA BEZ DOJEZDU: .assemble-on + výška rodiče (length + 100) svh, uvnitř
+ * [data-assemble-sticky] (sticky 100svh). ScrollTrigger: rodič, 'top top' → 'bottom bottom', scrub: mřížka je
+ * složená a statická, když sekce odjíždí (končí čitelně). Položky startují na translate3d(±spreadX vw,
+ * ±spreadY vh, −depth ± depthJitter px), opacity 0, blur a dosednou na své místo; pořadí po skupinách (posun
+ * groupGap), uvnitř skupiny stagger. Sestavení zabere (1 − hold) timeline, posledních `hold` je držení.
+ * Perspektivu dává [data-assemble-grid] (CSS knihovny). Mobil: bez sticky a bez z, každá skupina vyjede při vjezdu.
+ * Chybí-li [data-assemble-sticky]: výjimka → runEffect vypíše 1 console.error a sekce zůstane statická.
  */
-export function assemble(desktop: boolean) {
-  const cleanups: (() => void)[] = [];
-  gsap.utils.toArray<HTMLElement>('[data-assemble]').forEach((section) => {
-    const groups = gsap.utils.toArray<HTMLElement>('[data-assemble-group]', section);
-    if (!groups.length) return;
+export function assemble(section: HTMLElement, p: AssembleP, mm: Conditions): Cleanup | void {
+  const groups = gsap.utils.toArray<HTMLElement>('[data-assemble-group]', section);
+  if (!groups.length) return;
 
-    if (!desktop) {
-      const tweens = groups.map((g) =>
-        gsap.from(g.querySelectorAll('[data-assemble-item]'), {
-          y: 24, opacity: 0, duration: dur.reveal, stagger: 0.03, ease: ease.reveal,
-          scrollTrigger: { trigger: g, start: 'top 85%', once: true },
-        }),
-      );
-      cleanups.push(() => tweens.forEach((t) => t.revert()));
-      return;
-    }
-
-    const PIN = 120, HOLD = 0.25; // pin +120 %, posledních 25 % pinu = držení
-    const ITEM = 0.5, GROUP_GAP = 0.08, STAGGER = 0.02, RULE = 0.15;
-    const st = pinWithTail(section, PIN, 0.6);
-    const tl = gsap.timeline({ scrollTrigger: { ...st, invalidateOnRefresh: true } });
-
-    let n = 0;
-    groups.forEach((g, gi) => {
-      const items = gsap.utils.toArray<HTMLElement>('[data-assemble-item]', g);
-      const rule = g.querySelector<HTMLElement>('[data-assemble-rule]');
-      const t0 = gi * GROUP_GAP;
-      items.forEach((el, j) => {
-        const i = n++;
-        const r = (k: number) => seeded(i * 4 + k) * 2 - 1; // −1…1
-        tl.fromTo(
-          el,
-          {
-            x: () => (r(0) * 40 * window.innerWidth) / 100,
-            y: () => (r(1) * 30 * window.innerHeight) / 100,
-            z: -3000 + r(2) * 1000,
-            opacity: 0,
-            filter: 'blur(6px)',
-          },
-          { x: 0, y: 0, z: 0, opacity: 1, filter: 'blur(0px)', duration: ITEM, ease: 'power3.out' },
-          t0 + j * STAGGER,
-        );
-      });
-      if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: RULE, ease: ease.soft }, t0 + ITEM);
-    });
-
-    // prázdný krok: sestavení = podíl (1 − HOLD) pinu z celé animace (pin + 100 % dojezd)
-    const built = tl.duration();
-    const share = ((1 - HOLD) * PIN) / (PIN + 100);
-    tl.to({}, { duration: built / share - built });
-
-    cleanups.push(() => {
-      tl.revert();
-      section.classList.remove('depth-on');
-    });
-  });
-  return () => cleanups.forEach((c) => c());
-}
-
-export function scrubWords() {
-  const splits: SplitText[] = [];
-  gsap.utils.toArray<HTMLElement>('[data-scrub-words]').forEach((el) => {
-    // aria 'none': slova zůstanou čitelným textem (aria-label na <p> není povolený); span = platné uvnitř <p>
-    const split = SplitText.create(el, { type: 'words', aria: 'none', tag: 'span' });
-    splits.push(split);
-    gsap.fromTo(
-      split.words,
-      { opacity: 0.14 },
-      {
-        opacity: 1,
-        stagger: 0.1,
-        ease: ease.scrub,
-        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true },
-      },
+  if (!mm.desktop) {
+    const tweens = groups.map((g) =>
+      gsap.from(g.querySelectorAll('[data-assemble-item]'), {
+        y: p.mobileY, opacity: 0, duration: dur.reveal, stagger: p.mobileStagger, ease: ease.reveal,
+        scrollTrigger: { trigger: g, start: 'top 85%', once: true },
+      }),
     );
+    return () => tweens.forEach((t) => { t.scrollTrigger?.kill(); t.revert(); });
+  }
+
+  if (!section.querySelector('[data-assemble-sticky]')) throw new Error(`chybí [data-assemble-sticky] v sekci ${describe(section)}`);
+  section.classList.add('assemble-on');
+  section.style.height = `${p.length + 100}svh`;
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: p.scrub, invalidateOnRefresh: true },
   });
-  return () => splits.forEach((s) => s.revert());
+
+  let n = 0;
+  groups.forEach((g, gi) => {
+    const items = gsap.utils.toArray<HTMLElement>('[data-assemble-item]', g);
+    const rule = g.querySelector<HTMLElement>('[data-assemble-rule]');
+    const t0 = gi * p.groupGap;
+    items.forEach((el, j) => {
+      const i = n++;
+      const r = (k: number) => seeded(i * 4 + k) * 2 - 1; // −1…1
+      tl.fromTo(
+        el,
+        {
+          x: () => (r(0) * p.spreadX * window.innerWidth) / 100,
+          y: () => (r(1) * p.spreadY * window.innerHeight) / 100,
+          z: -p.depth + r(2) * p.depthJitter,
+          opacity: 0,
+          filter: `blur(${p.blur}px)`,
+        },
+        { x: 0, y: 0, z: 0, opacity: 1, filter: 'blur(0px)', duration: p.item, ease: 'power3.out' },
+        t0 + j * p.stagger,
+      );
+    });
+    if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: p.rule, ease: ease.soft }, t0 + p.item);
+  });
+
+  // držení: sestavení = (1 − hold) timeline, zbytek prázdný krok
+  const built = tl.duration();
+  tl.to({}, { duration: (built / (1 - p.hold)) - built });
+
+  return () => {
+    tl.scrollTrigger?.kill();
+    tl.revert();
+    section.classList.remove('assemble-on');
+    section.style.removeProperty('height');
+  };
 }
 
-export function horizontal() {
-  gsap.utils.toArray<HTMLElement>('[data-horizontal]').forEach((section) => {
-    const track = section.querySelector<HTMLElement>('.h-track');
-    if (!track) return;
-    const win = track.parentElement as HTMLElement; // okno, kterým pás jede
-    const cards = gsap.utils.toArray<HTMLElement>('[data-year]', track);
-    const counter = section.querySelector<HTMLElement>('[data-year-counter]');
-    const bar = section.querySelector<HTMLElement>('[data-progress]');
-    // fokus = levá hrana okna + padding-left tracku (4vw); na 0 % v něm stojí první karta
-    const focusX = () => win.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
-    // posun tracku tak, aby levá hrana POSLEDNÍ karty dojela do fokusu (layout, ne transformace)
-    const distance = () => {
-      const first = cards[0];
-      const last = cards[cards.length - 1];
-      if (!first || !last) return 0;
-      return Math.max(0, last.offsetLeft - first.offsetLeft);
-    };
-    const MOVE = 0.75, HOLD = 0.25; // podíly celé délky; držení na poslední kartě
+/* ───── scrub-words ───── */
+export type ScrubWordsP = { from: number; stagger: number; start: string; end: string; contrast: string };
+/** relativní jas sRGB barvy (WCAG) */
+const luminance = ([r, g, b]: number[]) => {
+  const c = [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const rgba = (css: string) => (css.match(/[\d.]+/g) ?? []).map(Number).concat([1]).slice(0, 4);
+/**
+ * Nejmenší opacity textu, se kterou splní kontrast WCAG AA proti pozadí (3:1 velký text ≥ 24 px nebo ≥ 18,66 px
+ * tučně, jinak 4,5:1). Pozadí = první předek s neprůhlednou barvou; obrázek, přechod nebo poloprůhledná barva
+ * cestou = pozadí není jednolité → null (volající použije pevné minimum 0,5 a vypíše warn).
+ */
+function minContrastOpacity(el: HTMLElement): number | null {
+  const cs = getComputedStyle(el);
+  const fg = rgba(cs.color);
+  let bg: number[] | null = null;
+  for (let a: HTMLElement | null = el; a; a = a.parentElement) {
+    const s = getComputedStyle(a);
+    if (s.backgroundImage !== 'none') return null;
+    const c = rgba(s.backgroundColor);
+    if (c[3] === 0) continue;
+    if (c[3] < 1) return null;
+    bg = c;
+    break;
+  }
+  bg ??= [255, 255, 255, 1]; // nikde barva → plátno prohlížeče
+  const size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10) || 400;
+  const need = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5;
+  const lb = luminance(bg);
+  const ratio = (alpha: number) => {
+    const mix = fg.slice(0, 3).map((v, k) => v * alpha + bg![k] * (1 - alpha)); // opacity se skládá v sRGB
+    const lm = luminance(mix);
+    return (Math.max(lm, lb) + 0.05) / (Math.min(lm, lb) + 0.05);
+  };
+  if (ratio(1) < need) return 1; // ani plný text nesplní (barvy webu) → bez ztlumení
+  let lo = 0, hi = 1;
+  for (let k = 0; k < 20; k++) { const mid = (lo + hi) / 2; if (ratio(mid) >= need) hi = mid; else lo = mid; }
+  return Math.min(1, hi + 0.01); // malá rezerva na zaokrouhlení
+}
+/**
+ * Slova odstavce se rozsvěcují podle scrollu (opacity from → 1, scrub). contrast="aa" (výchozí): výchozí opacity
+ * = max(from, minimum pro kontrast WCAG AA proti pozadí); pozadí není jednolitá barva → pevné minimum 0,5
+ * + console.warn s názvem sekce. contrast="off" = jen from (audit kontrastu v Lighthouse neprojde).
+ * Bez JS a při reduced motion plný text.
+ */
+export function scrubWords(el: HTMLElement, p: ScrubWordsP): Cleanup {
+  let from = p.from;
+  if (p.contrast !== 'off') {
+    if (p.contrast !== 'aa') console.warn(`[motion] scrub-words: data-scrub-words-contrast="${p.contrast}" neznámé (aa | off) → aa`);
+    let min = minContrastOpacity(el);
+    if (min === null) {
+      const sec = el.closest('section, header, footer') as HTMLElement | null;
+      console.warn(`[motion] scrub-words: pozadí ${sec ? describe(sec) : describe(el)} není jednolitá barva → minimum opacity 0.5`);
+      min = 0.5;
+    }
+    from = Math.max(from, min);
+  }
+  // aria 'none': slova zůstanou čitelným textem (aria-label na <p> není povolený); span = platné uvnitř <p>
+  const split = SplitText.create(el, { type: 'words', aria: 'none', tag: 'span' });
+  const tw = gsap.fromTo(
+    split.words,
+    { opacity: from },
+    { opacity: 1, stagger: p.stagger, ease: ease.scrub, scrollTrigger: { trigger: el, start: p.start, end: p.end, scrub: true } },
+  );
+  return () => { tw.scrollTrigger?.kill(); tw.revert(); split.revert(); };
+}
 
-    let current = '';
-    const sync = (progress: number) => {
-      if (bar) bar.style.transform = `scaleX(${Math.min(1, progress / MOVE)})`;
-      if (!cards.length) return;
-      // aktivní karta = ta, jejíž levá hrana je nejblíž fokusu
-      const focus = focusX();
-      let best = cards[0];
-      let bestD = Infinity;
-      for (const c of cards) {
-        const d = Math.abs(c.getBoundingClientRect().left - focus);
-        if (d < bestD) { bestD = d; best = c; }
-      }
-      cards.forEach((c) => c.classList.toggle('is-active', c === best));
-      const y = best.dataset.year ?? '';
-      if (counter && y !== current) {
-        const first = current === '';
-        current = y;
-        counter.textContent = y;
-        if (!first) gsap.fromTo(counter, { yPercent: 12, opacity: 0.4 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: ease.soft, overwrite: true });
-      }
-    };
+/* ───── horizontal ───── */
+export type HorizontalP = { hold: number; scrub: number; counterY: number; counterDuration: number };
+/**
+ * Vodorovný pás. Výchozí = STICKY scéna bez pinu (07 §3): sekce dostane .h-on a výšku dráha / (1 − hold) + 100svh,
+ * uvnitř .h-sticky (sticky). ScrollTrigger bez pinu: sekce, 'top top' → 'bottom bottom', scrub.
+ * Timeline: x 0 → −dráha v 0 až (1 − hold), pak držení. hold = podíl CELKOVÉ délky scény (obě varianty).
+ * data-horizontal="pin" = varianta s GSAP pinem: délka pinu = dráha / (1 − hold).
+ * Dráha = levá hrana poslední karty − fokus (levá hrana okna + padding-left tracku) při x 0, ne scrollWidth.
+ * Výška se nastavuje v refreshInit (před měřením všech triggerů), jinak by se triggery pod sekcí spočítaly
+ * ze staré výšky. Karty mají pevnou šířku (--card-w) a obrázky pevné width/height → dráha se po načtení nemění.
+ * [data-horizontal-counter] = data-horizontal-year aktivní karty (levá hrana nejblíž fokusu), [data-horizontal-progress] = scaleX posunu.
+ */
+export function horizontal(section: HTMLElement, p: HorizontalP): Cleanup | void {
+  const track = section.querySelector<HTMLElement>('[data-horizontal-track]');
+  const win = track?.parentElement;
+  if (!track || !win) return;
+  const cards = gsap.utils.toArray<HTMLElement>('[data-horizontal-year]', track);
+  const counter = section.querySelector<HTMLElement>('[data-horizontal-counter]');
+  const bar = section.querySelector<HTMLElement>('[data-horizontal-progress]');
+  const pinned = section.dataset.horizontal === 'pin'; // varianta s GSAP pinem (viz níže)
+  const hold = p.hold;
+  const move = 1 - hold; // podíl celkové délky scény, ve kterém pás jede
 
-    // onUpdate na timeline (ne na ScrollTriggeru): běží i během scrub dojezdu,
-    // takže letopočet sedí s tím, co je opravdu vidět
-    const tl = gsap.timeline({
-      onUpdate(this: gsap.core.Timeline) { sync(this.progress()); },
-      scrollTrigger: {
+  section.classList.add('h-on');
+  section.classList.toggle('h-pinned', pinned);
+
+  const focusX = () => win.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
+  let distance = 0;
+  /** dráha při x 0: aktuální posun tracku se odečte, takže jde měřit kdykoli (i uprostřed scény) */
+  const measure = () => {
+    const last = cards[cards.length - 1];
+    const x = Number(gsap.getProperty(track, 'x'));
+    distance = last ? Math.max(0, last.getBoundingClientRect().left - x - focusX()) : 0;
+    // sticky: výška sekce = dráha / (1 − hold) + 100svh; pin: end níže
+    if (!pinned) section.style.height = `calc(${(distance / move).toFixed(1)}px + 100svh)`;
+  };
+  measure();
+  ScrollTrigger.addEventListener('refreshInit', measure);
+
+  let current = '';
+  const sync = (progress: number) => {
+    if (bar) bar.style.transform = `scaleX(${Math.min(1, progress / move)})`;
+    if (!cards.length) return;
+    const focus = focusX();
+    let best = cards[0];
+    let bestD = Infinity;
+    for (const c of cards) {
+      const d = Math.abs(c.getBoundingClientRect().left - focus);
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    cards.forEach((c) => c.classList.toggle('is-active', c === best));
+    const y = best.dataset.horizontalYear ?? '';
+    if (counter && y !== current) {
+      const first = current === '';
+      current = y;
+      counter.textContent = y;
+      if (!first) gsap.fromTo(counter, { yPercent: p.counterY, opacity: 0.4 }, { yPercent: 0, opacity: 1, duration: p.counterDuration, ease: ease.soft, overwrite: true });
+    }
+  };
+
+  const st: ScrollTrigger.Vars = pinned
+    ? {
+        // GSAP pin jen s data-horizontal="pin". Důvod: synchronizace UI s timeline (počítadlo, aktivní karta, progress)
+        // s délkou držení z atributu tam, kde sekce nesmí dostat dopočítanou výšku (např. obsah pod ní je
+        // laděný na pevnou výšku sekce). Jinak vždy sticky varianta (07 §3: pin = position: fixed,
+        // pinSpacing, pořadí pinů, refresh po načtení písem a obrázků)
         trigger: section,
         start: 'top top',
-        end: () => '+=' + distance() / MOVE, // posun + držení
+        end: () => '+=' + distance / move,
         pin: true,
-        scrub: 0.8,
+        scrub: p.scrub,
         invalidateOnRefresh: true,
-        onRefresh: (self) => sync(self.animation?.progress() ?? 0),
+      }
+    : { trigger: section, start: 'top top', end: 'bottom bottom', scrub: p.scrub, invalidateOnRefresh: true };
+  // onUpdate na timeline (ne na ScrollTriggeru): běží i během scrub dojezdu, počítadlo sedí s tím, co je vidět
+  const tl = gsap.timeline({
+    onUpdate(this: gsap.core.Timeline) { sync(this.progress()); },
+    scrollTrigger: st,
+  });
+  tl.fromTo(track, { x: 0 }, { x: () => -distance, ease: ease.scrub, duration: move })
+    .to({}, { duration: hold }); // prázdný krok: držení na poslední kartě
+  sync(0);
+
+  return () => {
+    ScrollTrigger.removeEventListener('refreshInit', measure);
+    tl.scrollTrigger?.kill();
+    tl.revert();
+    section.classList.remove('h-on', 'h-pinned');
+    section.style.removeProperty('height');
+    cards.forEach((c) => c.classList.remove('is-active'));
+    if (bar) bar.style.removeProperty('transform');
+    if (counter && cards[0]) counter.textContent = cards[0].dataset.horizontalYear ?? '';
+  };
+}
+
+/* ───── stages ───── */
+/**
+ * Sticky příběh bez pinu (CSS sticky): .stages-on (výšku sekce dává CSS webu). Etapy = [data-stages-mark]
+ * (absolutně v sekci, 100vh); aktivní = marker s horní hranou nejblíž horní hraně okna. Aktivní [data-stages-panel]
+ * a [data-stages-step] dostanou .is-active, neaktivní panel inert. Běží i při reduced motion (stav obsahu).
+ */
+export function stages(section: HTMLElement): Cleanup | void {
+  const marks = gsap.utils.toArray<HTMLElement>('[data-stages-mark]', section);
+  const panels = gsap.utils.toArray<HTMLElement>('[data-stages-panel]', section);
+  const steps = gsap.utils.toArray<HTMLElement>('[data-stages-step]', section);
+  if (!marks.length) return;
+  section.classList.add('stages-on');
+  let current = -1;
+  const update = () => {
+    let best = 0, bestD = Infinity;
+    marks.forEach((m, i) => {
+      const d = Math.abs(m.getBoundingClientRect().top);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best === current) return;
+    current = best;
+    panels.forEach((q, i) => {
+      q.classList.toggle('is-active', i === best);
+      q.toggleAttribute('inert', i !== best); // neaktivní panel není vidět → ani pro klávesnici a čtečku
+    });
+    steps.forEach((q, i) => q.classList.toggle('is-active', i === best));
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+  return () => {
+    removeEventListener('scroll', update);
+    removeEventListener('resize', update);
+    section.classList.remove('stages-on');
+    panels.forEach((q) => { q.classList.remove('is-active'); q.removeAttribute('inert'); });
+    steps.forEach((q) => q.classList.remove('is-active'));
+  };
+}
+
+/* ───── rule ───── */
+export type RuleP = { start: string; end: string };
+/** Linka se narýsuje zleva doprava podle scrollu (scaleX 0 → 1, scrub). */
+export function rule(el: HTMLElement, p: RuleP): Cleanup {
+  const tw = gsap.fromTo(
+    el,
+    { scaleX: 0 },
+    { scaleX: 1, ease: ease.scrub, transformOrigin: 'left center', scrollTrigger: { trigger: el, start: p.start, end: p.end, scrub: true } },
+  );
+  return () => { tw.scrollTrigger?.kill(); tw.revert(); };
+}
+
+/* ───── reveal ───── */
+export type RevealP = { start: number; end: number };
+/**
+ * Odkrytí ořezem: celé v CSS (library.css, animation-timeline: view() v @supports). Parametry zapíše registr jako
+ * --reveal-start / --reveal-end (jen vyplněné). Tady jen kontrola: prvek v první obrazovce při načtení = nejspíš
+ * LCP v heru → console.warn (ořez by zdržel LCP).
+ */
+export function reveal(el: HTMLElement): void {
+  warnFirstScreen(el, 'reveal');
+}
+/** CSS scroll-driven efekty (reveal, blur-in) nepatří na LCP: prvek v první obrazovce při načtení = console.warn */
+function warnFirstScreen(el: HTMLElement, name: string) {
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  if (top < window.innerHeight) console.warn(`[motion] ${name}: ${describe(el)} je v první obrazovce (možná LCP v heru) – data-${name} na LCP prvek nepatří`);
+}
+
+/* ───── blur-in ───── */
+/** Zaostření nadpisu: celé v CSS (library.css, animation-timeline: view() v @supports); tady jen kontrola LCP. */
+export function blurIn(el: HTMLElement): void {
+  warnFirstScreen(el, 'blur-in');
+}
+
+/* ───── stack ───── */
+export type StackP = { top: string; offset: number; offsetMobile: number; scale: number; dim: number };
+/**
+ * Sticky stoh karet (bez pinu). JS přidá .stack-on, každé kartě --i (index) a sekci --stack-n (počet) a
+ * --stack-offset (desktop / mobil); sticky top a max. výšku počítá CSS (library.css). Předchozí karta: scale a
+ * --stack-shade (opacity ::after) podle příjezdu další karty: trigger karta i + 1, 'top bottom' → její sticky top,
+ * scrub 0.5, ease none. Karta s obsahem vyšším než max. výška = console.warn s indexem.
+ */
+export function stack(el: HTMLElement, p: StackP, mm: Conditions): Cleanup {
+  const cards = [...el.querySelectorAll<HTMLElement>('[data-stack-card]')];
+  if (cards.length < 2) throw new Error('data-stack potřebuje aspoň 2 [data-stack-card]');
+  el.classList.add('stack-on');
+  el.style.setProperty('--stack-n', String(cards.length));
+  el.style.setProperty('--stack-offset', `${mm.desktop ? p.offset : p.offsetMobile}px`);
+  cards.forEach((c, i) => c.style.setProperty('--i', String(i)));
+  // mezera za kartou: další karta je na spodní hraně okna právě ve chvíli, kdy karta dosedne na svůj sticky top
+  // (jinak se karta kratší než okno začne zmenšovat dřív, než dosedne). Přirozené pozice bez sticky (.stack-measure).
+  const gaps = () => {
+    cards.forEach((c) => { c.style.marginBottom = ''; });
+    el.classList.add('stack-measure');
+    const tops = cards.map((c) => c.offsetTop);
+    el.classList.remove('stack-measure');
+    const vh = window.innerHeight;
+    cards.slice(0, -1).forEach((c, i) => {
+      const st = parseFloat(getComputedStyle(c).top) || 0;
+      c.style.marginBottom = `${Math.max(0, Math.round(vh - st - (tops[i + 1] - tops[i])))}px`;
+    });
+  };
+  gaps();
+  ScrollTrigger.addEventListener('refreshInit', gaps);
+  const overflow = () => cards.forEach((c, i) => {
+    if (c.scrollHeight > c.clientHeight + 1) console.warn(`[motion] stack: karta ${i} (${describe(el)}) se nevejde do max. výšky (${c.scrollHeight} > ${c.clientHeight} px) – zkrátit text nebo zmenšit počet karet`);
+  });
+  const tweens = cards.slice(1).map((next, k) => gsap.fromTo(
+    cards[k],
+    { scale: 1, '--stack-shade': 0 },
+    {
+      scale: p.scale,
+      '--stack-shade': p.dim,
+      ease: 'none',
+      transformOrigin: '50% 0%',
+      scrollTrigger: {
+        trigger: next,
+        start: 'top bottom',
+        // sticky top další karty (computed top = px), ne 'top top'
+        end: () => `top ${parseFloat(getComputedStyle(next).top) || 0}px`,
+        scrub: 0.5,
+        invalidateOnRefresh: true,
       },
-    });
-    tl.to(track, { x: () => -distance(), ease: ease.scrub, duration: MOVE })
-      .to({}, { duration: HOLD }); // prázdný krok: držení na poslední kartě
-    sync(0);
-  });
+    },
+  ));
+  ScrollTrigger.addEventListener('refresh', overflow);
+  overflow();
+  return () => {
+    ScrollTrigger.removeEventListener('refresh', overflow);
+    ScrollTrigger.removeEventListener('refreshInit', gaps);
+    tweens.forEach((t) => { t.scrollTrigger?.kill(); t.revert(); });
+    cards.forEach((c) => { c.style.marginBottom = ''; });
+    el.classList.remove('stack-on');
+    el.style.removeProperty('--stack-n');
+    el.style.removeProperty('--stack-offset');
+    cards.forEach((c) => c.style.removeProperty('--i'));
+  };
 }
 
-export function stages() {
-  const cleanups: (() => void)[] = [];
-  gsap.utils.toArray<HTMLElement>('[data-stages]').forEach((section) => {
-    const marks = gsap.utils.toArray<HTMLElement>('[data-stage-mark]', section);
-    const panels = gsap.utils.toArray<HTMLElement>('[data-stage-panel]', section);
-    const steps = gsap.utils.toArray<HTMLElement>('[data-stage-step]', section);
-    if (!marks.length) return;
-    section.classList.add('stages-on');
-    let current = -1;
-    const update = () => {
-      let best = 0, bestD = Infinity;
-      marks.forEach((m, i) => {
-        const d = Math.abs(m.getBoundingClientRect().top);
-        if (d < bestD) { bestD = d; best = i; }
-      });
-      if (best === current) return;
-      current = best;
-      panels.forEach((p, i) => {
-        p.classList.toggle('is-active', i === best);
-        p.toggleAttribute('inert', i !== best); // neaktivní panel není vidět → ani pro klávesnici a čtečku
-      });
-      steps.forEach((p, i) => p.classList.toggle('is-active', i === best));
-    };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    update();
-    cleanups.push(() => {
-      removeEventListener('scroll', update);
-      removeEventListener('resize', update);
-      section.classList.remove('stages-on');
-      panels.forEach((p) => { p.classList.remove('is-active'); p.removeAttribute('inert'); });
-      steps.forEach((p) => p.classList.remove('is-active'));
-    });
+/* ───── marquee ───── */
+export type MarqueeP = { speed: number; speedMobile: number; gap: string };
+/**
+ * Nekonečný pás. JS přidá .marquee-on (nowrap, overflow clip), za původní položky [data-marquee-track] přidá klony
+ * (aria-hidden, inert, data-motion-generated), dokud pás nepokryje 2× šířku okna + 1 sadu. Perioda = posun 1. klonu
+ * proti 1. originálu (i s mezerou) → translateX = −(poloha mod perioda): smyčka bez skoku. gsap.ticker; rychlost
+ * = základ × f × s, scroll nastaví f = 1 + min(|v| / 1000, 3) a s = směr scrollu, obojí se vrátí na 1 za 0,6 s.
+ * Pauza: mimo okno (IO), skrytý tab, hover, fokus uvnitř. ?probe: data-marquee-period, data-marquee-v (px/s).
+ */
+export function marquee(el: HTMLElement, p: MarqueeP, mm: Conditions): Cleanup | void {
+  const track = el.querySelector<HTMLElement>('[data-marquee-track]');
+  if (!track) throw new Error('data-marquee potřebuje [data-marquee-track]');
+  const originals = [...track.children] as HTMLElement[];
+  if (!originals.length) return;
+  const dir = el.getAttribute('data-marquee') === 'right' ? -1 : 1; // 1 = doleva
+  const base = mm.desktop ? p.speed : p.speedMobile;
+  el.classList.add('marquee-on');
+  const clones: HTMLElement[] = [];
+  const addSet = () => originals.forEach((o) => {
+    const c = o.cloneNode(true) as HTMLElement;
+    c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('data-motion-generated', '');
+    c.inert = true;
+    track.appendChild(c);
+    clones.push(c);
   });
-  return () => cleanups.forEach((c) => c());
+  let period = 0;
+  const layout = () => {
+    if (!clones.length) addSet();
+    // zlomkové px (offsetLeft zaokrouhluje → skok 1 px při přetočení)
+    period = clones[0].getBoundingClientRect().left - originals[0].getBoundingClientRect().left;
+    while (period > 0 && track.scrollWidth < 2 * window.innerWidth + period) addSet();
+    el.dataset.marqueePeriod = String(period);
+  };
+  layout();
+
+  let pos = 0, visible = true, hover = false, focus = false;
+  const boost = { f: 1, s: 1 };
+  const setX = gsap.quickSetter(track, 'x', 'px');
+  const probe = new URLSearchParams(location.search).has('probe');
+  const tick = (_t: number, deltaMs: number) => {
+    if (!visible || hover || focus || document.hidden || period <= 0) { if (probe) el.dataset.marqueeV = '0'; return; }
+    const v = base * boost.f * boost.s * dir; // px/s, kladné = doleva
+    pos = (((pos + v * Math.min(deltaMs, 100) / 1000) % period) + period) % period;
+    setX(-pos);
+    if (probe) el.dataset.marqueeV = v.toFixed(1);
+  };
+  gsap.ticker.add(tick);
+  // ?probe: poloha těsně před konec periody → probe ověří přetočení smyčky bez skoku
+  if (probe) Object.assign(el, { __marqueeSetPos: (v: number) => { pos = v; } });
+
+  const st = ScrollTrigger.create({
+    trigger: el, start: 'top bottom', end: 'bottom top',
+    onUpdate(self) {
+      const vel = self.getVelocity();
+      if (!vel) return;
+      boost.f = 1 + Math.min(Math.abs(vel) / 1000, 3);
+      boost.s = vel < 0 ? -1 : 1;
+      gsap.to(boost, { f: 1, s: 1, duration: 0.6, ease: 'power2.out', overwrite: true });
+    },
+  });
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+  io.observe(el);
+  const on = (t: string, fn: () => void) => { el.addEventListener(t, fn); return () => el.removeEventListener(t, fn); };
+  const offs = [
+    on('mouseenter', () => { hover = true; }), on('mouseleave', () => { hover = false; }),
+    on('focusin', () => { focus = true; }), on('focusout', () => { focus = el.contains(document.activeElement); }),
+  ];
+  const onResize = () => layout();
+  ScrollTrigger.addEventListener('refreshInit', onResize);
+
+  return () => {
+    gsap.ticker.remove(tick);
+    gsap.killTweensOf(boost);
+    st.kill();
+    io.disconnect();
+    offs.forEach((f) => f());
+    ScrollTrigger.removeEventListener('refreshInit', onResize);
+    clones.forEach((c) => c.remove());
+    gsap.set(track, { clearProps: 'transform' });
+    el.classList.remove('marquee-on');
+    delete el.dataset.marqueePeriod;
+    delete el.dataset.marqueeV;
+  };
 }
 
-export function rules() {
-  gsap.utils.toArray<HTMLElement>('[data-rule]').forEach((el) => {
-    gsap.fromTo(
-      el,
-      { scaleX: 0 },
-      { scaleX: 1, ease: ease.scrub, transformOrigin: 'left center', scrollTrigger: { trigger: el, start: 'top 92%', end: 'top 60%', scrub: true } },
-    );
-  });
-}
-
-export function parallax() {
-  gsap.utils.toArray<HTMLElement>('[data-speed]').forEach((el) => {
-    const speed = parseFloat(el.dataset.speed || '1');
-    gsap.to(el, {
-      y: () => (1 - speed) * 200,
+/* ───── speed ───── */
+export type SpeedP = { k: number };
+/**
+ * Paralaxa. Průjezd prvku oknem ('top bottom' → 'bottom top' z pozice v LAYOUTU), scrub, ease none, jen y.
+ * d = (1 − k) × innerHeight, y −d/2 → +d/2: ve středu průjezdu je prvek na své pozici v layoutu.
+ * k > 1 → d < 0 → směr se otočí sám.
+ */
+export function speed(el: HTMLElement, p: SpeedP): Cleanup {
+  const d = () => (1 - p.k) * window.innerHeight;
+  // ScrollTrigger by měřil prvek i s jeho vlastním y (počáteční −d/2) a střed průjezdu by se posunul o d/2
+  const top = () => el.getBoundingClientRect().top + window.scrollY - Number(gsap.getProperty(el, 'y'));
+  const tw = gsap.fromTo(
+    el,
+    { y: () => -d() / 2 },
+    {
+      y: () => d() / 2,
       ease: ease.scrub,
-      scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
-    });
-  });
+      scrollTrigger: {
+        trigger: el,
+        start: () => top() - window.innerHeight, // = 'top bottom'
+        end: () => top() + el.offsetHeight, // = 'bottom top'
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    },
+  );
+  return () => { tw.scrollTrigger?.kill(); tw.revert(); };
+}
+
+/* ───── speed-inner ───── */
+export type SpeedInnerP = { scale: number; y: number };
+/**
+ * Paralaxa uvnitř masky: rámeček (overflow: hidden) stojí, <img> scale p.scale jede yPercent −y → +y při průjezdu
+ * rámečku. Rezerva na hraně = (scale − 1) / 2 − y (výchozí 7,5 % − 6 % = 1,5 % výšky). Scale nastavuje jen JS.
+ */
+export function speedInner(frame: HTMLElement, p: SpeedInnerP): Cleanup | void {
+  const img = frame.querySelector<HTMLElement>('img');
+  if (!img) return;
+  const tw = gsap.fromTo(
+    img,
+    { scale: p.scale, yPercent: -p.y },
+    { yPercent: p.y, ease: ease.scrub, scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true } },
+  );
+  return () => { tw.scrollTrigger?.kill(); tw.revert(); };
 }
 
 export { ScrollTrigger };

@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-29T20:40:35.332Z",
+  "cpu": 4,
+  "runs": 3,
+  "label": "",
+  "desktop": {
+    "effects": {
+      "hero-zoom": 20.6,
+      "speed": 5.1,
+      "speed-inner": 3.3,
+      "horizontal": 29.6,
+      "depth-scenes": 10,
+      "frames": 17.4,
+      "reveal": 0.2,
+      "blur-in": 0.7,
+      "marquee": 4.8,
+      "stack": 29,
+      "rule": 16.7,
+      "stages": 6.2,
+      "tunnel": 4.8,
+      "assemble": 24.3,
+      "intro": 21.6,
+      "scrub-words": 8.4
+    },
+    "pages": {
+      "playground": {
+        "initsPerEffect": {
+          "hero-zoom": 1,
+          "speed": 4,
+          "speed-inner": 3,
+          "horizontal": 2,
+          "depth-scenes": 1,
+          "frames": 1,
+          "reveal": 3,
+          "blur-in": 2,
+          "marquee": 2,
+          "stack": 1
+        },
+        "sync": 187.2,
+        "refresh": 44,
+        "fontsRefresh": 50.1,
+        "lenis": 4.9,
+        "tbtEstimate": 455,
+        "longestTask": 486,
+        "layoutBetween": 1.9,
+        "layoutBetweenMax": 0.8
+      },
+      "playground-rest": {
+        "initsPerEffect": {
+          "rule": 1,
+          "stages": 1,
+          "tunnel": 1,
+          "assemble": 1,
+          "intro": 1,
+          "scrub-words": 1
+        },
+        "sync": 76.1,
+        "refresh": 25.5,
+        "fontsRefresh": 23,
+        "lenis": 5.4,
+        "tbtEstimate": 256,
+        "longestTask": 306,
+        "layoutBetween": 14.5,
+        "layoutBetweenMax": 12.7
+      },
+      "playground-pin": {
+        "initsPerEffect": {
+          "horizontal": 1
+        },
+        "sync": 90.8,
+        "refresh": 22.4,
+        "fontsRefresh": 15.9,
+        "lenis": 9.7,
+        "tbtEstimate": 268,
+        "longestTask": 297,
+        "layoutBetween": 0,
+        "layoutBetweenMax": 0
+      }
+    }
+  },
+  "mobil": {
+    "effects": {
+      "hero-zoom": 14.4,
+      "depth-scenes": 14,
+      "frames": 5.8,
+      "reveal": 0.2,
+      "blur-in": 0.6,
+      "marquee": 3.3,
+      "stack": 26.7,
+      "rule": 17.1,
+      "stages": 5.9,
+      "tunnel": 4,
+      "assemble": 25.7,
+      "intro": 22.8,
+      "scrub-words": 10.9
+    },
+    "pages": {
+      "playground": {
+        "initsPerEffect": {
+          "hero-zoom": 1,
+          "depth-scenes": 1,
+          "frames": 1,
+          "reveal": 3,
+          "blur-in": 2,
+          "marquee": 2,
+          "stack": 1
+        },
+        "sync": 90,
+        "refresh": 20.9,
+        "fontsRefresh": 22,
+        "lenis": 0,
+        "tbtEstimate": 350,
+        "longestTask": 395,
+        "layoutBetween": 1.9,
+        "layoutBetweenMax": 1.2
+      },
+      "playground-rest": {
+        "initsPerEffect": {
+          "rule": 1,
+          "stages": 1,
+          "tunnel": 1,
+          "assemble": 1,
+          "intro": 1,
+          "scrub-words": 1
+        },
+        "sync": 58.4,
+        "refresh": 4.3,
+        "fontsRefresh": 2.6,
+        "lenis": 0,
+        "tbtEstimate": 325,
+        "longestTask": 325,
+        "layoutBetween": 109.9,
+        "layoutBetweenMax": 94.6
+      },
+      "playground-pin": {
+        "initsPerEffect": {},
+        "sync": 45.6,
+        "refresh": 45.6,
+        "fontsRefresh": 1.2,
+        "lenis": 0,
+        "tbtEstimate": 179,
+        "longestTask": 229,
+        "layoutBetween": 0,
+        "layoutBetweenMax": 0
+      }
+    }
+  }
+}
