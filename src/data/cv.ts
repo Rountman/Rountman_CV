@@ -26,8 +26,9 @@ export type Job = {
   company: string;
   from: string;
   to: string;
-  /** etapa ve Work: 0 = čip (MIKROKLIMA, AR), 1 = telefon (Blendlens, PMI), 2 = prohlížeč (PekneWeby, freelance) */
-  stage: 0 | 1 | 2;
+  /** etapa ve Work: 0 = čip (MIKROKLIMA, AR), 1 = telefon (Blendlens, PMI), 2 = prohlížeč (PekneWeby, freelance),
+      3 = koule (ROMP Solutions: vlastní firma; 3 role v jedné etapě se na mobilu 360×740 nevešly a objekt kryl text) */
+  stage: 0 | 1 | 2 | 3;
   text: string;
 };
 
@@ -60,7 +61,9 @@ const en = {
     { role: 'Freelance developer', company: 'Self-employed', from: '2022', to: 'now', stage: 2, text: 'Shopify theme work and Discord automation for MADMONQ.' },
     { role: 'IT operations & data analyst intern', company: 'Philip Morris International', from: 'Feb 2025', to: 'Oct 2025', stage: 1, text: 'Power BI and SQL reporting on SAP data, bills of materials and Excel exports. Coordinated a company-wide IT systems upgrade in production.' },
     { role: 'Android developer', company: 'Blendlens', from: 'Oct 2025', to: 'Mar 2026', stage: 1, text: 'The Blendscan app in Kotlin and Jetpack Compose with an Azure backend.' },
-    { role: 'Full-stack web developer', company: 'PekneWeby s.r.o.', from: 'Mar 2026', to: 'now', stage: 2, text: 'React and TypeScript applications connected to backends and external services, including the frontend of the Chalupuj accommodation portal. Working directly with clients, estimating and splitting work in a small team.' },
+    { role: 'Full-stack web developer', company: 'PekneWeby s.r.o.', from: 'Mar 2026', to: 'Nov 2026', stage: 2, text: 'React and TypeScript applications connected to backends and external services, including the frontend of the Chalupuj accommodation portal. Working directly with clients, estimating and splitting work in a small team.' },
+    // Tony 29. 11. 2026: v PekneWeby končí koncem listopadu, začíná zakládání firmy. Služby = web romp-solutions
+    { role: 'Co-founder', company: 'ROMP Solutions s.r.o.', from: 'Dec 2026', to: 'now', stage: 3, text: 'Founding the company: custom websites and e-shops, Shoptet and Shopify add-ons, integrations and automation.' },
   ] as Job[],
   projects: [
     { name: 'Chalupuj', text: 'React frontend of the Chalupuj accommodation portal.', stack: ['React'], url: 'https://chalupuj.cz' },
@@ -97,10 +100,6 @@ const en = {
     contactLead: 'Open to collaborations. Write to me:',
     downloadCv: 'Download CV (PDF)',
     backToTop: 'Back to top',
-    // TODO Tony: odsouhlasit znění. Texty přepínače klidného režimu vyžaduje starter (nejsou v CV);
-    // EN překlad výchozích CS textů starteru
-    calm: 'Calm mode',
-    calmSystem: 'On by system: reduced motion is set on this device.',
   },
 };
 
@@ -123,7 +122,8 @@ const cs: typeof en = {
     { role: 'Freelance vývojář', company: 'OSVČ', from: '2022', to: 'dosud', stage: 2, text: 'Úpravy Shopify šablony a automatizace Discordu pro MADMONQ.' },
     { role: 'Stážista v IT provozu a datové analýze', company: 'Philip Morris International', from: 'úno 2025', to: 'říj 2025', stage: 1, text: 'Reporting v Power BI a SQL nad daty ze SAPu, kusovníky a exporty do Excelu. Koordinace celofiremního upgradu IT systémů ve výrobě.' },
     { role: 'Android vývojář', company: 'Blendlens', from: 'říj 2025', to: 'bře 2026', stage: 1, text: 'Aplikace Blendscan v Kotlinu a Jetpack Compose s backendem na Azure.' },
-    { role: 'Full-stack webový vývojář', company: 'PekneWeby s.r.o.', from: 'bře 2026', to: 'dosud', stage: 2, text: 'Aplikace v Reactu a TypeScriptu napojené na backendy a externí služby, mimo jiné frontend ubytovacího portálu Chalupuj. Přímá spolupráce s klienty, odhady a rozdělování práce v malém týmu.' },
+    { role: 'Full-stack webový vývojář', company: 'PekneWeby s.r.o.', from: 'bře 2026', to: 'lis 2026', stage: 2, text: 'Aplikace v Reactu a TypeScriptu napojené na backendy a externí služby, mimo jiné frontend ubytovacího portálu Chalupuj. Přímá spolupráce s klienty, odhady a rozdělování práce v malém týmu.' },
+    { role: 'Spoluzakladatel', company: 'ROMP Solutions s.r.o.', from: 'pro 2026', to: 'dosud', stage: 3, text: 'Zakládání firmy: weby a e-shopy na míru, doplňky pro Shoptet a Shopify, integrace a automatizace.' },
   ],
   projects: [
     { name: 'Chalupuj', text: 'React frontend ubytovacího portálu Chalupuj.', stack: ['React'], url: 'https://chalupuj.cz' },
@@ -160,9 +160,6 @@ const cs: typeof en = {
     contactLead: 'Jsem otevřený spolupráci. Napište mi:',
     downloadCv: 'Stáhnout CV (PDF)',
     backToTop: 'Zpět nahoru',
-    // výchozí texty CalmToggle ze starteru
-    calm: 'Klidný režim',
-    calmSystem: 'Zapnuto systémem: omezení pohybu je nastavené v zařízení.',
   },
 };
 
@@ -170,12 +167,12 @@ export const content: Record<Lang, typeof en> = { en, cs };
 
 // ───── 3D objekt (data-core, EFFECTS.md#core) ─────
 // Storyboard BRIEF.md §4 / plán §7: x, y = podíl poloviny okna (y + nahoru), s = scale, o = opacity.
-// Tvary CV (superelipsoidy s poloosami) → rounded-box ze starteru: w, h, d = rozměry (koule = 2), max. 2;
-// poměry z CV, větší rozměr srovnaný na ≤ 2 a velikost dorovnaná přes s (prohlížeč 2,9 × 1,84 → 2 × 1,27, s × 1,45).
+// Tvary CV (superelipsoidy s poloosami a exponentem n) → superbox ze starteru: w, h, d = rozměry (koule = 2), max. 2;
+// poměry a n z CV, větší rozměr srovnaný na ≤ 2 a velikost dorovnaná přes s (prohlížeč 2,9 × 1,84 → 2 × 1,27, s × 1,45).
 type Pose = { x: number; y: number; s: number; o: number };
 export type CoreAnchor = Partial<Pose> & {
-  shape?: 'sphere' | 'rounded-box';
-  w?: number; h?: number; d?: number; r?: number;
+  shape?: 'sphere' | 'superbox';
+  w?: number; h?: number; d?: number; n?: number;
   material?: 'metal';
   m?: [number, number];
   mobile?: Partial<Pose>;
@@ -187,21 +184,23 @@ export type CoreAnchor = Partial<Pose> & {
 /** předvolba materiálu stránky: kov s barevnými světly CV, MeshStandardMaterial (BRIEF §6) */
 export const coreMaterial = 'metal' as const;
 
-const chip = { shape: 'rounded-box', w: 1.9, h: 1.9, d: 0.28, r: 0.08, spin: 0 } as const; // CV 0,95 × 0,95 × 0,14
-const phone = { shape: 'rounded-box', w: 1.01, h: 2, d: 0.21, r: 0.14, spin: 0 } as const; // CV 0,58 × 1,15 × 0,12 (× 0,87)
-const browser = { shape: 'rounded-box', w: 2, h: 1.27, d: 0.14, r: 0.1, spin: 0 } as const; // CV 1,45 × 0,92 × 0,1 (× 0,69)
-// mobil ve Work: text dole, objekt menší nahoře (nad nadpisem)
-const workMobile = { x: 0, y: 0.55, s: 0.55, o: 0.8 };
+const chip = { shape: 'superbox', w: 1.9, h: 1.9, d: 0.28, n: 10, spin: 0 } as const; // CV 0,95 × 0,95 × 0,14, n 14 → 10 (na mobilu bez prstenců u hran)
+const phone = { shape: 'superbox', w: 1.01, h: 2, d: 0.21, n: 9, spin: 0 } as const; // CV 0,58 × 1,15 × 0,12 (× 0,87), n 9
+const browser = { shape: 'superbox', w: 2, h: 1.27, d: 0.14, n: 9, spin: 0 } as const; // CV 1,45 × 0,92 × 0,1 (× 0,69), n 9
+// mobil ve Work: text dole, objekt menší nahoře (nad nadpisem; y 0.62 = na 360×740 nekryje nadpis)
+const workMobile = { x: 0, y: 0.62, s: 0.5, o: 0.8 };
 
 export const core = {
   /** hero: poster této kotvy je v 1. obrazovce; na mobilu menší než text hera (LCP = text) */
   hero: { x: 0, y: 0.12, s: 1.25, o: 1, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.5, o: 0.6 } },
   about: { x: 0.55, y: 0, s: 0.75, o: 0.9, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.45, o: 0.25 } },
-  /** Work: markery etap na 0 / 115 / 230vh sticky sekce (330vh); čip dojede až se sticky (m [0,75, 1]) */
+  /** Work: markery etap na 0 / 115 / 230 / 345vh sticky sekce (445vh); čip dojede až se sticky (m [0,75, 1]);
+      4. etapa (ROMP Solutions) = návrat ke kouli, „jádru“ webu */
   work: [
     { x: 0.5, y: 0, s: 0.95, o: 1, ...chip, m: [0.75, 1], mobile: workMobile },
-    { x: 0.5, y: 0, s: 1.15, o: 1, ...phone, mobile: { ...workMobile, s: 0.62 } },
-    { x: 0.5, y: 0, s: 1.38, o: 1, ...browser, mobile: { ...workMobile, s: 0.75 } },
+    { x: 0.5, y: 0, s: 1.15, o: 1, ...phone, mobile: { ...workMobile, s: 0.58 } },
+    { x: 0.5, y: 0, s: 1.38, o: 1, ...browser, mobile: { ...workMobile, s: 0.65 } },
+    { x: 0.5, y: 0, s: 0.95, o: 1, shape: 'sphere', mobile: { ...workMobile, s: 0.45 } },
   ],
   projects: { x: -0.68, y: -0.38, s: 0.45, o: 0.8, shape: 'sphere', mobile: { x: 0, y: 0.55, s: 0.3, o: 0.2 } },
   /** Tools (sticky 120svh v sekci 220svh): nad mřížkou celé držení, pak odjede nahoru a zmizí

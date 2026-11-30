@@ -1,4 +1,5 @@
-// Ověření klidného režimu (scripts/calm.ts, přepínač v hlavičce, registr motion/index.ts, core).
+// Ověření klidného režimu = přepínač „Bez animací“ (scripts/calm.ts, volitelný přepínač v hlavičce s <Base calm>,
+// registr motion/index.ts, core). Web bez přepínače: přepínač není, uložený stav se ignoruje, systémový reduce funguje.
 //
 //   node tools/probe-calm.mjs [--base http://localhost:4321] [--pages /,/kontakt]   (bez --pages stránky starteru)
 //
@@ -76,6 +77,50 @@ const MUST_SHORTEN = ['/playground', '/playground-rest'];
 const PAGES_ARG = args.includes('--pages') ? args[args.indexOf('--pages') + 1].split(',') : null;
 const CYCLE_PAGES = PAGES_ARG ? PAGES_ARG.flatMap((p) => [[p, 'desktop'], [p, 'mobile']]) : [['/playground', 'desktop'], ['/playground', 'mobile'], ['/playground-rest', 'desktop'], ['/playground-pin', 'desktop']];
 const FIRST = PAGES_ARG ? PAGES_ARG[0] : '/playground';
+
+// web bez přepínače „Bez animací“ (výchozí, <Base> bez calm): přepínač ve stránce není, uložený stav
+// localStorage motion=calm se ignoruje (animace běží), systémové omezení pohybu animace vypne. Pak konec.
+if (PAGES_ARG) {
+  const probe = await open(PAGES_ARG[0], 'desktop');
+  const hasToggle = await probe.page.evaluate(() => !!document.querySelector('[data-calm-toggle]'));
+  await probe.ctx.close();
+  if (!hasToggle) {
+    console.log('\nbez přepínače „Bez animací“ (Base bez calm)');
+    for (const path of PAGES_ARG) {
+      for (const mode of ['desktop', 'mobile']) {
+        const key = `${path} ${mode}`;
+        const ctx = await browser.newContext({ ...VIEW[mode] });
+        await ctx.addInitScript(() => { try { localStorage.setItem('motion', 'calm'); } catch {} });
+        const page = await ctx.newPage();
+        const errors = [];
+        page.on('pageerror', (e) => errors.push(e.message));
+        page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)); });
+        await page.goto(`${BASE}${path}?probe`, { waitUntil: 'load' });
+        await page.waitForTimeout(1500);
+        const s = await page.evaluate(() => ({ toggle: !!document.querySelector('[data-calm-toggle]'), calm: document.documentElement.dataset.motion === 'calm', motion: document.documentElement.classList.contains('motion') }));
+        await ctx.close();
+        const rctx = await browser.newContext({ ...VIEW[mode], reducedMotion: 'reduce' });
+        const rp = await rctx.newPage();
+        await rp.goto(`${BASE}${path}`, { waitUntil: 'load' });
+        const reduceMotion = await rp.evaluate(() => document.documentElement.classList.contains('motion'));
+        await rctx.close();
+        result.pages[key] = { ...s, reduceMotion, errors };
+        console.log(`  ${key.padEnd(18)} přepínač ${s.toggle} | uložené calm → data-motion ${s.calm}, motion ${s.motion} | systémový reduce → motion ${reduceMotion}`);
+        if (s.toggle) fail(`${key}: přepínač je ve stránce, ale první stránka ho neměla`);
+        if (s.calm || !s.motion) fail(`${key}: uložený stav calm se použil i bez přepínače (data-motion ${s.calm}, motion ${s.motion})`);
+        if (reduceMotion) fail(`${key}: systémové omezení pohybu nevypnulo animace (třída motion)`);
+        if (errors.length) fail(`${key}: chyby v konzoli: ${errors.join(' | ')}`);
+      }
+    }
+    result.noToggle = true;
+    result.fails = fails;
+    writeFileSync(join(OUT, 'probe-calm.json'), JSON.stringify(result, null, 2));
+    await browser.close();
+    console.log(fails.length ? `\nFAIL (${fails.length})` : '\nOK');
+    process.exit(fails.length ? 1 : 0);
+  }
+}
+
 for (const [path, mode] of CYCLE_PAGES) {
   const key = `${path} ${mode}`;
   console.log(`\n${key}`);

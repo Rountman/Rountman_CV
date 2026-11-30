@@ -1,47 +1,80 @@
 /* Styly webu (patří webu, starter:update na ně nesahá). Knihovna je v library.css, tokeny v tokens.css.
    Převzato z dosavadního CV (Rountman_CV/src/styles/global.css); změny jen kvůli starteru: třídy efektů
-   (stages-*, assemble-on), mobilní hranice 900 px (token --bp-mobile), hlavička se sloty a klidným režimem,
+   (stages-*, assemble-on), mobilní hranice 900 px (token --bp-mobile), hlavička podle romp-solutions (bez přepínače „Bez animací“),
    3D objekt z CoreStage (poster a canvas stylují library.css). */
 
-/* ───── Hlavička (components/SiteHeader.astro): pruh přes celou šířku jako CV, výška 12 + 44 + 8 = --header-h ───── */
+/* ───── Hlavička (components/SiteHeader.astro), podle romp-solutions: pás přes celou šířku, obsah zarovnaný na šířku
+   obsahu stránky (--max), výška 44 + 2 × 6 = 56 px, + 8 px = --header-h. Nahoře nad herem průhledná, po odscrollování
+   (html.is-scrolled, chrome.ts: po 40 px) tmavé rozmazané pozadí s linkou. ───── */
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 20;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 12px var(--gutter) 8px;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 6px max(var(--gutter), (100% - var(--max)) / 2);
+  border-bottom: 1px solid transparent;
   font-size: var(--t-sm);
-  background: linear-gradient(var(--bg), rgba(11, 13, 18, 0));
-  pointer-events: none; /* průhledný přechod neblokuje kliknutí pod sebou */
+  pointer-events: none; /* průhledný pás neblokuje kliknutí pod sebou */
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.is-scrolled .site-header {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(12px);
 }
 .site-header > * { pointer-events: auto; }
 .site-header a { text-decoration: none; }
-.site-header-right { display: flex; align-items: center; gap: 0.5rem; }
-.site-header-nav { display: flex; gap: 1.75rem; margin-right: 1.25rem; }
-.site-header-nav a { color: var(--muted); transition: color 0.2s; }
-.site-header-nav a:hover { color: var(--fg); }
-.site-header-cta { display: flex; align-items: center; gap: 0.5rem; }
+.site-header-logo { margin-right: auto; }
 .mark {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
 }
-/* CTA Kontakt: jako odkaz navigace v CV, jen zvýrazněný (jediné CTA, trvale i na mobilu) */
-.site-cta {
+.site-header-nav { display: flex; gap: 0.25rem; padding: 0 0.5rem; }
+.site-header-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.25rem;
-  color: var(--fg);
-  font-weight: 500;
+  padding: 0 0.75rem;
+  color: var(--muted);
+  transition: color 0.2s;
 }
-.site-cta:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-header-nav a:hover { color: var(--fg); }
+.site-header-cta { display: flex; align-items: center; gap: 0.75rem; }
+/* přepínač jazyka bez rámečku (jako romp), cíl 44×44 px zůstává */
+.site-header .lang-switch { border: 0; border-radius: 0; background: transparent; color: var(--muted); padding: 0 0.5rem; }
+.site-header .lang-switch:hover { color: var(--fg); }
+/* CTA Kontakt: jediné tlačítko webu, světlé se zkosením a posunutým obrysem (geometrie romp, barvy CV bez akcentu) */
+.site-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  color: var(--bg);
+  font-weight: 600;
+}
+.site-cta::before, .site-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0 0.35rem;
+  transform: skewX(-14deg);
+  transition: background-color 0.2s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.site-cta::before { z-index: -1; background: var(--fg); }
+.site-cta::after { z-index: -2; border: 1px solid var(--line-strong); transform: translate(4px, 4px) skewX(-14deg); }
+.site-cta:hover::before { background: #fff; }
+.site-cta:hover::after { transform: translate(6px, 6px) skewX(-14deg); }
+.site-cta:focus-visible { outline: none; }
+.site-cta:focus-visible::before { outline: 2px solid var(--fg); outline-offset: 4px; }
 
 /* ───── Progress bar: 2px nahoře, jediné místo mimo objekt s duhovými barvami ───── */
 .scroll-progress {
@@ -124,8 +157,6 @@
   animation: hint-drop 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 @keyframes hint-drop { to { transform: translateY(350%); } }
-/* klidný režim = bez pohybu (stejně jako reduced motion níže) */
-[data-motion='calm'] .hint i::after { animation: none; top: 0; height: 100%; opacity: 0.5; }
 
 /* ───── Nadpisy sekcí ───── */
 section { position: relative; }
@@ -164,7 +195,7 @@ section { position: relative; }
 .about .rest { color: var(--muted); }
 
 /* ───── Work: data-stages (library.css: .stages-on, sticky, panely přes sebe, kroky) ─────
-   Bez JS: nadpis + všechny role pod sebou. S JS: sekce 330vh (3 markery po 115vh), sticky 100vh ve dvou
+   Bez JS: nadpis + všechny role pod sebou. S JS: sekce 445vh (4 markery po 115vh), sticky 100vh ve dvou
    sloupcích: vlevo text, vpravo objekt */
 .work-sticky { padding: clamp(6rem, 14vw, 11rem) var(--gutter); }
 .work h2 { margin-bottom: 1.75rem; }
@@ -182,7 +213,7 @@ section { position: relative; }
 .role .co { display: block; margin-bottom: 0.5rem; font-size: var(--t-sm); font-weight: 500; }
 .role p { max-width: 46ch; color: var(--muted); line-height: 1.55; }
 
-.work.stages-on { height: 330vh; }
+.work.stages-on { height: 445vh; }
 .stages-on .work-sticky {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* vpravo objekt */
@@ -194,8 +225,9 @@ section { position: relative; }
 
 /* ───── Projects: nadpis vlevo, seznam vpravo ───── */
 .projects {
-  /* CV: 22vh 18vh; dole 8vh, jinak mezi seznamem a sticky Tools prázdné okno (brána: pokrytí < 30 %) */
-  padding-block: 22vh 8vh;
+  /* CV: 22vh 18vh; nahoře 12vh (za poslední etapou Work s 1 rolí prázdné okno) a dole 8vh (před sticky Tools),
+     brána: pokrytí okna < 30 % */
+  padding-block: 12vh 8vh;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 2.5rem;
@@ -295,7 +327,7 @@ section { position: relative; }
 
 /* ───── Mobil (< 900 px, token --bp-mobile) ───── */
 @media (max-width: 899.98px) {
-  .site-header-nav { display: none; } /* na mobilu zůstává AP, CTA Kontakt, jazyk a klidný režim */
+  .site-header-nav { display: none; } /* na mobilu zůstává AP, jazyk a CTA Kontakt */
   .hero-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .hero .intro { flex: none; }
   /* About: na mobilu bez 110vh (text uprostřed vysoké sekce nechal pod sebou prázdné okno, brána: pokrytí 26,7 %) */

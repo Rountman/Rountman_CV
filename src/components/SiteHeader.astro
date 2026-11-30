@@ -1,30 +1,21 @@
 ---
 /**
- * Hlavička webu (ŠABLONA: patří webu, npm run starter:update na ni nesahá). Vzhled jako dosavadní CV: pruh přes
- * celou šířku s přechodem pozadí, „AP“ vlevo (slot logo), vpravo navigace (slot nav), CTA Kontakt + přepínač
- * jazyka (slot cta) a přepínač klidného režimu (CalmToggle, knihovna). Výška 12 + 44 + 8 px = --header-h.
- * Base.astro (knihovna) předává jen calmLabel → jazyk a ostatní texty podle adresy stránky (/cs/ = čeština).
- * Styly v site.css.
+ * Hlavička webu (ŠABLONA: patří webu, npm run starter:update na ni nesahá). Podle hlavičky romp-solutions: pás přes
+ * celou šířku, obsah zarovnaný na šířku obsahu stránky („AP“ nad levým okrajem, navigace, jazyk a CTA nad pravým),
+ * nahoře nad herem průhledná, po odscrollování tmavé rozmazané pozadí s linkou (html.is-scrolled z chrome.ts).
+ * Výška 44 + 2 × 6 px = 56 px, + 8 px = --header-h. Bez přepínače „Bez animací“ (Tony: nepoužívat; animace vypne
+ * systémové omezení pohybu). Jazyk podle adresy (/cs/ = čeština). Styly v site.css.
  */
-import CalmToggle from './CalmToggle.astro';
 import { content, type Lang } from '../data/cv';
-interface Props {
-  /** text tlačítka klidného režimu */
-  calmLabel?: string;
-}
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const lang: Lang = Astro.url.pathname.startsWith(`${base}cs`) ? 'cs' : 'en';
 const { ui } = content[lang];
-const { calmLabel = ui.calm } = Astro.props;
 // Base.astro sloty přeposílá vždy → obal (a landmark nav) jen když slot něco vyrenderuje
 const logo = Astro.slots.has('logo') ? (await Astro.slots.render('logo')).trim() : '';
 const nav = Astro.slots.has('nav') ? (await Astro.slots.render('nav')).trim() : '';
 ---
 <header class="site-header">
   {logo && <div class="site-header-logo" set:html={logo} />}
-  <div class="site-header-right">
-    {nav && <nav class="site-header-nav" aria-label={ui.navLabel} set:html={nav} />}
-    <div class="site-header-cta"><slot name="cta" /></div>
-    <CalmToggle label={calmLabel} systemText={ui.calmSystem} />
-  </div>
+  {nav && <nav class="site-header-nav" aria-label={ui.navLabel} set:html={nav} />}
+  <div class="site-header-cta"><slot name="cta" /></div>
 </header>

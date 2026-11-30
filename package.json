@@ -15,7 +15,8 @@
     "check:bp": "node tools/check-bp.mjs",
     "check:invariants": "node tools/probe-invariants.mjs",
     "fonts:metrics": "node tools/font-metrics.mjs",
-    "frames": "node scripts/extract-frames.mjs"
+    "frames": "node scripts/extract-frames.mjs",
+    "cv:pdf": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.5",

@@ -3,9 +3,9 @@
  * Stránka CV (EN `/`, CS `/cs/`). Rozvržení a texty jako dosavadní CV (Rountman_CV/src/components/CvPage.astro),
  * efekty jen z knihovny starteru (BRIEF.md §7):
  *   hero      data-intro (jméno vyjede po znacích, v 1. snímku není vidět), intro data-intro-rise (LCP), data-scroll-hint
- *   work      data-stages (sticky 100vh v sekci 330vh, markery 0 / 115 / 230vh nesou kotvy objektu)
+ *   work      data-stages (sticky 100vh v sekci 445vh, markery 0 / 115 / 230 / 345vh nesou kotvy objektu)
  *   tools     data-assemble (sticky bez dojezdu, length 120)
- *   celá str. data-core (CoreStage + kotvy z src/data/cv.ts), data-scroll-progress, LangSwitch, CalmToggle
+ *   celá str. data-core (CoreStage + kotvy z src/data/cv.ts), data-scroll-progress, LangSwitch (bez přepínače „Bez animací“)
  * Texty a kotvy: src/data/cv.ts. Styly: src/styles/site.css.
  */
 import Base from '../layouts/Base.astro';
@@ -25,9 +25,9 @@ const [mailUser, mailHost] = person.email.split('@');
 const abs = (path: string) => new URL(withBase(path), Astro.site).href;
 const json = (a: unknown) => JSON.stringify(a);
 // Work: role po etapách, v etapě od nejnovější
-const stages = [0, 1, 2].map((st) => career.filter((j) => j.stage === st).reverse());
+const stages = [0, 1, 2, 3].map((st) => career.filter((j) => j.stage === st).reverse());
 ---
-<Base lang={lang} title={`${person.name} – ${person.role}`} description={person.intro} ogImage={person.avatar} calmLabel={ui.calm}>
+<Base lang={lang} title={`${person.name} – ${person.role}`} description={person.intro} ogImage={person.avatar}>
   <!-- slot head: alternativy jazyků, locale a rozměry og:image (jako dosavadní CV) -->
   {langs.map((l) => <link slot="head" rel="alternate" hreflang={l} href={abs(pathFor(l))} />)}
   <link slot="head" rel="alternate" hreflang="x-default" href={abs(pathFor('en'))} />
@@ -69,8 +69,8 @@ const stages = [0, 1, 2].map((st) => career.filter((j) => j.stage === st).revers
       <p>{about.lead} <span class="rest">{about.rest}</span></p>
     </section>
 
-    <!-- WORK: hlavní moment. data-stages: sticky 100vh v sekci 330vh, vlevo nadpis + panel rolí, vpravo objekt.
-         Markery etap nesou kotvy objektu (čip → telefon → prohlížeč); bez JS = seznam všech rolí -->
+    <!-- WORK: hlavní moment. data-stages: sticky 100vh v sekci 445vh, vlevo nadpis + panel rolí, vpravo objekt.
+         Markery etap nesou kotvy objektu (čip → telefon → prohlížeč → koule); bez JS = seznam všech rolí -->
     <section id="work" class="work" data-stages aria-labelledby="work-h">
       {core.work.map((k, i) => <div class="stages-mark" style={`--at:${i * 115}vh`} data-stages-mark data-core={json(k)} aria-hidden="true"></div>)}
       <div class="stages-sticky work-sticky">
@@ -114,9 +114,10 @@ const stages = [0, 1, 2].map((st) => career.filter((j) => j.stage === st).revers
     </section>
 
     <!-- TOOLS: data-assemble, sticky bez dojezdu (sekce 220svh). Bez JS / reduced / mobil bez sticky = mřížka -->
-    <!-- hloubka startu 1500 ± 600 px a rozmazání 3 px (výchozí 3000 ± 1000, 6): položky jsou vidět už na začátku
-         sestavování, ne jen nadpis a popisky skupin (brána: pokrytí okna při vjezdu sticky části) -->
-    <section id="tools" class="tools wrap-pad" data-assemble data-assemble-length="120" data-assemble-depth="1500" data-assemble-depth-jitter="600" data-assemble-blur="3" data-core={json(core.tools)} aria-labelledby="skills-h">
+    <!-- hloubka startu 1200 ± 500 px, rozmazání 1 px a svislý rozptyl 55vh (výchozí 3000 ± 1000, 6, 30): položky jsou vidět už na začátku
+         sestavování, ne jen nadpis a popisky skupin; skupiny startují skoro spolu (group-gap 0.02, stagger 0.01; výchozí
+         0.08 / 0.02 nechaly na začátku sticky jen nadpis a popisky = pokrytí okna 27 %, brána < 30 %) -->
+    <section id="tools" class="tools wrap-pad" data-assemble data-assemble-length="120" data-assemble-depth="1200" data-assemble-depth-jitter="500" data-assemble-blur="1" data-assemble-spread-y="55" data-assemble-group-gap="0.02" data-assemble-stagger="0.01" data-core={json(core.tools)} aria-labelledby="skills-h">
       <div class="tools-sticky" data-assemble-sticky>
         <div class="tools-head">
           <h2 id="skills-h">{ui.tools}</h2>

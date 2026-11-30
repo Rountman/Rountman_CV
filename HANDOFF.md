@@ -8,9 +8,32 @@ Web vznikl ze starteru (`.starter-version`). Přestavba osobního CV apecka.com 
 |---|---|---|---|---|---|
 | baseline (`npm run new -- apecka-cv --model 1 --pattern 1.3 --version efektivni`) | `b671946` | 19:20 | 19:26 | ~6 min (install 108 s, brána 4 min 25 s) | __ h |
 | BRIEF, písma, tokeny, assety, plán ke schválení | – (v tomto commitu) | 19:26 | 19:35 | ~9 min | __ h |
-| 1. web: obsah EN/CS, všechny sekce, 3D objekt, úpravy starteru F1–F3, brána | (tento commit) | 19:35 | 22:15 | ~2 h 40 min (z toho 3 × plná brána starteru à 32 min, 3 × brána webu à 10 min) | __ h |
+| 1. web: obsah EN/CS, všechny sekce, 3D objekt, úpravy starteru F1–F3, brána | `31654a8` | 19:35 | 22:15 | ~2 h 40 min (z toho 3 × plná brána starteru à 32 min, 3 × brána webu à 10 min) | __ h |
+| 2. hlavička podle romp bez „Bez animací“, ROMP Solutions (4. etapa Work, PDF), tvary superbox a materiál (starter F4 + F5) | (tento commit) | 22:25 | 00:45 | ~2 h 20 min (2 × plná brána starteru, check:new, 3 × brána webu, ladění tvarů a pokrytí) | __ h |
 
-## Hotovo
+## Hotovo – úkol 2 (29.–30. 11. 2026)
+- **Hlavička podle romp-solutions** (`SiteHeader.astro`, `site.css`): pás přes celou šířku, obsah na šířku stránky,
+  nahoře průhledná, po 40 px scrollu (`html.is-scrolled`) tmavé rozmazané pozadí s linkou; navigace s cíli 44 px,
+  jazyk bez rámečku, CTA Kontakt světlé zkosené tlačítko s posunutým obrysem (geometrie romp, barvy CV).
+  **Bez přepínače „Bez animací“** (Tony): `<Base>` bez `calm`, uložený stav se nečte, animace vypne systémové
+  omezení pohybu; probe calm (větev bez přepínače) OK.
+- **ROMP Solutions s.r.o.** (Tony: v PekneWeby končí koncem listopadu, začíná zakládání firmy): role „Co-founder /
+  Spoluzakladatel“, pro 2026 – dosud, popis = služby z webu romp-solutions; PekneWeby bře–lis 2026. Na webu jako
+  **4. etapa Work** (koule = „jádro“; 3 role v jedné etapě se na mobilu 360×740 nevešly a objekt kryl text).
+  Sekce Work 445vh, řízený scroll 4,7 obrazovky. Tony potvrdil 30. 11. 2026: Co-founder, od prosince 2026. V českém PDF
+  role „Co-founder“ (ostatní pozice tam jsou anglicky), na české verzi webu „Spoluzakladatel“. Brána po změně PDF
+  PROŠLA (TBT 68 / 92 ms).
+- **PDF životopisů**: zdroje `cv/*.html` převzaté z `Rountman_CV`, doplněná role ROMP a konec PekneWeby, menší svislé
+  mezery (EN se jinak nevešla na A4; původní EN už o 15 px přetékala a poslední položka byla uříznutá).
+  `npm run cv:pdf` (`scripts/cv-pdf.mjs`, Chromium z Playwrightu): 1 strana, obsah celý, písmo Inter.
+- **Tvary a materiál** (starter F5): síť koule s póly na ose z, slepeným švem a hustším obvodem; čip / telefon /
+  prohlížeč = `superbox` (superelipsoid jako v CV, n 10 / 9 / 9) místo rounded-box → bez zubatých pruhů, zubu na
+  hraně a hranatých rohů; `metal` lesklejší (roughness 0,14, env 1,3, světla 110 / 95).
+- **Pokrytí okna po přidání etapy**: Projects nahoře 12vh (za poslední etapou s 1 rolí bylo prázdno), Tools
+  `data-assemble` hloubka 1200 ± 500, blur 1, svislý rozptyl 55vh, group-gap 0.02, stagger 0.01 (na začátku sticky
+  byl jen nadpis a popisky = 27 %).
+
+## Hotovo – úkol 1
 - **Obsah** `src/data/cv.ts` (`content.en`, `content.cs`): texty doslovně z `Rountman_CV/src/data/cv.ts` (commit
   `c176d9a`): hero, About, 6 rolí ve 3 etapách, 5 projektů, 7 skupin nástrojů, 3 studia, kontakt, UI.
   Nové texty jen tam, kde je vyžaduje starter: přepínač klidného režimu EN „Calm mode“ + vysvětlení (TODO Tony).
@@ -51,6 +74,13 @@ LCP prvek, chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, 
 |---|---|---|---|---|---|---|
 | 1. web `/` | 99 · 100 · 100 · 100 | 0 / 150 ms (běhy 0 / 0 / 68) | 1999 ms `div.hero-row > h1` | 285 KB / 2 MB | piny 0/2, řízený 3,5/10 obr., délka 9,56 obr. | PROŠLO |
 | 1. web `/cs/` | 99 · 100 · 100 · 100 | 1 / 150 ms (běhy 1 / 0 / 91) | 2011 ms `div.hero-row > h1` | 306 KB / 2 MB | piny 0/2, řízený 3,5/10 obr., délka 9,56 obr. | PROŠLO |
+| 2. `/` | 99 · 100 · 100 · 100 | 77 / 150 ms (běhy 71 / 77 / 78) | 2108 ms `div.hero-row > h1` | 286 KB / 2 MB | piny 0/2, řízený 4,7/10 obr., délka 10,61 obr. | PROŠLO |
+| 2. `/cs/` | 98 · 100 · 100 · 100 | 84 / 150 ms (běhy 88 / 84 / 79) | 2134 ms `div.hero-row > h1` | 307 KB / 2 MB | piny 0/2, řízený 4,7/10 obr., délka 10,61 obr. | PROŠLO |
+
+Úkol 2: bez GPU `/` 99 (TBT 67), `/cs/` 98 (TBT 84). CLS 0, 0 chyb, bez JS 0 skrytých, preloader OK, sitemap 2 URL.
+Probe OK; invariants 37 varování, min. desktop 32,5 %, mobil 46,7 / 42,6 %. Doba brány 9 min 30 s.
+Neprošlý běh před tím: pokrytí po konci Work 26,8 % a začátek Tools 17,2 % (opraveno výše); v tom běhu `/cs/` TBT
+medián **133 ms** – rezerva pod 150 ms je u češtiny menší, než ukazují ostatní běhy (TBT kolísá 0–133 ms).
 
 - Bez GPU: `/` Perf 99 (TBT 76 ms), `/cs/` Perf 99 (TBT 0 ms); práh `nogpuPerfMin` 80.
 - CLS při scrollu 0 všude, 0 chyb konzole, bez JS 0 skrytých, preloader 18e OK, sitemap 2 URL, robots.txt OK.
@@ -66,6 +96,9 @@ LCP prvek, chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, 
 - Build s `SITE_URL=https://apecka.com BASE_PATH=/` ověřit před pushem (viz Zbývá).
 
 ### Kandidáti do starteru
+- **`data-assemble` počáteční krytí:** položky startují z opacity 0, takže na začátku sticky části je jen nadpis a
+  popisky (pokrytí ~17–27 %, záleží, jestli na ten okamžik padne krok měření). Návrh: parametr počátečního krytí /
+  start s posunem, nebo kontrola začátku sticky v probe-invariants.
 - **Tvary s poloosami:** `superellipsoid` ve starteru nemá rozměry os; CV mělo superelipsoidy (0,95 × 0,95 × 0,14,
   n = 14) s ostrými hranami. `rounded-box` s malým `d` vypadá na mobilu „polštářovitě“. Návrh: `w/h/d` i pro
   superellipsoid. Nešlo složit z existujících tvarů.
@@ -76,11 +109,14 @@ LCP prvek, chyby konzole, CLS při scrollu, bez JS, váha po scrollu na mobilu, 
   web odebral. Návrh: písmo playgroundu jako devDependency starteru, ne závislost webu.
 
 ## Zbývá
-- **TODO Tony:** odsouhlasit EN texty klidného režimu (`ui.calm`, `ui.calmSystem` v `src/data/cv.ts`).
 - **Nasazení** (každý krok jen po výslovném potvrzení Tonyho):
-  1. V `Rountman_CV` větev `starter-rebuild`, obsah nahradit tímto webem (historie repa zůstane), commit.
-  2. Ověřit build s `SITE_URL=https://apecka.com BASE_PATH=/` (a projektovou cestou kvůli `withBase`).
-  3. Push větve `starter-rebuild` (bez force, main se nepřepisuje). Merge do main dělá Tony.
-  4. Tony po merge: Pages → Source: GitHub Actions, proměnné `SITE_URL`, `BASE_PATH`, doména apecka.com zůstává.
+  1. ✓ 29. 11. 22:20: v `Rountman_CV` větev `starter-rebuild` (commit `4e4cf83` nad `c176d9a`), obsah = tento web
+     (`31654a8`); `cv/` (zdroje PDF) ponecháno, `reference/`, `README.md`, `public/CNAME`, `robots.txt`, `sitemap.xml` pryč.
+  2. ✓ V té větvi `npm ci`, `npm run check` (0 chyb), build s `SITE_URL=https://apecka.com BASE_PATH=/` (canonical,
+     hreflang, sitemap, robots na apecka.com); build s `BASE_PATH=/repo/` bez odkazu mimo base.
+  3. ✓ Push `starter-rebuild` (bez force; `main` beze změny na `c176d9a`). PR a merge do main dělá Tony.
+  4. Tony **před merge**: proměnné `SITE_URL=https://apecka.com`, `BASE_PATH=/` (workflow bez nich sestaví canonical
+     na localhost), Pages → Source: GitHub Actions, doména apecka.com zůstává. Pak merge a kontrola běhu v Actions.
+  5. Po deployi: canonical, `/robots.txt`, `/sitemap-index.xml` a Lighthouse na https://apecka.com → sem.
 - 3D na skutečném iPhonu neověřené (Playwright WebKit nemá OffscreenCanvas → poster).
 - LCP ~2,0 s je cena za skryté jméno v 1. snímku; zkrácení intra (`data-intro-duration`) by ho snížilo.

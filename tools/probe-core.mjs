@@ -9,7 +9,7 @@
 //   - materiál kotvy: chrome = metalness ~1, matte = roughness ≥ 0.7, glass = transmission > 0 jen na desktopu
 //   - mobil: transmission 0 na všech kotvách a méně textur než desktop (žádný transmission render target)
 //   - typ materiálu: fixture (glass + chrome + matte) = MeshPhysicalMaterial; stejná stránka jen s předvolbou metal
-//     (HTML upravené přes page.route) = MeshStandardMaterial s barevnými světly 0x6f8cff / 0xff8fd0, bez chyb
+//     (HTML upravené přes page.route) = MeshStandardMaterial, metalness / roughness / barvy světel podle CORE.materials.metal
 // Načítání a kreslení (b5):
 //   - chunk scény (three.js) se začne stahovat až po LCP; 1. snímek → třída core-live
 //   - kreslí jen při změně: 0 snímků za 2 s bez scrollu; skrytý tab: 0 snímků i při scrollu, po návratu kreslí
@@ -23,6 +23,7 @@
 import { chromium } from 'playwright';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CORE } from '../src/scripts/motion/schema.ts';
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
@@ -312,8 +313,9 @@ if (!args.includes('--skip-overlap')) {
     result.metal[mode] = { material: i.material, errors: log.errors };
     console.log(`  ${mode.padEnd(7)} ${i.material.type} | rough ${i.material.roughness} metal ${i.material.metalness} | světla ${i.material.keyColor} / ${i.material.fillColor}`);
     if (i.material.type !== 'MeshStandardMaterial') fail(`metal ${mode}: typ materiálu ${i.material.type} (čeká se MeshStandardMaterial)`);
-    if (Math.abs(i.material.metalness - 0.9) > 0.01 || Math.abs(i.material.roughness - 0.2) > 0.01) fail(`metal ${mode}: metalness ${i.material.metalness}, roughness ${i.material.roughness} (čeká se 0.9 / 0.2)`);
-    if (i.material.keyColor !== '#6f8cff' || i.material.fillColor !== '#ff8fd0') fail(`metal ${mode}: světla ${i.material.keyColor} / ${i.material.fillColor} (čeká se #6f8cff / #ff8fd0)`);
+    const M = CORE.materials.metal; // hodnoty předvolby ze schématu (ladění materiálu nemění probe)
+    if (Math.abs(i.material.metalness - M.metalness) > 0.01 || Math.abs(i.material.roughness - M.roughness) > 0.01) fail(`metal ${mode}: metalness ${i.material.metalness}, roughness ${i.material.roughness} (čeká se ${M.metalness} / ${M.roughness})`);
+    if (i.material.keyColor !== M.keyColor || i.material.fillColor !== M.fillColor) fail(`metal ${mode}: světla ${i.material.keyColor} / ${i.material.fillColor} (čeká se ${M.keyColor} / ${M.fillColor})`);
     if (log.errors.length) fail(`metal ${mode}: chyby v konzoli: ${log.errors.join(' | ')}`);
     await ctx.close();
   }

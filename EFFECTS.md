@@ -12,22 +12,22 @@ Cena init = čas inicializace efektu na 1 prvek bez čekajícího layoutu (`npm 
 
 | Atribut | Varianty | Co dělá | Kdy běží | Cena init desktop / mobil | Stav |
 |---|---|---|---|---|---|
-| [`data-intro`](#intro) | – | Nadpis při načtení vyjede po znacích (SplitText s maskou řádků, po intru revert na čistý text) | desktop i mobil, jen bez reduced motion, po fonts.ready | 21.6 / 22.8 ms | funkční (fixture) |
-| [`data-hero-zoom`](#hero-zoom) | – | Průlet skrz nadpis hera jako sticky scéna: nadpis se zvětšuje a rozšiřuje (osa wdth z tokenu --font-wdth), až jím divák proletí | desktop i mobil, jen bez reduced motion, hned | 20.6 / 14.4 ms | funkční (playground) |
-| [`data-depth-scenes`](#depth-scenes) | – | Scény z hloubky jako sticky scéna: každá přiletí z dálky, drží a odletí k divákovi; první nepřilétá, poslední neodlétá | desktop i mobil, jen bez reduced motion, hned | 10 / 14 ms | funkční (playground) |
-| [`data-tunnel`](#tunnel) | – | 3D tunel jako sticky scéna s dojezdem: položky na zlatém úhlu, kamera jimi proletí; popisek skupiny nejbližší položky | desktop i mobil, jen bez reduced motion, hned | 4.8 / 4 ms | funkční (fixture) |
-| [`data-assemble`](#assemble) | – | Položky přiletí z hloubky (deterministický náhodný start) a složí mřížku; sticky scéna bez dojezdu: výška rodiče (length + 100) svh, ScrollTrigger top top → bottom bottom, posledních hold timeline je držení a sekce odjíždí se složenou statickou mřížkou | desktop i mobil, jen bez reduced motion, hned | 24.3 / 25.7 ms | funkční (fixture) |
-| [`data-scrub-words`](#scrub-words) | – | Slova odstavce se rozsvěcují podle scrollu (SplitText words, opacity max(from, minimum pro kontrast) → 1, scrub) | desktop i mobil, jen bez reduced motion, po fonts.ready | 8.4 / 10.9 ms | funkční (fixture) |
-| [`data-horizontal`](#horizontal) | `data-horizontal`, `data-horizontal="pin"` | Vodorovný pás karet: levý sloupec (nadpis, popis, počítadlo, progress) stojí, karty jedou oknem s maskou, dokud levá hrana poslední karty nedojede do fokusu; pak držení | jen desktop (≥ 900 px), jen bez reduced motion, hned | 29.6 / – ms | funkční (playground), pin varianta na fixture /playground-pin |
-| [`data-stages`](#stages) | – | Sticky příběh bez pinu: aktivní panel = marker s horní hranou nejblíž horní hraně okna; neaktivní panel inert | desktop i mobil, i při reduced motion, hned | 6.2 / 5.9 ms | funkční (fixture) |
-| [`data-rule`](#rule) | – | Linka se narýsuje zleva doprava podle scrollu (scaleX 0 → 1, scrub) | desktop i mobil, jen bez reduced motion, hned | 16.7 / 17.1 ms | funkční (fixture) |
+| [`data-intro`](#intro) | – | Nadpis při načtení vyjede po znacích (SplitText s maskou řádků, po intru revert na čistý text) | desktop i mobil, jen bez reduced motion, po fonts.ready | 21.3 / 20.8 ms | funkční (fixture) |
+| [`data-hero-zoom`](#hero-zoom) | – | Průlet skrz nadpis hera jako sticky scéna: nadpis se zvětšuje a rozšiřuje (osa wdth z tokenu --font-wdth), až jím divák proletí | desktop i mobil, jen bez reduced motion, hned | 20.1 / 17.4 ms | funkční (playground) |
+| [`data-depth-scenes`](#depth-scenes) | – | Scény z hloubky jako sticky scéna: každá přiletí z dálky, drží a odletí k divákovi; první nepřilétá, poslední neodlétá | desktop i mobil, jen bez reduced motion, hned | 8.7 / 13.1 ms | funkční (playground) |
+| [`data-tunnel`](#tunnel) | – | 3D tunel jako sticky scéna s dojezdem: položky na zlatém úhlu, kamera jimi proletí; popisek skupiny nejbližší položky | desktop i mobil, jen bez reduced motion, hned | 3.5 / 4.6 ms | funkční (fixture) |
+| [`data-assemble`](#assemble) | – | Položky přiletí z hloubky (deterministický náhodný start) a složí mřížku; sticky scéna bez dojezdu: výška rodiče (length + 100) svh, ScrollTrigger top top → bottom bottom, posledních hold timeline je držení a sekce odjíždí se složenou statickou mřížkou | desktop i mobil, jen bez reduced motion, hned | 23.6 / 25.6 ms | funkční (fixture) |
+| [`data-scrub-words`](#scrub-words) | – | Slova odstavce se rozsvěcují podle scrollu (SplitText words, opacity max(from, minimum pro kontrast) → 1, scrub) | desktop i mobil, jen bez reduced motion, po fonts.ready | 8.8 / 9.8 ms | funkční (fixture) |
+| [`data-horizontal`](#horizontal) | `data-horizontal`, `data-horizontal="pin"` | Vodorovný pás karet: levý sloupec (nadpis, popis, počítadlo, progress) stojí, karty jedou oknem s maskou, dokud levá hrana poslední karty nedojede do fokusu; pak držení | jen desktop (≥ 900 px), jen bez reduced motion, hned | 28.6 / – ms | funkční (playground), pin varianta na fixture /playground-pin |
+| [`data-stages`](#stages) | – | Sticky příběh bez pinu: aktivní panel = marker s horní hranou nejblíž horní hraně okna; neaktivní panel inert | desktop i mobil, i při reduced motion, hned | 4.7 / 5.9 ms | funkční (fixture) |
+| [`data-rule`](#rule) | – | Linka se narýsuje zleva doprava podle scrollu (scaleX 0 → 1, scrub) | desktop i mobil, jen bez reduced motion, hned | 15.6 / 19.5 ms | funkční (fixture) |
 | [`data-reveal`](#reveal) | `data-reveal`, `data-reveal="inset"`, `data-reveal="circle"`, `data-reveal="wipe"` | Odkrytí ořezem (clip-path) podle scrollu, čistě v CSS: animation-timeline: view() v @supports, rozsah animation-range entry 10 % → cover 40 %, easing cubic-bezier(0.2, 0.7, 0.2, 1), fill both | desktop i mobil, jen bez reduced motion, hned | 0.2 / 0.2 ms | funkční (playground) |
-| [`data-blur-in`](#blur-in) | – | Nadpis se zaostří a vyjede podle scrollu, celý prvek (bez SplitText), čistě v CSS: animation-timeline: view() v @supports | desktop i mobil, jen bez reduced motion, hned | 0.7 / 0.6 ms | funkční (playground) |
-| [`data-marquee`](#marquee) | `data-marquee`, `data-marquee="left"`, `data-marquee="right"` | Nekonečný vodorovný pás: obsah se zduplikuje (klony aria-hidden="true" + inert) tak, aby pás pokryl 2× šířku okna, a jede translateX přes gsap.ticker; poloha modulo délka jedné sady = smyčka bez skoku | desktop i mobil, jen bez reduced motion, hned | 4.8 / 3.3 ms | funkční (playground) |
-| [`data-stack`](#stack) | – | Sticky stoh karet bez pinu: karta i drží na top = max(--stack-top, --header-h + 8 px) + i × offset | desktop i mobil, jen bez reduced motion, hned | 29 / 26.7 ms | funkční (playground) |
-| [`data-speed`](#speed) | hodnota = k (0.85, 0.7 – 1.3) | Paralaxa: posun d = (1 − k) × výška okna, symetricky −d/2 → +d/2 během průjezdu prvku oknem (top bottom → bottom top měřeno z layoutu); ve středu průjezdu je prvek na místě | jen desktop (≥ 900 px), jen bez reduced motion, hned | 5.1 / – ms | funkční (playground) |
-| [`data-speed-inner`](#speed-inner) | – | Paralaxa uvnitř masky: rámeček (overflow: hidden) stojí, obrázek scale jede yPercent −y → +y při průjezdu rámečku | jen desktop (≥ 900 px), jen bez reduced motion, hned | 3.3 / – ms | funkční (playground) |
-| [`data-frames`](#frames) | – | Sekvence snímků jako sticky scéna: canvas nad posterem, snímek = round(průběh × (n − 1)); stahování až 1 obrazovku před sekcí (1. snímek, každý preload-step., zbytek po batch v idle); chybí-li snímek, kreslí se nejbližší načtený | desktop i mobil, jen bez reduced motion, hned | 17.4 / 5.8 ms | funkční (playground) |
+| [`data-blur-in`](#blur-in) | – | Nadpis se zaostří a vyjede podle scrollu, celý prvek (bez SplitText), čistě v CSS: animation-timeline: view() v @supports | desktop i mobil, jen bez reduced motion, hned | 0.6 / 0.6 ms | funkční (playground) |
+| [`data-marquee`](#marquee) | `data-marquee`, `data-marquee="left"`, `data-marquee="right"` | Nekonečný vodorovný pás: obsah se zduplikuje (klony aria-hidden="true" + inert) tak, aby pás pokryl 2× šířku okna, a jede translateX přes gsap.ticker; poloha modulo délka jedné sady = smyčka bez skoku | desktop i mobil, jen bez reduced motion, hned | 4.6 / 3.8 ms | funkční (playground) |
+| [`data-stack`](#stack) | – | Sticky stoh karet bez pinu: karta i drží na top = max(--stack-top, --header-h + 8 px) + i × offset | desktop i mobil, jen bez reduced motion, hned | 26.1 / 26.5 ms | funkční (playground) |
+| [`data-speed`](#speed) | hodnota = k (0.85, 0.7 – 1.3) | Paralaxa: posun d = (1 − k) × výška okna, symetricky −d/2 → +d/2 během průjezdu prvku oknem (top bottom → bottom top měřeno z layoutu); ve středu průjezdu je prvek na místě | jen desktop (≥ 900 px), jen bez reduced motion, hned | 4.3 / – ms | funkční (playground) |
+| [`data-speed-inner`](#speed-inner) | – | Paralaxa uvnitř masky: rámeček (overflow: hidden) stojí, obrázek scale jede yPercent −y → +y při průjezdu rámečku | jen desktop (≥ 900 px), jen bez reduced motion, hned | 2.3 / – ms | funkční (playground) |
+| [`data-frames`](#frames) | – | Sekvence snímků jako sticky scéna: canvas nad posterem, snímek = round(průběh × (n − 1)); stahování až 1 obrazovku před sekcí (1. snímek, každý preload-step., zbytek po batch v idle); chybí-li snímek, kreslí se nejbližší načtený | desktop i mobil, jen bez reduced motion, hned | 14.1 / 7.1 ms | funkční (playground) |
 
 ## intro
 
@@ -57,7 +57,7 @@ Nadpis při načtení vyjede po znacích (SplitText s maskou řádků, po intru 
 
 **Fallback:** reduced motion a bez JS: nadpis, rise i fade prvky vidět hned (třídu .motion přidá jen skript); zdržený skript (pomalá síť): nadpis se po 2,5 s ukáže sám (CSS pojistka, brána 18e), fade prvky až se skriptem
 
-**Cena inicializace (1 prvek):** 21.6 / 22.8 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 21.3 / 20.8 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## hero-zoom
 
@@ -89,7 +89,7 @@ Průlet skrz nadpis hera jako sticky scéna: nadpis se zvětšuje a rozšiřuje 
 
 **Fallback:** reduced motion a bez JS: statický hero 100svh, nadpis plně čitelný (LCP)
 
-**Cena inicializace (1 prvek):** 20.6 / 14.4 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 20.1 / 17.4 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## depth-scenes
 
@@ -121,7 +121,7 @@ Scény z hloubky jako sticky scéna: každá přiletí z dálky, drží a odlet�
 
 **Fallback:** reduced motion a bez JS: scény pod sebou, plně čitelné
 
-**Cena inicializace (1 prvek):** 10 / 14 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 8.7 / 13.1 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## tunnel
 
@@ -159,7 +159,7 @@ Scény z hloubky jako sticky scéna: každá přiletí z dálky, drží a odlet�
 
 **Fallback:** reduced motion a bez JS: položky jako seznam
 
-**Cena inicializace (1 prvek):** 4.8 / 4 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 3.5 / 4.6 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## assemble
 
@@ -198,7 +198,7 @@ Položky přiletí z hloubky (deterministický náhodný start) a složí mří�
 
 **Fallback:** reduced motion a bez JS: statická mřížka
 
-**Cena inicializace (1 prvek):** 24.3 / 25.7 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 23.6 / 25.6 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## scrub-words
 
@@ -224,7 +224,7 @@ Slova odstavce se rozsvěcují podle scrollu (SplitText words, opacity max(from,
 
 **Fallback:** reduced motion a bez JS: plný text
 
-**Cena inicializace (1 prvek):** 8.4 / 10.9 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 8.8 / 9.8 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## horizontal
 
@@ -262,7 +262,7 @@ Vodorovný pás karet: levý sloupec (nadpis, popis, počítadlo, progress) stoj
 
 **Fallback:** reduced motion a bez JS: karty pod sebou
 
-**Cena inicializace (1 prvek):** 29.6 / – ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 28.6 / – ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## stages
 
@@ -284,7 +284,7 @@ Sticky příběh bez pinu: aktivní panel = marker s horní hranou nejblíž hor
 
 **Fallback:** bez JS: panely pod sebou
 
-**Cena inicializace (1 prvek):** 6.2 / 5.9 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 4.7 / 5.9 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## rule
 
@@ -307,7 +307,7 @@ Linka se narýsuje zleva doprava podle scrollu (scaleX 0 → 1, scrub).
 
 **Fallback:** reduced motion a bez JS: linka vidět
 
-**Cena inicializace (1 prvek):** 16.7 / 17.1 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 15.6 / 19.5 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## reveal
 
@@ -337,7 +337,7 @@ Odkrytí ořezem (clip-path) podle scrollu, čistě v CSS: animation-timeline: v
 
 **Mobil (< 900 px):** stejné jako desktop
 
-**Fallback:** reduced motion, klidný režim, bez JS a prohlížeč bez scroll-driven animací: clip-path none (obsah rovnou celý vidět)
+**Fallback:** reduced motion, „Bez animací“ (klidný režim), bez JS a prohlížeč bez scroll-driven animací: clip-path none (obsah rovnou celý vidět)
 
 **Cena inicializace (1 prvek):** 0.2 / 0.2 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
@@ -362,9 +362,9 @@ Nadpis se zaostří a vyjede podle scrollu, celý prvek (bez SplitText), čistě
 
 **Mobil (< 900 px):** bez bluru (filter na mobilu nikdy), jen opacity 0 → 1 a translate 16px → 0
 
-**Fallback:** reduced motion, klidný režim, bez JS a prohlížeč bez scroll-driven animací: bez animace, plně vidět
+**Fallback:** reduced motion, „Bez animací“ (klidný režim), bez JS a prohlížeč bez scroll-driven animací: bez animace, plně vidět
 
-**Cena inicializace (1 prvek):** 0.7 / 0.6 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 0.6 / 0.6 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## marquee
 
@@ -392,9 +392,9 @@ Nekonečný vodorovný pás: obsah se zduplikuje (klony aria-hidden="true" + ine
 
 **Mobil (< 900 px):** stejné, základ 28 px/s (data-marquee-speed-mobile)
 
-**Fallback:** reduced motion, klidný režim a bez JS: pás stojí, položky se zalomí do více řádků (flex-wrap), všechny vidět. WCAG 2.2.2 (pohyb déle než 5 s): mechanismus pro zastavení = přepínač klidného režimu v hlavičce (pás se zastaví a zalomí), navíc pauza při najetí myší a fokusu.
+**Fallback:** reduced motion, „Bez animací“ (klidný režim) a bez JS: pás stojí, položky se zalomí do více řádků (flex-wrap), všechny vidět. WCAG 2.2.2 (pohyb déle než 5 s): mechanismus pro zastavení = přepínač „Bez animací“ v hlavičce (pás se zastaví a zalomí): web s marquee ho MUSÍ zapnout (<Base calm>, výchozí je vypnutý); navíc pauza při najetí myší a fokusu.
 
-**Cena inicializace (1 prvek):** 4.8 / 3.3 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 4.6 / 3.8 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## stack
 
@@ -420,9 +420,9 @@ Sticky stoh karet bez pinu: karta i drží na top = max(--stack-top, --header-h 
 
 **Mobil (< 900 px):** stejné, offset 10 px (data-stack-offset-mobile)
 
-**Fallback:** reduced motion, klidný režim a bez JS: karty pod sebou bez sticky (třídu .stack-on dává JS)
+**Fallback:** reduced motion, „Bez animací“ (klidný režim) a bez JS: karty pod sebou bez sticky (třídu .stack-on dává JS)
 
-**Cena inicializace (1 prvek):** 29 / 26.7 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 26.1 / 26.5 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## speed
 
@@ -444,7 +444,7 @@ Paralaxa: posun d = (1 − k) × výška okna, symetricky −d/2 → +d/2 během
 
 **Fallback:** reduced motion a bez JS: prvek stojí v layoutu
 
-**Cena inicializace (1 prvek):** 5.1 / – ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 4.3 / – ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## speed-inner
 
@@ -467,7 +467,7 @@ Paralaxa uvnitř masky: rámeček (overflow: hidden) stojí, obrázek scale jede
 
 **Fallback:** reduced motion a bez JS: scale 1, yPercent 0 (scale dává jen JS)
 
-**Cena inicializace (1 prvek):** 3.3 / – ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 2.3 / – ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## frames
 
@@ -498,7 +498,7 @@ Sekvence snímků jako sticky scéna: canvas nad posterem, snímek = round(průb
 
 **Fallback:** reduced motion a bez JS: jen poster, 0 požadavků na sekvenci
 
-**Cena inicializace (1 prvek):** 17.4 / 5.8 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
+**Cena inicializace (1 prvek):** 14.1 / 7.1 ms (desktop 1440×900 / mobil = emulace Lighthouse 412×823; CPU 4×, medián 3 načtení; – = na tom zařízení neběží)
 
 ## core
 
@@ -520,7 +520,7 @@ Trvalý 3D objekt za obsahem (three.js, fixed canvas [data-core-canvas]), říze
 | `y` | 0 | -1.2 – 1.2 | – | svislá poloha: podíl poloviny výšky okna (kladné = nahoru) |
 | `s` | 1 | 0.1 – 3 | – | velikost (scale) |
 | `o` | 1 | 0 – 1 | – | krytí (opacity) |
-| `shape` | `sphere` | – | – | tvar z registru (registerShape): sphere \| superellipsoid \| rounded-box \| vlastní; parametry tvaru jsou klíče kotvy (viz Tvary) |
+| `shape` | `sphere` | – | – | tvar z registru (registerShape): sphere \| superellipsoid \| superbox \| rounded-box \| vlastní; parametry tvaru jsou klíče kotvy (viz Tvary) |
 | `material` | – | – | – | předvolba materiálu kotvy (glass \| chrome \| matte \| metal); prázdné = data-core-material stránky; mezi kotvami se čísla i barvy světel prolínají |
 | `m` | [0.35, 0.65] | 0 – 1 | – | okno morphu tvaru na cestě K této kotvě [od, do] (podíl úseku); [0.75, 1] = tvar dojede, až je kotva doma |
 | `mobile` | – | – | – | objekt {x, y, s, o} s absolutními hodnotami pro mobil; chybí = x 0, y + 0.25 (aspoň 0.55: objekt v horní části nad textem), s × 0.6, o × 0.6; překryv textu hlídá tools/probe-core.mjs |
@@ -535,7 +535,7 @@ Trvalý 3D objekt za obsahem (three.js, fixed canvas [data-core-canvas]), říze
 | `glass` | 0.06 | 0 | 1 / 0 | 1.45 | 1 / 1 | 1 / 0.82 | 0.12 | 1.1 | 40 / 25 | #ffffff / #ffffff | sklo: transmission 1 (jen desktop), ior 1.45, clearcoat; na mobilu bez transmission (clearcoat + opacity 0.82 + prostředí) |
 | `chrome` | 0.12 | 1 | 0 / 0 | 1.5 | 0.6 / 0 | 1 / 1 | 0.25 | 1.25 | 60 / 40 | #ffffff / #ffffff | kov: metalness 1, roughness 0.12, silnější odrazy prostředí |
 | `matte` | 0.78 | 0 | 0 / 0 | 1.5 | 0 / 0 | 1 / 1 | 0.85 | 0.55 | 70 / 30 | #ffffff / #ffffff | mat: roughness 0.78, barva webu (tint 0.85), slabé odrazy |
-| `metal` | 0.2 | 0.9 | 0 / 0 | 1.5 | 0 / 0 | 1 / 1 | 1 | 1.1 | 80 / 70 | #6f8cff / #ff8fd0 | kov s barevnými světly (modré klíčové 0x6f8cff, růžové doplňkové 0xff8fd0, art direction CV apecka.com): metalness 0.9, roughness 0.2, plná barva webu (tint 1); bez transmission a clearcoatu → MeshStandardMaterial, když je na stránce jediný |
+| `metal` | 0.14 | 0.9 | 0 / 0 | 1.5 | 0 / 0 | 1 / 1 | 1 | 1.3 | 110 / 95 | #6f8cff / #ff8fd0 | kov s barevnými světly (modré klíčové 0x6f8cff, růžové doplňkové 0xff8fd0, art direction CV apecka.com): metalness 0.9, roughness 0.2, plná barva webu (tint 1); bez transmission a clearcoatu → MeshStandardMaterial, když je na stránce jediný |
 
 **Tvary** (registr `registerShape(name, fn)` v `src/scripts/core/shapes.ts`; všechny ze stejné mřížky vrcholů → morph mezi kotvami)
 
@@ -543,7 +543,8 @@ Trvalý 3D objekt za obsahem (three.js, fixed canvas [data-core-canvas]), říze
 |---|---|---|
 | `sphere` | – | koule (výchozí) |
 | `superellipsoid` | `e` 0.5 (0.1–3): exponent kolem osy y; `n` 0.5 (0.1–3): exponent od pólu k pólu | superkvadrika: e = exponent kolem osy y, n = exponent od pólu k pólu (1 = koule, < 1 hranatější, > 1 špičatější) |
-| `rounded-box` | `w` 1.6 (0.2–2): šířka; `h` 1.6 (0.2–2): výška; `d` 1.6 (0.2–2): hloubka; `r` 0.25 (0–1): poloměr zaoblení hran | zaoblený kvádr: w, h, d = rozměry (koule = 2), r = poloměr zaoblení |
+| `superbox` | `w` 1.6 (0.2–2): šířka; `h` 1.6 (0.2–2): výška; `d` 1.6 (0.2–2): hloubka; `n` 8 (2–20): exponent (ostrost hran) | superelipsoid s poloosami (deska, telefon, monitor): w, h, d = rozměry (koule = 2), n = exponent (2 = elipsoid, 8–14 = kvádr s plynule zaoblenými hranami); hrany hladké i na řídké síti, pro ploché tvary lepší než rounded-box |
+| `rounded-box` | `w` 1.6 (0.2–2): šířka; `h` 1.6 (0.2–2): výška; `d` 1.6 (0.2–2): hloubka; `r` 0.25 (0–1): poloměr zaoblení hran | zaoblený kvádr: w, h, d = rozměry (koule = 2), r = poloměr zaoblení (zakřivení jen v úzkém pásu hran: na řídké síti hranaté rohy, pro ploché tvary raději superbox) |
 
 **Role v markupu**
 

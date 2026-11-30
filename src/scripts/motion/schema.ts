@@ -279,13 +279,19 @@ export const CORE: CoreSchema = {
     chrome: { roughness: 0.12, metalness: 1, transmission: 0, transmissionMobile: 0, ior: 1.5, thickness: 0, clearcoat: 0.6, clearcoatMobile: 0, opacity: 1, opacityMobile: 1, tint: 0.25, envMapIntensity: 1.25, keyLight: 60, fillLight: 40, keyColor: '#ffffff', fillColor: '#ffffff' },
     matte: { roughness: 0.78, metalness: 0, transmission: 0, transmissionMobile: 0, ior: 1.5, thickness: 0, clearcoat: 0, clearcoatMobile: 0, opacity: 1, opacityMobile: 1, tint: 0.85, envMapIntensity: 0.55, keyLight: 70, fillLight: 30, keyColor: '#ffffff', fillColor: '#ffffff' },
     // kov s barevnými světly (art direction CV apecka.com): bez transmission a clearcoatu → MeshStandardMaterial
-    metal: { roughness: 0.2, metalness: 0.9, transmission: 0, transmissionMobile: 0, ior: 1.5, thickness: 0, clearcoat: 0, clearcoatMobile: 0, opacity: 1, opacityMobile: 1, tint: 1, envMapIntensity: 1.1, keyLight: 80, fillLight: 70, keyColor: '#6f8cff', fillColor: '#ff8fd0' },
+    metal: { roughness: 0.14, metalness: 0.9, transmission: 0, transmissionMobile: 0, ior: 1.5, thickness: 0, clearcoat: 0, clearcoatMobile: 0, opacity: 1, opacityMobile: 1, tint: 1, envMapIntensity: 1.3, keyLight: 110, fillLight: 95, keyColor: '#6f8cff', fillColor: '#ff8fd0' },
   },
   shapes: {
     sphere: [],
     superellipsoid: [
       { name: 'e', type: 'number', default: 0.5, min: 0.1, max: 3 },
       { name: 'n', type: 'number', default: 0.5, min: 0.1, max: 3 },
+    ],
+    superbox: [
+      { name: 'w', type: 'number', default: 1.6, min: 0.2, max: 2 },
+      { name: 'h', type: 'number', default: 1.6, min: 0.2, max: 2 },
+      { name: 'd', type: 'number', default: 1.6, min: 0.2, max: 2 },
+      { name: 'n', type: 'number', default: 8, min: 2, max: 20 },
     ],
     'rounded-box': [
       { name: 'w', type: 'number', default: 1.6, min: 0.2, max: 2 },

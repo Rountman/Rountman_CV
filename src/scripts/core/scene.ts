@@ -14,6 +14,7 @@ import {
   MathUtils,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { MaterialPreset } from '../motion/schema';
 import { getShape } from './shapes';
 import type { ShapeSpec, Target } from './anchors';
@@ -44,7 +45,11 @@ type Init = { canvas: OffscreenCanvas; shapes: ShapeSpec[]; presets: MaterialPre
 type StateMsg = { type: 'state'; t: Target; yaw: number; mx: number; my: number; mobile: boolean; w: number; h: number; dpr: number; visible: boolean };
 type Msg = StateMsg | { type: 'info'; id: number };
 
-const SEGMENTS = { desktop: 140, mobile: 96 };
+/** prstence koule (od pólu k pólu); poledníků je WIDTH_K× víc (obrys tvarů = poledníky, póly míří k divákovi) */
+const SEGMENTS = { desktop: 140, mobile: 112 };
+const WIDTH_K = 1.6;
+/** zahuštění prstenců u rovníku (= hrany plochých tvarů): zeměpisná šířka φ' = φ_max · (|φ| / φ_max)^LAT_K */
+const LAT_K = 1.5;
 const DPR = { desktop: 2, mobile: 1.5 };
 const LERP_PER_FRAME = 0.08; // při 60 fps; přes delta time: k = 1 − 0.92^(dt·60)
 /** otáčení podle scrollu: rad na výšku okna; myš max. 0.5 / 0.3 rad */
@@ -134,12 +139,33 @@ export async function startScene(init: Init, post: (m: unknown) => void): Promis
     fill.color.copy(ca.fill).lerp(cb.fill, t);
   }
 
-  // geometrie podle zařízení (desktop 140, mobil 96 segmentů); při změně breakpointu se přestaví
+  // geometrie podle zařízení (desktop 140 × 224, mobil 112 × 179 prstenců × poledníků); při změně breakpointu se přestaví
   let segments = 0;
   let job: Shapes | null = null;
   let shapeKey = '';
   function build(seg: number) {
-    const geo = new SphereGeometry(1, seg, seg);
+    // póly UV koule na ose z (k divákovi a od něj), ne nahoře a dole: tvary se počítají ze SMĚRU vrcholu, takže
+    // vypadají stejně, mění se jen rozložení vrcholů. Ploché tvary (rounded-box s malým d) mají póly uprostřed rovné
+    // přední / zadní stěny (normály stejné) a po obvodu ~2× hustší síť; s póly na ose y se u horní a dolní hrany
+    // sbíhaly dlouhé tenké trojúhelníky → zubaté pruhy ve stínování (web apecka-cv, telefon a monitor)
+    const sphere = new SphereGeometry(1, Math.round(seg * WIDTH_K), seg);
+    sphere.rotateX(Math.PI / 2);
+    // prstence zahustit u rovníku (z ≈ 0 = obvod a hrany plochých tvarů), řidší u pólů (střed rovné stěny);
+    // body zůstávají na jednotkové kouli, tvar koule se nemění
+    const P = sphere.attributes.position.array as Float32Array;
+    for (let i = 0; i < P.length; i += 3) {
+      const z = Math.max(-1, Math.min(1, P[i + 2]));
+      const phi = Math.asin(z), c = Math.cos(phi);
+      const phi2 = Math.sign(phi) * (Math.PI / 2) * Math.pow(Math.abs(phi) / (Math.PI / 2), LAT_K);
+      const k = c > 1e-6 ? Math.cos(phi2) / c : 0;
+      P[i] *= k; P[i + 1] *= k; P[i + 2] = Math.sin(phi2);
+    }
+    // šev UV koule (zdvojené vrcholy na poledníku 0) a póly slepit: computeVertexNormals pak průměruje i přes šev,
+    // jinak je na hraně tvaru vidět zub ve stínování
+    sphere.deleteAttribute('normal');
+    sphere.deleteAttribute('uv');
+    const geo = mergeVertices(sphere);
+    sphere.dispose();
     job = new Shapes(geo.attributes.position.array.slice() as Float32Array, shapes);
     mesh.geometry.dispose();
     mesh.geometry = geo;
